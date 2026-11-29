@@ -157,6 +157,7 @@ $B["string?"] = (x) => typeof x === "string";
 $B["string-append"] = (...s) => s.join("");
 $B["string-length"] = (s) => s.length;
 $B["substring"] = (s, a, b) => s.substring(a, b);
+$B["string-contains"] = (s, t) => s.indexOf(t);
 $B["string-prefix?"] = (p, s) => s.startsWith(p);
 $B["string-suffix?"] = (p, s) => s.endsWith(p);
 $B["string-split"] = (s, sep) => $list(...s.split(sep));
@@ -203,7 +204,7 @@ function $toJson(v) {
     return v;
 }
 
-$B["json-parse"] = (text, otherwise) => {
+$B["json-read"] = (text, otherwise) => {
     try { return $fromJson(JSON.parse(text)); } catch (e) { return otherwise === undefined ? $trap("not JSON") : otherwise; }
 };
 $B["json-write"] = (value) => JSON.stringify($toJson(value));
@@ -225,11 +226,11 @@ function $run(program) {
 }
 
 // the build that wrote it (build-info)
-const $build = { version: "0.3.2416+2569d9a6.dirty", commit: "2569d9a6", branch: "main" };
+const $build = { version: "0.3.2482+70e0efa4.dirty", commit: "70e0efa4", branch: "main" };
 
 // the program
 $run(() => {
-  let add_class$21$27dom, address$27page, after$27page, again$27intro, alert$21$27page, append$21$27dom, as_queue$27remote, ask$27page, ask_where$27music, ask_where$27where, ask_which$27where, asked$27where, asked_href$27where, at_once$27photos, attribute_of$27dom, audio_close$21$27audio, audio_context$27audio, audio_now$27audio, audio_resume$21$27audio, audio_running$3f$27audio, back$21$27page, bar_key$27bar, bar_player$27bar, bar_wake$21$27bar, biquad$27audio, body$27dom, body_of$27dom, browser_id$27socket, by_id$27dom, cancel_timer$21$27page, capture_pointer$21$27dom, change$27dom, checked$3f$27dom, children_of$27dom, chime_notes$27intro, chimes$27intro, choices$27playlist, choose$27ui, chosen_files$27fetch, clear$21$27dom, clear_source$21$27media, click$27dom, clock$27clock, close$27dom, close_dialog$21$27dom, closest_of$27dom, confirmed$3f$27page, connect$21$27audio, connect$27socket, controls$27remote, converting_refreshes$27search, cookie_get$27page, cookie_set$21$27page, copy_content$21$27dom, data_of$27dom, default_prevented$3f$27dom, delay_node$27audio, destination$27audio, dialogs$3f$27dom, digits$3f$27bar, each_in$27picker, each_of$27intro, each_of$27photos, encode_component$27page, ended$27media, envelope$27intro, every$27page, fetch_text$27fetch, file_input_again$21$27fetch, file_name$27fetch, file_size$27fetch, film_back$27back, film_page$3f$27back, film_plays$27film, filters_apply$27search, first_element_of$27dom, focus$21$27dom, focus_window$21$27page, frame_step$27picker, full$3f$27keypad, fullscreen$21$27page, gain_node$27audio, go$21$27page, go$27bar, handlers$27socket, head_style$27page, heard$27socket, hidden$3f$27dom, hide$21$27remote, history_length$27page, id_of$27dom, import$21$27dom, in_use$3f$27socket, input$27dom, insert_before$21$27dom, intro_plays$27intro, intro_shows$27intro, join_names$27player, kept$3f$27bar, key_of$27dom, keydown$27dom, keypads_work$27keypad, link_address$27page, load$27dom, loadedmetadata$27media, make_element$27dom, make_player$27player, make_player_options$27player, media_by_id$27media, media_duration$27media, media_in$27media, media_paused$3f$27media, media_ready$3f$27media, media_session$21$27media, media_time$27media, mousemove$27dom, music_buttons$27music, muted$3f$27media, new_playlist$27playlist, noise_source$27audio, note$27ui, nothing$27bar, now_ms$27page, nth$27saver, number_of$27film, number_of$27picker, number_of_field$27film, on$27dom, on_document$27dom, on_media_key$27media, on_once$27dom, on_window$27page, only_able$27where, open_socket$27socket, open_window$27page, opener_session_get$27page, origin$27page, oscillator$27audio, other_screens$27where, outline$27subtitles, page_client$27socket, page_title$27page, pagehide$27page, pages_swap$27bar, panner$27audio, param$27audio, part_in$27dom, partials$27intro, path$27page, pause$21$27media, pause$27media, pending$27playlist, photo_dialog$27photos, photos_page$27photos, picker_runs$27picker, picker_work$27picker, pickers_work$27picker, piece$27photos, place_pin$27photos, plain_click$3f$27dom, play$21$27media, play$27media, play_then$21$27media, play_where$27where, player$3f$27player, player_current$27player, player_link$3f$27where, player_media$27player, player_options$3f$27player, player_options_asleep$27player, player_options_bar$27player, player_options_film$27player, player_options_on_load$27player, player_options_on_sleep$27player, player_options_on_wake$27player, player_playing$3f$27player, player_position$27player, player_queue$27player, player_reload$27player, player_send$27player, player_sleep$27player, player_state$27player, player_wake$27player, players_start$27bar, playlists_add$27playlist, plays$27film, pointer_x$27dom, pointer_y$27dom, pointerdown$27dom, pointermove$27dom, pointerup$27dom, pop_out$27playlist, popstate$27page, post_form$21$27fetch, post_piece_watched$21$27fetch, prevent_default$21$27dom, previous_of$27dom, push_address$21$27page, query$27dom, query_all$27dom, query_all_in$27dom, query_has$3f$27page, query_in$27dom, query_with$27page, queue_now$27player, quiet_ms$27photos, ramp_to$21$27audio, random$27page, read_page$27page, ready_to_play$27ready, real_of$27said, rect_of$27dom, referrer$27page, reload$21$27page, reload_when_free$27socket, reloading$27socket, remote_controls$27remote, remove$21$27dom, remove_class$21$27dom, replace_address$21$27page, resize$27page, saver_runs$27saver, saver_shows$27saver, screen_of$27where, screen_plays$27ready, scroll_to_top$21$27page, search_as_typed$27search, search_now$27search, seek$21$27media, seeked$27media, self$27socket, send$27music, send_to$27where, sent$27where, series_views$27series, session_get$27page, session_remove$21$27page, session_set$21$27page, set_at$21$27audio, set_attribute$21$27dom, set_class$21$27dom, set_field$21$27dom, set_hidden$21$27dom, set_muted$21$27media, set_page_style$21$27dom, set_page_title$21$27page, set_poster$21$27media, set_source$21$27media, set_style$21$27dom, set_text$21$27dom, set_title$21$27dom, set_value$21$27audio, set_volume$21$27media, show_modal$21$27dom, show_subtitles$21$27media, shown_ms$27saver, site_path$27bar, socket_address$27browser$2fsocket, socket_open$27browser$2fsocket, socket_send$21$27browser$2fsocket, sound$27intro, stale$21$27socket, start$21$27audio, start_player$27player, stop$21$27audio, submit$27dom, submit_form$21$27dom, subtitle_previews$27subtitles, subtitles_showing$3f$27media, swappable$3f$27bar, tab$27socket, tab_id$27socket, tag_of$27dom, targets$27where, text$21$27ready, text$21$27remote, text_of$27dom, this_page$27dom, time_text$27picker, timeupdate$27media, toggle_class$21$27dom, touchstart$27dom, tries$27photos, user_agent$27page, value_of$27dom, volume$27media, volumechange$27media, wait$27socket, waiting$27where, with_pairs$27player, without$27saver;
+  let add_class$21$27dom, address$27page, after$27page, again$27intro, alert$21$27page, append$21$27dom, as_queue$27remote, ask$27page, ask_where$27music, ask_where$27where, ask_which$27where, asked$27where, asked_href$27where, at_once$27photos, attribute_of$27dom, audio_close$21$27audio, audio_context$27audio, audio_now$27audio, audio_resume$21$27audio, audio_running$3f$27audio, back$21$27page, bar_key$27bar, bar_player$27bar, bar_wake$21$27bar, biquad$27audio, body$27dom, body_of$27dom, browser_id$27socket, by_id$27dom, cancel_timer$21$27page, capture_pointer$21$27dom, change$27dom, checked$3f$27dom, children_of$27dom, chime_notes$27intro, chimes$27intro, choices$27playlist, choose$27ui, chosen_files$27fetch, clear$21$27dom, clear_source$21$27media, click$27dom, clock$27clock, close$27dom, close_dialog$21$27dom, closest_of$27dom, confirmed$3f$27page, connect$21$27audio, connect$27socket, controls$27remote, converting_refreshes$27search, cookie_get$27page, cookie_set$21$27page, copy_content$21$27dom, data_of$27dom, default_prevented$3f$27dom, delay_node$27audio, destination$27audio, dialogs$3f$27dom, digits$3f$27bar, each_in$27picker, each_of$27intro, each_of$27photos, encode_component$27page, ended$27media, envelope$27intro, every$27page, fetch_text$27fetch, file_input_again$21$27fetch, file_name$27fetch, file_size$27fetch, film_back$27back, film_page$3f$27back, film_plays$27film, filters_apply$27search, first_element_of$27dom, focus$21$27dom, focus_window$21$27page, frame_step$27picker, full$3f$27keypad, fullscreen$21$27page, gain_node$27audio, go$21$27page, go$27bar, handlers$27socket, head_style$27page, heard$27socket, hidden$3f$27dom, hide$21$27remote, history_length$27page, id_of$27dom, import$21$27dom, in_use$3f$27socket, input$27dom, insert_before$21$27dom, intro_plays$27intro, intro_shows$27intro, join_names$27player, kept$3f$27bar, key_of$27dom, keydown$27dom, keypads_work$27keypad, link_address$27page, load$27dom, loadedmetadata$27media, make_element$27dom, make_player$27player, make_player_options$27player, media_by_id$27media, media_duration$27media, media_in$27media, media_loaded$3f$27media, media_paused$3f$27media, media_ready$3f$27media, media_session$21$27media, media_time$27media, mousemove$27dom, music_buttons$27music, muted$3f$27media, new_playlist$27playlist, noise_source$27audio, note$27ui, nothing$27bar, now_ms$27page, nth$27saver, number_of$27film, number_of$27picker, number_of_field$27film, on$27dom, on_document$27dom, on_media_key$27media, on_once$27dom, on_window$27page, only_able$27where, open_socket$27socket, open_window$27page, opener_session_get$27page, origin$27page, oscillator$27audio, other_screens$27where, outline$27subtitles, page_client$27socket, page_title$27page, pagehide$27page, pages_swap$27bar, panner$27audio, param$27audio, part_in$27dom, partials$27intro, path$27page, pause$21$27media, pause$27media, pending$27playlist, photo_dialog$27photos, photos_page$27photos, picker_runs$27picker, picker_work$27picker, pickers_work$27picker, piece$27photos, place_pin$27photos, plain_click$3f$27dom, play$21$27media, play$27media, play_then$21$27media, play_where$27where, player$3f$27player, player_current$27player, player_link$3f$27where, player_media$27player, player_options$3f$27player, player_options_asleep$27player, player_options_bar$27player, player_options_film$27player, player_options_on_load$27player, player_options_on_sleep$27player, player_options_on_wake$27player, player_playing$3f$27player, player_position$27player, player_queue$27player, player_reload$27player, player_send$27player, player_sleep$27player, player_state$27player, player_wake$27player, players_start$27bar, playlists_add$27playlist, plays$27film, pointer_x$27dom, pointer_y$27dom, pointerdown$27dom, pointermove$27dom, pointerup$27dom, pop_out$27playlist, popstate$27page, post_form$21$27fetch, post_piece_watched$21$27fetch, prevent_default$21$27dom, previous_of$27dom, push_address$21$27page, query$27dom, query_all$27dom, query_all_in$27dom, query_has$3f$27page, query_in$27dom, query_with$27page, queue_now$27player, quiet_ms$27photos, ramp_to$21$27audio, random$27page, read_page$27page, ready_to_play$27ready, real_of$27said, rect_of$27dom, referrer$27page, reload$21$27page, reload_when_free$27socket, reloading$27socket, remote_controls$27remote, remove$21$27dom, remove_class$21$27dom, replace_address$21$27page, resize$27page, saver_runs$27saver, saver_shows$27saver, screen_of$27where, screen_plays$27ready, scroll_to_top$21$27page, search_as_typed$27search, search_now$27search, seek$21$27media, seeked$27media, self$27socket, send$27music, send_to$27where, sent$27where, series_views$27series, session_get$27page, session_remove$21$27page, session_set$21$27page, set_at$21$27audio, set_attribute$21$27dom, set_class$21$27dom, set_field$21$27dom, set_hidden$21$27dom, set_muted$21$27media, set_page_style$21$27dom, set_page_title$21$27page, set_poster$21$27media, set_source$21$27media, set_style$21$27dom, set_text$21$27dom, set_title$21$27dom, set_value$21$27audio, set_volume$21$27media, show_modal$21$27dom, show_subtitles$21$27media, shown_ms$27saver, site_path$27bar, socket_address$27browser$2fsocket, socket_open$27browser$2fsocket, socket_send$21$27browser$2fsocket, sound$27intro, stale$21$27socket, start$21$27audio, start_player$27player, stop$21$27audio, submit$27dom, submit_form$21$27dom, subtitle_previews$27subtitles, subtitles_showing$3f$27media, subtitles_shown$27media, swappable$3f$27bar, tab$27socket, tab_id$27socket, tag_of$27dom, targets$27where, text$21$27ready, text$21$27remote, text_of$27dom, this_page$27dom, time_text$27picker, timeupdate$27media, toggle_class$21$27dom, touchstart$27dom, tracks_from$21$27tracks, tries$27photos, user_agent$27page, value_of$27dom, volume$27media, volumechange$27media, wait$27socket, waiting$27where, with_pairs$27player, without$27saver;
   $sym("node");
   $sym("element");
   $sym("event");
@@ -726,6 +727,10 @@ $run(() => {
     m;
     return ((m).readyState >= 2);
   });
+  (media_loaded$3f$27media = function (m) {
+    m;
+    return ((m).readyState >= 1);
+  });
   (volume$27media = function (m) {
     m;
     return ((m).volume);
@@ -752,6 +757,10 @@ $run(() => {
   (subtitles_showing$3f$27media = function (m) {
     m;
     return (Array.prototype.some.call((m).textTracks, (t) => t.mode === "showing"));
+  });
+  (subtitles_shown$27media = function (m) {
+    m;
+    return (Array.prototype.findIndex.call((m).textTracks, (t) => t.mode === "showing"));
   });
   (show_subtitles$21$27media = function (m, n) {
     m;
@@ -799,7 +808,7 @@ $run(() => {
   (wait$27socket = 1000);
   (heard$27socket = function (text) {
     let each$276, msg$275;
-    (msg$275 = $B["json-parse"](text, false));
+    (msg$275 = $B["json-read"](text, false));
     if ($B["map?"](msg$275)) {
       ($B["equal?"]($B["map-ref"](msg$275, "type", ""), "you") ? (set_page_style$21$27dom("--safe-w", $B["string-append"]($B["number->string"]($B["map-ref"](msg$275, "safe_w", 80)), "vw")), set_page_style$21$27dom("--safe-h", $B["string-append"]($B["number->string"]($B["map-ref"](msg$275, "safe_h", 90)), "vh")), (self$27socket = $theMap(msg$275)), ((($B["equal?"]($B["map-ref"](msg$275, "client", ""), "") === false) ? ($B["equal?"]($B["map-ref"](msg$275, "client", ""), page_client$27socket()) === false) : false) ? (stale$21$27socket, (reloading$27socket ? false : ((reloading$27socket = true), reload_when_free$27socket()))) : false)) : false);
       (each$276 = function (l) {
@@ -1383,6 +1392,61 @@ $run(() => {
       return 0.0;
     }
   });
+  (tracks_from$21$27tracks = function (video, seconds) {
+    let copied$21$2775, each$2777, from$2773, shown$2774, tracks$2772;
+    (tracks$2772 = query_all_in$27dom(video, "track"));
+    const $c0 = $B["floor"](seconds);
+    if (!Number.isInteger($c0)) throw $notInteger;
+    (from$2773 = $c0);
+    (shown$2774 = subtitles_shown$27media(video));
+    (copied$21$2775 = function (old, t, name) {
+      let v$2776;
+      (v$2776 = attribute_of$27dom(old, name));
+      if ($B["equal?"](v$2776, "")) {
+        return false;
+      } else {
+        return set_attribute$21$27dom(t, name, v$2776);
+      }
+    });
+    (each$2777 = function (n, changed) {
+      let old$2778, or$27value$2781, q$2771$27i5, src$2779, src$27i4, t$2782, wanted$2780;
+      for (;;) {
+        if ((n < $B["vector-length"](tracks$2772))) {
+          (old$2778 = $B["vector-ref"](tracks$2772, n));
+          (src$2779 = ((src$27i4 = attribute_of$27dom(old$2778, "src")), ((q$2771$27i5 = $B["string-contains"](src$27i4, "?")), ((q$2771$27i5 < 0) ? src$27i4 : $B["substring"](src$27i4, 0, q$2771$27i5)))));
+          (wanted$2780 = ((from$2773 > 0) ? $B["string-append"](src$2779, "?t=", $B["number->string"](from$2773)) : src$2779));
+          if (((or$27value$2781 = $B["equal?"](src$2779, "")), (or$27value$2781 ? or$27value$2781 : $B["equal?"](wanted$2780, attribute_of$27dom(old$2778, "src"))))) {
+            const $t0 = (n + 1);
+            const $t1 = changed;
+            n = $t0;
+            changed = $t1;
+            continue;
+          } else {
+            (t$2782 = make_element$27dom("track"));
+            copied$21$2775(old$2778, t$2782, "kind");
+            copied$21$2775(old$2778, t$2782, "srclang");
+            copied$21$2775(old$2778, t$2782, "label");
+            (media_loaded$3f$27media(video) ? false : copied$21$2775(old$2778, t$2782, "default"));
+            set_attribute$21$27dom(t$2782, "src", wanted$2780);
+            insert_before$21$27dom(video, t$2782, old$2778);
+            remove$21$27dom(old$2778);
+            const $t0 = (n + 1);
+            const $t1 = true;
+            n = $t0;
+            changed = $t1;
+            continue;
+          }
+        } else {
+          if ((changed ? media_loaded$3f$27media(video) : false)) {
+            return show_subtitles$21$27media(video, shown$2774);
+          } else {
+            return false;
+          }
+        }
+      }
+    });
+    return each$2777(0, false);
+  });
   ($B["%record-register"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|"), (make_player_options$27player = function (asleep, bar, film, on_load, on_wake, on_sleep) {
     return $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", asleep, bar, film, on_load, on_wake, on_sleep);
   }), (player_options_asleep$27player = function (r) {
@@ -1451,199 +1515,200 @@ $run(() => {
     }
   });
   (start_player$27player = function (root, options) {
-    let art$2774, asleep$2786, bar$2787, current$2792, current$27i80, dragging$2783, expected$2793, film_of$2788, handler$27i62, handler$27i63, handler$27i65, handler$27i68, heard$2782, items$2790, labels$21$2795, list_items$27100, listed$2784, live$2785, load$27dom$2796, loaded$2780, media$2773, media$27i85, number_in$27104, offset$2781, play_or_not$2797, playing$3f$27i81, position$2794, position$27i79, queue$27i82, queues$21$27101, received$2779, reload$27i84, render$2798, row$21$2799, seek$2775, select$27151, send$2791, send$27i78, sleep$27103, sleep$27i77, start$2776, state$2778, state$27i83, told$2789, volume$27media$27167, wake$27102, wake$27i76, wanted$2777, x$27i4;
-    (media$2773 = media_in$27media(root, "[data-p=media]"));
-    (art$2774 = part_in$27dom(root, $B["string-append"]("[data-p=", "art", "]"), "img"));
-    (seek$2775 = part_in$27dom(root, $B["string-append"]("[data-p=", "seek", "]"), "input"));
-    (start$2776 = part_in$27dom(root, $B["string-append"]("[data-p=", "start", "]"), "button"));
-    (wanted$2777 = ((x$27i4 = $B["string->number"](data_of$27dom(root, "queue"))), $B["exact"]($B["floor"](real_of$27said(x$27i4)))));
-    (state$2778 = false);
-    (received$2779 = 0.0);
-    (loaded$2780 = 0);
-    (offset$2781 = 0.0);
-    (heard$2782 = false);
-    (dragging$2783 = false);
-    (listed$2784 = "");
-    (live$2785 = false);
-    (asleep$2786 = $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 0, options));
-    (bar$2787 = $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 1, options));
-    (asleep$2786 ? false : (queue_now$27player = wanted$2777));
-    (film_of$2788 = function (item) {
-      let kind$2771$27i5, or$27value$2772$27i6;
-      if (((kind$2771$27i5 = $B["map-ref"](item, "kind", "")), ((or$27value$2772$27i6 = $B["equal?"](kind$2771$27i5, "film")), (or$27value$2772$27i6 ? or$27value$2772$27i6 : $B["equal?"](kind$2771$27i5, "episode"))))) {
+    let art$2786, asleep$2798, bar$2799, current$27104, current$27i82, dragging$2795, expected$27105, film_of$27100, handler$27i64, handler$27i65, handler$27i67, handler$27i70, heard$2794, items$27102, labels$21$27107, list_items$27112, listed$2796, live$2797, load$27dom$27108, loaded$2792, media$2785, media$27i87, number_in$27116, offset$2793, play_or_not$27109, playing$3f$27i83, position$27106, position$27i81, queue$27i84, queues$21$27113, received$2791, reload$27i86, render$27110, row$21$27111, seek$2787, select$27163, send$27103, send$27i80, sleep$27115, sleep$27i79, start$2788, state$2790, state$27i85, told$27101, volume$27media$27179, wake$27114, wake$27i78, wanted$2789, x$27i6;
+    (media$2785 = media_in$27media(root, "[data-p=media]"));
+    (art$2786 = part_in$27dom(root, $B["string-append"]("[data-p=", "art", "]"), "img"));
+    (seek$2787 = part_in$27dom(root, $B["string-append"]("[data-p=", "seek", "]"), "input"));
+    (start$2788 = part_in$27dom(root, $B["string-append"]("[data-p=", "start", "]"), "button"));
+    (wanted$2789 = ((x$27i6 = $B["string->number"](data_of$27dom(root, "queue"))), $B["exact"]($B["floor"](real_of$27said(x$27i6)))));
+    (state$2790 = false);
+    (received$2791 = 0.0);
+    (loaded$2792 = 0);
+    (offset$2793 = 0.0);
+    (heard$2794 = false);
+    (dragging$2795 = false);
+    (listed$2796 = "");
+    (live$2797 = false);
+    (asleep$2798 = $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 0, options));
+    (bar$2799 = $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 1, options));
+    (asleep$2798 ? false : (queue_now$27player = wanted$2789));
+    (film_of$27100 = function (item) {
+      let kind$2783$27i7, or$27value$2784$27i8;
+      if (((kind$2783$27i7 = $B["map-ref"](item, "kind", "")), ((or$27value$2784$27i8 = $B["equal?"](kind$2783$27i7, "film")), (or$27value$2784$27i8 ? or$27value$2784$27i8 : $B["equal?"](kind$2783$27i7, "episode"))))) {
         return $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 2, options)(item);
       } else {
         return false;
       }
     });
-    (told$2789 = function () {
-      if ((state$2778) !== false) {
-        return state$2778;
+    (told$27101 = function () {
+      if ((state$2790) !== false) {
+        return state$2790;
       } else {
         return $B["map-of"]();
       }
     });
-    (items$2790 = function () {
-      return $B["map-ref"](told$2789(), "items", $B["vector"]());
+    (items$27102 = function () {
+      return $B["map-ref"](told$27101(), "items", $B["vector"]());
     });
-    (send$2791 = function (op, extra) {
-      let msg$27i7;
-      (msg$27i7 = with_pairs$27player($B["map-of"]("type", "queue", "op", op, "queue", ((state$2778) !== false ? $B["map-ref"](told$2789(), "id", 0) : wanted$2777)), extra));
+    (send$27103 = function (op, extra) {
+      let msg$27i9;
+      (msg$27i9 = with_pairs$27player($B["map-of"]("type", "queue", "op", op, "queue", ((state$2790) !== false ? $B["map-ref"](told$27101(), "id", 0) : wanted$2789)), extra));
       if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i7));
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i9));
       } else {
         return false;
       }
     });
-    (current$2792 = function () {
-      if (($B["vector-length"](items$2790()) > 0)) {
-        return $B["vector-ref"](items$2790(), $B["map-ref"](told$2789(), "at", 0));
+    (current$27104 = function () {
+      if (($B["vector-length"](items$27102()) > 0)) {
+        return $B["vector-ref"](items$27102(), $B["map-ref"](told$27101(), "at", 0));
       } else {
         return false;
       }
     });
-    (expected$2793 = function () {
-      let x$27i8;
-      return (real_of$27said($B["map-ref"](told$2789(), "position", 0)) + (((x$27i8 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i8) !== false ? (((x$27i8 === $sym("null")) === false) ? (($B["equal?"](x$27i8, 0) === false) ? ($B["equal?"](x$27i8, "") === false) : false) : false) : false)) ? 0.0 : ((now_ms$27page() - received$2779) / 1000.0)));
+    (expected$27105 = function () {
+      let x$27i10;
+      return (real_of$27said($B["map-ref"](told$27101(), "position", 0)) + (((x$27i10 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i10) !== false ? (((x$27i10 === $sym("null")) === false) ? (($B["equal?"](x$27i10, 0) === false) ? ($B["equal?"](x$27i10, "") === false) : false) : false) : false)) ? 0.0 : ((now_ms$27page() - received$2791) / 1000.0)));
     });
-    (position$2794 = function () {
-      return (offset$2781 + media_time$27media(media$2773));
+    (position$27106 = function () {
+      return (offset$2793 + media_time$27media(media$2785));
     });
-    (labels$21$2795 = function (item, artist_text, artist_href, album_text, album_href) {
-      let album$27106, artist$27105, before$27107, x$27i9;
-      set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "title", "]"), "span"), ((x$27i9 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i9) ? x$27i9 : ($B["number?"](x$27i9) ? $B["number->string"](x$27i9) : ""))));
-      (artist$27105 = part_in$27dom(root, $B["string-append"]("[data-p=", "artist", "]"), "a"));
-      (album$27106 = part_in$27dom(root, $B["string-append"]("[data-p=", "album", "]"), "a"));
-      set_text$21$27dom(artist$27105, artist_text);
-      set_attribute$21$27dom(artist$27105, "href", artist_href);
-      set_text$21$27dom(album$27106, album_text);
-      set_attribute$21$27dom(album$27106, "href", album_href);
-      (before$27107 = previous_of$27dom(album$27106));
-      if ((before$27107) !== false) {
-        return set_hidden$21$27dom(before$27107, $B["equal?"](album_text, ""));
+    (labels$21$27107 = function (item, artist_text, artist_href, album_text, album_href) {
+      let album$27118, artist$27117, before$27119, x$27i11;
+      set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "title", "]"), "span"), ((x$27i11 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i11) ? x$27i11 : ($B["number?"](x$27i11) ? $B["number->string"](x$27i11) : ""))));
+      (artist$27117 = part_in$27dom(root, $B["string-append"]("[data-p=", "artist", "]"), "a"));
+      (album$27118 = part_in$27dom(root, $B["string-append"]("[data-p=", "album", "]"), "a"));
+      set_text$21$27dom(artist$27117, artist_text);
+      set_attribute$21$27dom(artist$27117, "href", artist_href);
+      set_text$21$27dom(album$27118, album_text);
+      set_attribute$21$27dom(album$27118, "href", album_href);
+      (before$27119 = previous_of$27dom(album$27118));
+      if ((before$27119) !== false) {
+        return set_hidden$21$27dom(before$27119, $B["equal?"](album_text, ""));
       } else {
         return false;
       }
     });
-    (load$27dom$2796 = function (item) {
-      let at$27109, e$27110, or$27value$27113, or$27value$27114, p$27108, pictured$27112, src$27111, x$27i10, x$27i11, x$27i12, x$27i13, x$27i14, x$27i15, x$27i16, x$27i17, x$27i18, x$27i19, x$27i20, x$27i21, x$27i22, x$27i23, x$27i24, x$27i25, x$27i26, x$27i27, x$27i28;
-      (p$27108 = film_of$2788(item));
-      (at$27109 = ((e$27110 = ((x$27i10 = expected$2793()), $B["exact"]($B["floor"](real_of$27said(x$27i10))))), ((e$27110 > 0) ? e$27110 : 0)));
-      (loaded$2780 = ((x$27i11 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i11)))));
-      (heard$2782 = false);
-      ((p$27108) !== false ? ((live$2785 = (((x$27i12 = $B["map-ref"](p$27108, "ready", false)), ((x$27i12) !== false ? (((x$27i12 === $sym("null")) === false) ? (($B["equal?"](x$27i12, 0) === false) ? ($B["equal?"](x$27i12, "") === false) : false) : false) : false)) === false)), (offset$2781 = (live$2785 ? real_of$27said(at$27109) : 0.0)), set_source$21$27media(media$2773, (live$2785 ? $B["string-append"]("/live/", ((x$27i13 = $B["map-ref"](p$27108, "file", 0)), ($B["string?"](x$27i13) ? x$27i13 : ($B["number?"](x$27i13) ? $B["number->string"](x$27i13) : ""))), "?t=", $B["number->string"](at$27109), (((x$27i14 = $B["map-ref"](p$27108, "format", 0)), ((x$27i14) !== false ? (((x$27i14 === $sym("null")) === false) ? (($B["equal?"](x$27i14, 0) === false) ? ($B["equal?"](x$27i14, "") === false) : false) : false) : false)) ? $B["string-append"]("&format=", ((x$27i15 = $B["map-ref"](p$27108, "format", 0)), ($B["string?"](x$27i15) ? x$27i15 : ($B["number?"](x$27i15) ? $B["number->string"](x$27i15) : "")))) : "")) : ((x$27i16 = $B["map-ref"](p$27108, "source", "")), ($B["string?"](x$27i16) ? x$27i16 : ($B["number?"](x$27i16) ? $B["number->string"](x$27i16) : "")))))) : ((src$27111 = ((x$27i17 = $B["map-ref"](item, "src", "")), ($B["string?"](x$27i17) ? x$27i17 : ($B["number?"](x$27i17) ? $B["number->string"](x$27i17) : "")))), (live$2785 = ((x$27i18 = $B["map-ref"](item, "live", false)), ((x$27i18) !== false ? (((x$27i18 === $sym("null")) === false) ? (($B["equal?"](x$27i18, 0) === false) ? ($B["equal?"](x$27i18, "") === false) : false) : false) : false))), (offset$2781 = (live$2785 ? real_of$27said(at$27109) : 0.0)), set_source$21$27media(media$2773, (live$2785 ? $B["string-append"](src$27111, "?t=", $B["number->string"](at$27109)) : src$27111))));
-      (((live$2785 === false) ? (at$27109 > 0) : false) ? on_once$27dom(media$2773, loadedmetadata$27media, function (e) {
-        return seek$21$27media(media$2773, expected$2793());
+    (load$27dom$27108 = function (item) {
+      let at$27121, e$27122, or$27value$27125, or$27value$27126, p$27120, pictured$27124, src$27123, x$27i12, x$27i13, x$27i14, x$27i15, x$27i16, x$27i17, x$27i18, x$27i19, x$27i20, x$27i21, x$27i22, x$27i23, x$27i24, x$27i25, x$27i26, x$27i27, x$27i28, x$27i29, x$27i30;
+      (p$27120 = film_of$27100(item));
+      (at$27121 = ((e$27122 = ((x$27i12 = expected$27105()), $B["exact"]($B["floor"](real_of$27said(x$27i12))))), ((e$27122 > 0) ? e$27122 : 0)));
+      (loaded$2792 = ((x$27i13 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i13)))));
+      (heard$2794 = false);
+      ((p$27120) !== false ? ((live$2797 = (((x$27i14 = $B["map-ref"](p$27120, "ready", false)), ((x$27i14) !== false ? (((x$27i14 === $sym("null")) === false) ? (($B["equal?"](x$27i14, 0) === false) ? ($B["equal?"](x$27i14, "") === false) : false) : false) : false)) === false)), (offset$2793 = (live$2797 ? real_of$27said(at$27121) : 0.0)), set_source$21$27media(media$2785, (live$2797 ? $B["string-append"]("/live/", ((x$27i15 = $B["map-ref"](p$27120, "file", 0)), ($B["string?"](x$27i15) ? x$27i15 : ($B["number?"](x$27i15) ? $B["number->string"](x$27i15) : ""))), "?t=", $B["number->string"](at$27121), (((x$27i16 = $B["map-ref"](p$27120, "format", 0)), ((x$27i16) !== false ? (((x$27i16 === $sym("null")) === false) ? (($B["equal?"](x$27i16, 0) === false) ? ($B["equal?"](x$27i16, "") === false) : false) : false) : false)) ? $B["string-append"]("&format=", ((x$27i17 = $B["map-ref"](p$27120, "format", 0)), ($B["string?"](x$27i17) ? x$27i17 : ($B["number?"](x$27i17) ? $B["number->string"](x$27i17) : "")))) : "")) : ((x$27i18 = $B["map-ref"](p$27120, "source", "")), ($B["string?"](x$27i18) ? x$27i18 : ($B["number?"](x$27i18) ? $B["number->string"](x$27i18) : "")))))) : ((src$27123 = ((x$27i19 = $B["map-ref"](item, "src", "")), ($B["string?"](x$27i19) ? x$27i19 : ($B["number?"](x$27i19) ? $B["number->string"](x$27i19) : "")))), (live$2797 = ((x$27i20 = $B["map-ref"](item, "live", false)), ((x$27i20) !== false ? (((x$27i20 === $sym("null")) === false) ? (($B["equal?"](x$27i20, 0) === false) ? ($B["equal?"](x$27i20, "") === false) : false) : false) : false))), (offset$2793 = (live$2797 ? real_of$27said(at$27121) : 0.0)), set_source$21$27media(media$2785, (live$2797 ? $B["string-append"](src$27123, "?t=", $B["number->string"](at$27121)) : src$27123))));
+      (((live$2797 === false) ? (at$27121 > 0) : false) ? on_once$27dom(media$2785, loadedmetadata$27media, function (e) {
+        return seek$21$27media(media$2785, expected$27105());
       }) : false);
-      ((pictured$27112 = ((or$27value$27113 = ((p$27108) !== false ? true : false)), (or$27value$27113 ? or$27value$27113 : $B["equal?"]($B["map-ref"](item, "kind", ""), "video")))), set_hidden$21$27dom(media$2773, ((or$27value$27114 = (pictured$27112 === false)), (or$27value$27114 ? or$27value$27114 : bar$2787))), set_hidden$21$27dom(art$2774, (pictured$27112 ? (bar$2787 === false) : false)));
-      set_attribute$21$27dom(art$2774, "src", ((x$27i19 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i19) ? x$27i19 : ($B["number?"](x$27i19) ? $B["number->string"](x$27i19) : ""))));
-      labels$21$2795(item, ((x$27i20 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i20) ? x$27i20 : ($B["number?"](x$27i20) ? $B["number->string"](x$27i20) : ""))), $B["string-append"]("/artist/", ((x$27i21 = $B["map-ref"](item, "artist_id", "")), ($B["string?"](x$27i21) ? x$27i21 : ($B["number?"](x$27i21) ? $B["number->string"](x$27i21) : "")))), ((x$27i22 = $B["map-ref"](item, "album", "")), ($B["string?"](x$27i22) ? x$27i22 : ($B["number?"](x$27i22) ? $B["number->string"](x$27i22) : ""))), (((x$27i23 = $B["map-ref"](item, "album_id", 0)), ((x$27i23) !== false ? (((x$27i23 === $sym("null")) === false) ? (($B["equal?"](x$27i23, 0) === false) ? ($B["equal?"](x$27i23, "") === false) : false) : false) : false)) ? $B["string-append"]("/album/", ((x$27i24 = $B["map-ref"](item, "album_id", 0)), ($B["string?"](x$27i24) ? x$27i24 : ($B["number?"](x$27i24) ? $B["number->string"](x$27i24) : "")))) : "#"));
-      media_session$21$27media(((x$27i25 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i25) ? x$27i25 : ($B["number?"](x$27i25) ? $B["number->string"](x$27i25) : ""))), ((x$27i26 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i26) ? x$27i26 : ($B["number?"](x$27i26) ? $B["number->string"](x$27i26) : ""))), ((x$27i27 = $B["map-ref"](item, "album", "")), ($B["string?"](x$27i27) ? x$27i27 : ($B["number?"](x$27i27) ? $B["number->string"](x$27i27) : ""))), ((x$27i28 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i28) ? x$27i28 : ($B["number?"](x$27i28) ? $B["number->string"](x$27i28) : ""))));
-      return $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 3, options)(item, p$27108);
+      ((pictured$27124 = ((or$27value$27125 = ((p$27120) !== false ? true : false)), (or$27value$27125 ? or$27value$27125 : $B["equal?"]($B["map-ref"](item, "kind", ""), "video")))), set_hidden$21$27dom(media$2785, ((or$27value$27126 = (pictured$27124 === false)), (or$27value$27126 ? or$27value$27126 : bar$2799))), set_hidden$21$27dom(art$2786, (pictured$27124 ? (bar$2799 === false) : false)));
+      set_attribute$21$27dom(art$2786, "src", ((x$27i21 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i21) ? x$27i21 : ($B["number?"](x$27i21) ? $B["number->string"](x$27i21) : ""))));
+      labels$21$27107(item, ((x$27i22 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i22) ? x$27i22 : ($B["number?"](x$27i22) ? $B["number->string"](x$27i22) : ""))), $B["string-append"]("/artist/", ((x$27i23 = $B["map-ref"](item, "artist_id", "")), ($B["string?"](x$27i23) ? x$27i23 : ($B["number?"](x$27i23) ? $B["number->string"](x$27i23) : "")))), ((x$27i24 = $B["map-ref"](item, "album", "")), ($B["string?"](x$27i24) ? x$27i24 : ($B["number?"](x$27i24) ? $B["number->string"](x$27i24) : ""))), (((x$27i25 = $B["map-ref"](item, "album_id", 0)), ((x$27i25) !== false ? (((x$27i25 === $sym("null")) === false) ? (($B["equal?"](x$27i25, 0) === false) ? ($B["equal?"](x$27i25, "") === false) : false) : false) : false)) ? $B["string-append"]("/album/", ((x$27i26 = $B["map-ref"](item, "album_id", 0)), ($B["string?"](x$27i26) ? x$27i26 : ($B["number?"](x$27i26) ? $B["number->string"](x$27i26) : "")))) : "#"));
+      media_session$21$27media(((x$27i27 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i27) ? x$27i27 : ($B["number?"](x$27i27) ? $B["number->string"](x$27i27) : ""))), ((x$27i28 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i28) ? x$27i28 : ($B["number?"](x$27i28) ? $B["number->string"](x$27i28) : ""))), ((x$27i29 = $B["map-ref"](item, "album", "")), ($B["string?"](x$27i29) ? x$27i29 : ($B["number?"](x$27i29) ? $B["number->string"](x$27i29) : ""))), ((x$27i30 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i30) ? x$27i30 : ($B["number?"](x$27i30) ? $B["number->string"](x$27i30) : ""))));
+      $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 3, options)(item, p$27120);
+      return tracks_from$21$27tracks(media$2785, offset$2793);
     });
-    (play_or_not$2797 = function () {
-      let x$27i29;
-      if (((x$27i29 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i29) !== false ? (((x$27i29 === $sym("null")) === false) ? (($B["equal?"](x$27i29, 0) === false) ? ($B["equal?"](x$27i29, "") === false) : false) : false) : false))) {
-        return pause$21$27media(media$2773);
+    (play_or_not$27109 = function () {
+      let x$27i31;
+      if (((x$27i31 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i31) !== false ? (((x$27i31 === $sym("null")) === false) ? (($B["equal?"](x$27i31, 0) === false) ? ($B["equal?"](x$27i31, "") === false) : false) : false) : false))) {
+        return pause$21$27media(media$2785);
       } else {
-        return play_then$21$27media(media$2773, function () {
-          return set_hidden$21$27dom(start$2776, true);
+        return play_then$21$27media(media$2785, function () {
+          return set_hidden$21$27dom(start$2788, true);
         }, function () {
-          return set_hidden$21$27dom(start$2776, false);
+          return set_hidden$21$27dom(start$2788, false);
         });
       }
     });
-    (render$2798 = function () {
-      let how$27124, item$27115, item$27i30, kind$2771$27i31, me$27119, n$27116, names$27120, off$27117, or$27value$2772$27i32, others$27121, players$27118, repeat$27123, shuffle$27122, title$27125, x$27i33, x$27i34, x$27i35, x$27i36, x$27i37, x$27i38, x$27i39, x$27i41, x$27i42, x$27i43, x$27i44;
-      (item$27115 = current$2792());
-      (n$27116 = $B["vector-length"](items$2790()));
-      set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "count", "]"), "span"), ((n$27116 === 0) ? "" : ((n$27116 === 1) ? "1 item" : $B["string-append"]($B["number->string"](n$27116), " items"))));
-      ((item$27115 === false) ? ((loaded$2780 = 0), pause$21$27media(media$2773), clear_source$21$27media(media$2773), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "title", "]"), "span"), "Nothing playing")) : ((((item$27i30 = item$27115), ((kind$2771$27i31 = $B["map-ref"](item$27i30, "kind", "")), ((or$27value$2772$27i32 = $B["equal?"](kind$2771$27i31, "film")), (or$27value$2772$27i32 ? or$27value$2772$27i32 : $B["equal?"](kind$2771$27i31, "episode"))))) ? (film_of$2788(item$27115) === false) : false) ? (($B["equal?"]($B["map-ref"](item$27115, "id", 0), loaded$2780) ? false : ((loaded$2780 = ((x$27i33 = $B["map-ref"](item$27115, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i33))))), pause$21$27media(media$2773), clear_source$21$27media(media$2773), set_hidden$21$27dom(media$2773, true), set_hidden$21$27dom(art$2774, false), set_attribute$21$27dom(art$2774, "src", ((x$27i34 = $B["map-ref"](item$27115, "art", "")), ($B["string?"](x$27i34) ? x$27i34 : ($B["number?"](x$27i34) ? $B["number->string"](x$27i34) : "")))), labels$21$2795(item$27115, ((x$27i35 = $B["map-ref"](item$27115, "label", "")), ($B["string?"](x$27i35) ? x$27i35 : ($B["number?"](x$27i35) ? $B["number->string"](x$27i35) : ""))), ((x$27i36 = $B["map-ref"](item$27115, "src", "")), ($B["string?"](x$27i36) ? x$27i36 : ($B["number?"](x$27i36) ? $B["number->string"](x$27i36) : ""))), "", "#"))), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock(expected$2793())), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "length", "]"), "span"), clock$27clock(real_of$27said($B["map-ref"](item$27115, "duration", 0)))), (dragging$2783 ? false : (set_attribute$21$27dom(seek$2775, "max", $B["number->string"](((x$27i37 = $B["map-ref"](item$27115, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i37)))))), set_field$21$27dom(seek$2775, $B["number->string"](((x$27i38 = expected$2793()), $B["exact"]($B["floor"](real_of$27said(x$27i38))))))))) : (($B["equal?"]($B["map-ref"](item$27115, "id", 0), loaded$2780) === false) ? (load$27dom$2796(item$27115), play_or_not$2797()) : (play_or_not$2797(), ((off$27117 = (position$2794() - expected$2793())), (((((x$27i39 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i39) !== false ? (((x$27i39 === $sym("null")) === false) ? (($B["equal?"](x$27i39, 0) === false) ? ($B["equal?"](x$27i39, "") === false) : false) : false) : false)) === false) ? (media_ready$3f$27media(media$2773) ? (((off$27117 < 0.0) ? (0.0 - off$27117) : off$27117) > (live$2785 ? 3.0 : 1.0)) : false) : false) ? (live$2785 ? (load$27dom$2796(item$27115), play_or_not$2797()) : seek$21$27media(media$2773, expected$2793())) : false))))));
-      ((players$27118 = $B["map-ref"](told$2789(), "players", $B["vector"]())), (me$27119 = browser_id$27socket()), (names$27120 = function (i) {
-        let x$27i40;
+    (render$27110 = function () {
+      let how$27136, item$27127, item$27i32, kind$2783$27i33, me$27131, n$27128, names$27132, off$27129, or$27value$2784$27i34, others$27133, players$27130, repeat$27135, shuffle$27134, title$27137, x$27i35, x$27i36, x$27i37, x$27i38, x$27i39, x$27i40, x$27i41, x$27i43, x$27i44, x$27i45, x$27i46;
+      (item$27127 = current$27104());
+      (n$27128 = $B["vector-length"](items$27102()));
+      set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "count", "]"), "span"), ((n$27128 === 0) ? "" : ((n$27128 === 1) ? "1 item" : $B["string-append"]($B["number->string"](n$27128), " items"))));
+      ((item$27127 === false) ? ((loaded$2792 = 0), pause$21$27media(media$2785), clear_source$21$27media(media$2785), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "title", "]"), "span"), "Nothing playing")) : ((((item$27i32 = item$27127), ((kind$2783$27i33 = $B["map-ref"](item$27i32, "kind", "")), ((or$27value$2784$27i34 = $B["equal?"](kind$2783$27i33, "film")), (or$27value$2784$27i34 ? or$27value$2784$27i34 : $B["equal?"](kind$2783$27i33, "episode"))))) ? (film_of$27100(item$27127) === false) : false) ? (($B["equal?"]($B["map-ref"](item$27127, "id", 0), loaded$2792) ? false : ((loaded$2792 = ((x$27i35 = $B["map-ref"](item$27127, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i35))))), pause$21$27media(media$2785), clear_source$21$27media(media$2785), set_hidden$21$27dom(media$2785, true), set_hidden$21$27dom(art$2786, false), set_attribute$21$27dom(art$2786, "src", ((x$27i36 = $B["map-ref"](item$27127, "art", "")), ($B["string?"](x$27i36) ? x$27i36 : ($B["number?"](x$27i36) ? $B["number->string"](x$27i36) : "")))), labels$21$27107(item$27127, ((x$27i37 = $B["map-ref"](item$27127, "label", "")), ($B["string?"](x$27i37) ? x$27i37 : ($B["number?"](x$27i37) ? $B["number->string"](x$27i37) : ""))), ((x$27i38 = $B["map-ref"](item$27127, "src", "")), ($B["string?"](x$27i38) ? x$27i38 : ($B["number?"](x$27i38) ? $B["number->string"](x$27i38) : ""))), "", "#"))), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock(expected$27105())), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "length", "]"), "span"), clock$27clock(real_of$27said($B["map-ref"](item$27127, "duration", 0)))), (dragging$2795 ? false : (set_attribute$21$27dom(seek$2787, "max", $B["number->string"](((x$27i39 = $B["map-ref"](item$27127, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i39)))))), set_field$21$27dom(seek$2787, $B["number->string"](((x$27i40 = expected$27105()), $B["exact"]($B["floor"](real_of$27said(x$27i40))))))))) : (($B["equal?"]($B["map-ref"](item$27127, "id", 0), loaded$2792) === false) ? (load$27dom$27108(item$27127), play_or_not$27109()) : (play_or_not$27109(), ((off$27129 = (position$27106() - expected$27105())), (((((x$27i41 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i41) !== false ? (((x$27i41 === $sym("null")) === false) ? (($B["equal?"](x$27i41, 0) === false) ? ($B["equal?"](x$27i41, "") === false) : false) : false) : false)) === false) ? (media_ready$3f$27media(media$2785) ? (((off$27129 < 0.0) ? (0.0 - off$27129) : off$27129) > (live$2797 ? 3.0 : 1.0)) : false) : false) ? (live$2797 ? (load$27dom$27108(item$27127), play_or_not$27109()) : seek$21$27media(media$2785, expected$27105())) : false))))));
+      ((players$27130 = $B["map-ref"](told$27101(), "players", $B["vector"]())), (me$27131 = browser_id$27socket()), (names$27132 = function (i) {
+        let x$27i42;
         for (;;) {
-          if ((i >= $B["vector-length"](players$27118))) {
+          if ((i >= $B["vector-length"](players$27130))) {
             return null;
           } else {
-            if ($B["equal?"]($B["map-ref"]($B["vector-ref"](players$27118, i), "id", ""), me$27119)) {
+            if ($B["equal?"]($B["map-ref"]($B["vector-ref"](players$27130, i), "id", ""), me$27131)) {
               const $t0 = (i + 1);
               i = $t0;
               continue;
             } else {
-              return $B["cons"](((x$27i40 = $B["map-ref"]($B["vector-ref"](players$27118, i), "name", "")), ($B["string?"](x$27i40) ? x$27i40 : ($B["number?"](x$27i40) ? $B["number->string"](x$27i40) : ""))), names$27120((i + 1)));
+              return $B["cons"](((x$27i42 = $B["map-ref"]($B["vector-ref"](players$27130, i), "name", "")), ($B["string?"](x$27i42) ? x$27i42 : ($B["number?"](x$27i42) ? $B["number->string"](x$27i42) : ""))), names$27132((i + 1)));
             }
           }
         }
-      }), ((others$27121 = ($B["vector?"](players$27118) ? names$27120(0) : null)), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "note", "]"), "span"), ($B["null?"](others$27121) ? "" : $B["string-append"]("Also playing on: ", join_names$27player(others$27121))))));
-      set_hidden$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "play", "]"), "button"), (((x$27i41 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i41) !== false ? (((x$27i41 === $sym("null")) === false) ? (($B["equal?"](x$27i41, 0) === false) ? ($B["equal?"](x$27i41, "") === false) : false) : false) : false)) === false));
-      set_hidden$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "pause", "]"), "button"), ((x$27i42 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i42) !== false ? (((x$27i42 === $sym("null")) === false) ? (($B["equal?"](x$27i42, 0) === false) ? ($B["equal?"](x$27i42, "") === false) : false) : false) : false)));
-      ((shuffle$27122 = query_in$27dom(root, "[data-player=shuffle]")), (repeat$27123 = query_in$27dom(root, "[data-player=repeat]")), (how$27124 = ((x$27i43 = $B["map-ref"](told$2789(), "repeat", "off")), ($B["string?"](x$27i43) ? x$27i43 : ($B["number?"](x$27i43) ? $B["number->string"](x$27i43) : "")))), ((shuffle$27122) !== false ? toggle_class$21$27dom(shuffle$27122, "on", ((x$27i44 = $B["map-ref"](told$2789(), "shuffle", false)), ((x$27i44) !== false ? (((x$27i44 === $sym("null")) === false) ? (($B["equal?"](x$27i44, 0) === false) ? ($B["equal?"](x$27i44, "") === false) : false) : false) : false))) : false), ((repeat$27123) !== false ? ((title$27125 = $B["string-append"]("Repeat: ", ($B["equal?"](how$27124, "one") ? "this one" : how$27124))), toggle_class$21$27dom(repeat$27123, "on", ($B["equal?"](how$27124, "off") === false)), set_title$21$27dom(repeat$27123, title$27125), set_attribute$21$27dom(repeat$27123, "aria-label", title$27125)) : false));
-      return list_items$27100();
+      }), ((others$27133 = ($B["vector?"](players$27130) ? names$27132(0) : null)), set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "note", "]"), "span"), ($B["null?"](others$27133) ? "" : $B["string-append"]("Also playing on: ", join_names$27player(others$27133))))));
+      set_hidden$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "play", "]"), "button"), (((x$27i43 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i43) !== false ? (((x$27i43 === $sym("null")) === false) ? (($B["equal?"](x$27i43, 0) === false) ? ($B["equal?"](x$27i43, "") === false) : false) : false) : false)) === false));
+      set_hidden$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "pause", "]"), "button"), ((x$27i44 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i44) !== false ? (((x$27i44 === $sym("null")) === false) ? (($B["equal?"](x$27i44, 0) === false) ? ($B["equal?"](x$27i44, "") === false) : false) : false) : false)));
+      ((shuffle$27134 = query_in$27dom(root, "[data-player=shuffle]")), (repeat$27135 = query_in$27dom(root, "[data-player=repeat]")), (how$27136 = ((x$27i45 = $B["map-ref"](told$27101(), "repeat", "off")), ($B["string?"](x$27i45) ? x$27i45 : ($B["number?"](x$27i45) ? $B["number->string"](x$27i45) : "")))), ((shuffle$27134) !== false ? toggle_class$21$27dom(shuffle$27134, "on", ((x$27i46 = $B["map-ref"](told$27101(), "shuffle", false)), ((x$27i46) !== false ? (((x$27i46 === $sym("null")) === false) ? (($B["equal?"](x$27i46, 0) === false) ? ($B["equal?"](x$27i46, "") === false) : false) : false) : false))) : false), ((repeat$27135) !== false ? ((title$27137 = $B["string-append"]("Repeat: ", ($B["equal?"](how$27136, "one") ? "this one" : how$27136))), toggle_class$21$27dom(repeat$27135, "on", ($B["equal?"](how$27136, "off") === false)), set_title$21$27dom(repeat$27135, title$27137), set_attribute$21$27dom(repeat$27135, "aria-label", title$27137)) : false));
+      return list_items$27112();
     });
-    (row$21$2799 = function (box, item, i) {
-      let a$27138, act$21$27133, acts$27130, art$27131, kind$27132, n$27136, pic$27137, row$27126, sub$27129, tile$27135, title$27128, words$27127, x$27i45, x$27i46, x$27i47, x$27i48, x$27i49, x$27i50, x$27i51;
-      (row$27126 = make_element$27dom("div"));
-      (words$27127 = make_element$27dom("div"));
-      (title$27128 = make_element$27dom("div"));
-      (sub$27129 = make_element$27dom("div"));
-      (acts$27130 = make_element$27dom("div"));
-      (art$27131 = ((x$27i45 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i45) ? x$27i45 : ($B["number?"](x$27i45) ? $B["number->string"](x$27i45) : ""))));
-      (kind$27132 = $B["map-ref"](item, "kind", ""));
-      (act$21$27133 = function (name, mark, label) {
-        let b$27134;
-        (b$27134 = make_element$27dom("button"));
-        set_attribute$21$27dom(b$27134, "type", "button");
-        set_attribute$21$27dom(b$27134, "data-act", name);
-        set_text$21$27dom(b$27134, mark);
-        set_title$21$27dom(b$27134, label);
-        set_attribute$21$27dom(b$27134, "aria-label", label);
-        return append$21$27dom(acts$27130, b$27134);
+    (row$21$27111 = function (box, item, i) {
+      let a$27150, act$21$27145, acts$27142, art$27143, kind$27144, n$27148, pic$27149, row$27138, sub$27141, tile$27147, title$27140, words$27139, x$27i47, x$27i48, x$27i49, x$27i50, x$27i51, x$27i52, x$27i53;
+      (row$27138 = make_element$27dom("div"));
+      (words$27139 = make_element$27dom("div"));
+      (title$27140 = make_element$27dom("div"));
+      (sub$27141 = make_element$27dom("div"));
+      (acts$27142 = make_element$27dom("div"));
+      (art$27143 = ((x$27i47 = $B["map-ref"](item, "art", "")), ($B["string?"](x$27i47) ? x$27i47 : ($B["number?"](x$27i47) ? $B["number->string"](x$27i47) : ""))));
+      (kind$27144 = $B["map-ref"](item, "kind", ""));
+      (act$21$27145 = function (name, mark, label) {
+        let b$27146;
+        (b$27146 = make_element$27dom("button"));
+        set_attribute$21$27dom(b$27146, "type", "button");
+        set_attribute$21$27dom(b$27146, "data-act", name);
+        set_text$21$27dom(b$27146, mark);
+        set_title$21$27dom(b$27146, label);
+        set_attribute$21$27dom(b$27146, "aria-label", label);
+        return append$21$27dom(acts$27142, b$27146);
       });
-      set_class$21$27dom(row$27126, ((i === $B["map-ref"](told$2789(), "at", 0)) ? "queue-row now" : "queue-row"));
-      set_attribute$21$27dom(row$27126, "data-item", ((x$27i46 = $B["map-ref"](item, "id", 0)), ($B["string?"](x$27i46) ? x$27i46 : ($B["number?"](x$27i46) ? $B["number->string"](x$27i46) : ""))));
-      ($B["equal?"](art$27131, "") ? ((tile$27135 = make_element$27dom("div")), (n$27136 = (((x$27i47 = $B["map-ref"](item, "song", 0)), ((x$27i47) !== false ? (((x$27i47 === $sym("null")) === false) ? (($B["equal?"](x$27i47, 0) === false) ? ($B["equal?"](x$27i47, "") === false) : false) : false) : false)) ? ((x$27i48 = $B["map-ref"](item, "song", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i48)))) : ((x$27i49 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i49)))))), set_class$21$27dom(tile$27135, "queue-tile"), set_style$21$27dom(tile$27135, "background", $B["string-append"]("hsl(", $B["number->string"]($B["modulo"]((n$27136 * 47), 360)), ", 38%, 30%)")), append$21$27dom(row$27126, tile$27135)) : ((pic$27137 = make_element$27dom("img")), set_attribute$21$27dom(pic$27137, "src", art$27131), set_attribute$21$27dom(pic$27137, "alt", ""), set_attribute$21$27dom(pic$27137, "loading", "lazy"), append$21$27dom(row$27126, pic$27137)));
-      set_style$21$27dom(words$27127, "min-width", "0");
-      set_class$21$27dom(title$27128, "queue-title");
-      set_text$21$27dom(title$27128, $B["string-append"](((x$27i50 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i50) ? x$27i50 : ($B["number?"](x$27i50) ? $B["number->string"](x$27i50) : ""))), ($B["equal?"](kind$27132, "video") ? "  (video)" : ($B["equal?"](kind$27132, "film") ? "  (film)" : ""))));
-      set_class$21$27dom(sub$27129, "queue-sub");
-      set_text$21$27dom(sub$27129, $B["string-append"](((a$27138 = ((x$27i51 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i51) ? x$27i51 : ($B["number?"](x$27i51) ? $B["number->string"](x$27i51) : "")))), ($B["equal?"](a$27138, "") ? "" : $B["string-append"](a$27138, " \xc2\xb7 "))), clock$27clock(real_of$27said($B["map-ref"](item, "duration", 0)))));
-      append$21$27dom(words$27127, title$27128);
-      append$21$27dom(words$27127, sub$27129);
-      act$21$27133("up", "\xe2\x96\xb2", "Up");
-      act$21$27133("down", "\xe2\x96\xbc", "Down");
-      act$21$27133("remove", "\xe2\x9c\x95", "Remove");
-      append$21$27dom(row$27126, words$27127);
-      append$21$27dom(row$27126, acts$27130);
-      return append$21$27dom(box, row$27126);
+      set_class$21$27dom(row$27138, ((i === $B["map-ref"](told$27101(), "at", 0)) ? "queue-row now" : "queue-row"));
+      set_attribute$21$27dom(row$27138, "data-item", ((x$27i48 = $B["map-ref"](item, "id", 0)), ($B["string?"](x$27i48) ? x$27i48 : ($B["number?"](x$27i48) ? $B["number->string"](x$27i48) : ""))));
+      ($B["equal?"](art$27143, "") ? ((tile$27147 = make_element$27dom("div")), (n$27148 = (((x$27i49 = $B["map-ref"](item, "song", 0)), ((x$27i49) !== false ? (((x$27i49 === $sym("null")) === false) ? (($B["equal?"](x$27i49, 0) === false) ? ($B["equal?"](x$27i49, "") === false) : false) : false) : false)) ? ((x$27i50 = $B["map-ref"](item, "song", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i50)))) : ((x$27i51 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i51)))))), set_class$21$27dom(tile$27147, "queue-tile"), set_style$21$27dom(tile$27147, "background", $B["string-append"]("hsl(", $B["number->string"]($B["modulo"]((n$27148 * 47), 360)), ", 38%, 30%)")), append$21$27dom(row$27138, tile$27147)) : ((pic$27149 = make_element$27dom("img")), set_attribute$21$27dom(pic$27149, "src", art$27143), set_attribute$21$27dom(pic$27149, "alt", ""), set_attribute$21$27dom(pic$27149, "loading", "lazy"), append$21$27dom(row$27138, pic$27149)));
+      set_style$21$27dom(words$27139, "min-width", "0");
+      set_class$21$27dom(title$27140, "queue-title");
+      set_text$21$27dom(title$27140, $B["string-append"](((x$27i52 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i52) ? x$27i52 : ($B["number?"](x$27i52) ? $B["number->string"](x$27i52) : ""))), ($B["equal?"](kind$27144, "video") ? "  (video)" : ($B["equal?"](kind$27144, "film") ? "  (film)" : ""))));
+      set_class$21$27dom(sub$27141, "queue-sub");
+      set_text$21$27dom(sub$27141, $B["string-append"](((a$27150 = ((x$27i53 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i53) ? x$27i53 : ($B["number?"](x$27i53) ? $B["number->string"](x$27i53) : "")))), ($B["equal?"](a$27150, "") ? "" : $B["string-append"](a$27150, " \xc2\xb7 "))), clock$27clock(real_of$27said($B["map-ref"](item, "duration", 0)))));
+      append$21$27dom(words$27139, title$27140);
+      append$21$27dom(words$27139, sub$27141);
+      act$21$27145("up", "\xe2\x96\xb2", "Up");
+      act$21$27145("down", "\xe2\x96\xbc", "Down");
+      act$21$27145("remove", "\xe2\x9c\x95", "Remove");
+      append$21$27dom(row$27138, words$27139);
+      append$21$27dom(row$27138, acts$27142);
+      return append$21$27dom(box, row$27138);
     });
-    (list_items$27100 = function () {
-      let all$27140, box$27139, each$27145, ids$27141, key$27142, or$27value$27143, p$27144, x$27i53;
-      (box$27139 = query_in$27dom(root, "[data-p=items]"));
-      (all$27140 = items$2790());
-      (ids$27141 = function (i) {
-        let x$27i52;
-        if ((i >= $B["vector-length"](all$27140))) {
+    (list_items$27112 = function () {
+      let all$27152, box$27151, each$27157, ids$27153, key$27154, or$27value$27155, p$27156, x$27i55;
+      (box$27151 = query_in$27dom(root, "[data-p=items]"));
+      (all$27152 = items$27102());
+      (ids$27153 = function (i) {
+        let x$27i54;
+        if ((i >= $B["vector-length"](all$27152))) {
           return "";
         } else {
-          return $B["string-append"](",", ((x$27i52 = $B["map-ref"]($B["vector-ref"](all$27140, i), "id", 0)), ($B["string?"](x$27i52) ? x$27i52 : ($B["number?"](x$27i52) ? $B["number->string"](x$27i52) : ""))), ids$27141((i + 1)));
+          return $B["string-append"](",", ((x$27i54 = $B["map-ref"]($B["vector-ref"](all$27152, i), "id", 0)), ($B["string?"](x$27i54) ? x$27i54 : ($B["number?"](x$27i54) ? $B["number->string"](x$27i54) : ""))), ids$27153((i + 1)));
         }
       });
-      (key$27142 = $B["string-append"](((x$27i53 = $B["map-ref"](told$2789(), "at", 0)), ($B["string?"](x$27i53) ? x$27i53 : ($B["number?"](x$27i53) ? $B["number->string"](x$27i53) : ""))), ":", ids$27141(0)));
-      if (((or$27value$27143 = (box$27139 === false)), (or$27value$27143 ? or$27value$27143 : $B["equal?"](key$27142, listed$2784)))) {
+      (key$27154 = $B["string-append"](((x$27i55 = $B["map-ref"](told$27101(), "at", 0)), ($B["string?"](x$27i55) ? x$27i55 : ($B["number?"](x$27i55) ? $B["number->string"](x$27i55) : ""))), ":", ids$27153(0)));
+      if (((or$27value$27155 = (box$27151 === false)), (or$27value$27155 ? or$27value$27155 : $B["equal?"](key$27154, listed$2796)))) {
         return false;
       } else {
-        (listed$2784 = key$27142);
-        clear$21$27dom(box$27139);
-        if (($B["vector-length"](all$27140) === 0)) {
-          (p$27144 = make_element$27dom("p"));
-          set_style$21$27dom(p$27144, "color", "var(--muted, #888)");
-          set_text$21$27dom(p$27144, "Empty. Play an album, an artist or a song from Music, or add one with +.");
-          return append$21$27dom(box$27139, p$27144);
+        (listed$2796 = key$27154);
+        clear$21$27dom(box$27151);
+        if (($B["vector-length"](all$27152) === 0)) {
+          (p$27156 = make_element$27dom("p"));
+          set_style$21$27dom(p$27156, "color", "var(--muted, #888)");
+          set_text$21$27dom(p$27156, "Empty. Play an album, an artist or a song from Music, or add one with +.");
+          return append$21$27dom(box$27151, p$27156);
         } else {
-          (each$27145 = function (i) {
+          (each$27157 = function (i) {
             for (;;) {
-              if ((i < $B["vector-length"](all$27140))) {
-                row$21$2799(box$27139, $B["vector-ref"](all$27140, i), i);
+              if ((i < $B["vector-length"](all$27152))) {
+                row$21$27111(box$27151, $B["vector-ref"](all$27152, i), i);
                 const $t0 = (i + 1);
                 i = $t0;
                 continue;
@@ -1652,24 +1717,24 @@ $run(() => {
               }
             }
           });
-          return each$27145(0);
+          return each$27157(0);
         }
       }
     });
-    (queues$21$27101 = function (l) {
-      let each$27147, select$27146, x$27i57;
-      (select$27146 = query_in$27dom(root, "[data-p=queue]"));
-      if ((select$27146) !== false) {
-        clear$21$27dom(select$27146);
-        ((each$27147 = function (i) {
-          let o$27149, q$27148, x$27i54, x$27i55, x$27i56;
+    (queues$21$27113 = function (l) {
+      let each$27159, select$27158, x$27i59;
+      (select$27158 = query_in$27dom(root, "[data-p=queue]"));
+      if ((select$27158) !== false) {
+        clear$21$27dom(select$27158);
+        ((each$27159 = function (i) {
+          let o$27161, q$27160, x$27i56, x$27i57, x$27i58;
           for (;;) {
             if ((i < $B["vector-length"](l))) {
-              (q$27148 = $B["vector-ref"](l, i));
-              (o$27149 = make_element$27dom("option"));
-              set_attribute$21$27dom(o$27149, "value", ((x$27i54 = $B["map-ref"](q$27148, "id", 0)), ($B["string?"](x$27i54) ? x$27i54 : ($B["number?"](x$27i54) ? $B["number->string"](x$27i54) : ""))));
-              set_text$21$27dom(o$27149, $B["string-append"](((x$27i55 = $B["map-ref"](q$27148, "name", "")), ($B["string?"](x$27i55) ? x$27i55 : ($B["number?"](x$27i55) ? $B["number->string"](x$27i55) : ""))), " (", ((x$27i56 = $B["map-ref"](q$27148, "n", 0)), ($B["string?"](x$27i56) ? x$27i56 : ($B["number?"](x$27i56) ? $B["number->string"](x$27i56) : ""))), ")"));
-              append$21$27dom(select$27146, o$27149);
+              (q$27160 = $B["vector-ref"](l, i));
+              (o$27161 = make_element$27dom("option"));
+              set_attribute$21$27dom(o$27161, "value", ((x$27i56 = $B["map-ref"](q$27160, "id", 0)), ($B["string?"](x$27i56) ? x$27i56 : ($B["number?"](x$27i56) ? $B["number->string"](x$27i56) : ""))));
+              set_text$21$27dom(o$27161, $B["string-append"](((x$27i57 = $B["map-ref"](q$27160, "name", "")), ($B["string?"](x$27i57) ? x$27i57 : ($B["number?"](x$27i57) ? $B["number->string"](x$27i57) : ""))), " (", ((x$27i58 = $B["map-ref"](q$27160, "n", 0)), ($B["string?"](x$27i58) ? x$27i58 : ($B["number?"](x$27i58) ? $B["number->string"](x$27i58) : ""))), ")"));
+              append$21$27dom(select$27158, o$27161);
               const $t0 = (i + 1);
               i = $t0;
               continue;
@@ -1677,9 +1742,9 @@ $run(() => {
               return false;
             }
           }
-        }), each$27147(0));
-        if ((state$2778) !== false) {
-          return set_field$21$27dom(select$27146, ((x$27i57 = $B["map-ref"](told$2789(), "id", 0)), ($B["string?"](x$27i57) ? x$27i57 : ($B["number?"](x$27i57) ? $B["number->string"](x$27i57) : ""))));
+        }), each$27159(0));
+        if ((state$2790) !== false) {
+          return set_field$21$27dom(select$27158, ((x$27i59 = $B["map-ref"](told$27101(), "id", 0)), ($B["string?"](x$27i59) ? x$27i59 : ($B["number?"](x$27i59) ? $B["number->string"](x$27i59) : ""))));
         } else {
           return false;
         }
@@ -1687,102 +1752,102 @@ $run(() => {
         return false;
       }
     });
-    (wake$27102 = function (queue) {
-      let msg$27i58;
-      (asleep$2786 = false);
-      (wanted$2777 = queue);
-      (loaded$2780 = 0);
-      (listed$2784 = "");
+    (wake$27114 = function (queue) {
+      let msg$27i60;
+      (asleep$2798 = false);
+      (wanted$2789 = queue);
+      (loaded$2792 = 0);
+      (listed$2796 = "");
       $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 4, options)();
-      (msg$27i58 = $B["map-of"]("type", "player", "queue", wanted$2777));
+      (msg$27i60 = $B["map-of"]("type", "player", "queue", wanted$2789));
       if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i58));
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i60));
       } else {
         return false;
       }
     });
-    (sleep$27103 = function () {
-      let msg$27i59;
-      (asleep$2786 = true);
-      (state$2778 = false);
-      (loaded$2780 = 0);
-      pause$21$27media(media$2773);
-      clear_source$21$27media(media$2773);
-      $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 5, options)();
-      (msg$27i59 = $B["map-of"]("type", "player", "stop", true));
-      if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i59));
-      } else {
-        return false;
-      }
-    });
-    (number_in$27104 = function (e) {
-      let x$27i60;
-      (x$27i60 = $B["string->number"](value_of$27dom(e)));
-      return $B["exact"]($B["floor"](real_of$27said(x$27i60)));
-    });
-    ((handler$27i62 = function (text, m) {
+    (sleep$27115 = function () {
       let msg$27i61;
-      if (asleep$2786) {
-        return false;
-      } else {
-        (msg$27i61 = $B["map-of"]("type", "player", "queue", wanted$2777));
-        if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i61));
-        } else {
-          return false;
-        }
-      }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i62)))));
-    ((handler$27i63 = function (text, m) {
-      return queues$21$27101($B["map-ref"](m, "queues", $B["vector"]()));
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queues", $B["append"]($B["map-ref"](handlers$27socket, "queues", null), $listFromEnd(handler$27i63)))));
-    ((handler$27i65 = function (text, m) {
-      let or$27value$27150, x$27i64;
-      if ((((or$27value$27150 = asleep$2786), (or$27value$27150 ? or$27value$27150 : ((wanted$2777 > 0) ? ($B["equal?"]($B["map-ref"](m, "id", 0), wanted$2777) === false) : false)))) !== false) {
-        return false;
-      } else {
-        (wanted$2777 = ((x$27i64 = $B["map-ref"](m, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i64)))));
-        (queue_now$27player = wanted$2777);
-        (state$2778 = m);
-        (received$2779 = now_ms$27page());
-        set_field$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "queue", "]"), "select"), $B["number->string"](wanted$2777));
-        ((($B["equal?"](path$27page(), "/music/player") ? (bar$2787 === false) : false)) !== false ? replace_address$21$27page($B["string-append"]("/music/player?", query_with$27page("queue", $B["number->string"](wanted$2777)))) : false);
-        return render$2798();
-      }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue", $B["append"]($B["map-ref"](handlers$27socket, "queue", null), $listFromEnd(handler$27i65)))));
-    ((handler$27i68 = function (text, m) {
-      let msg$27i67, x$27i66;
-      if (asleep$2786) {
-        return false;
-      } else {
-        (wanted$2777 = ((x$27i66 = $B["map-ref"](m, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i66)))));
-        (msg$27i67 = $B["map-of"]("type", "player", "queue", wanted$2777));
-        if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i67));
-        } else {
-          return false;
-        }
-      }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue-made", $B["append"]($B["map-ref"](handlers$27socket, "queue-made", null), $listFromEnd(handler$27i68)))));
-    ((select$27151 = part_in$27dom(root, $B["string-append"]("[data-p=", "queue", "]"), "select")), on$27dom(select$27151, change$27dom, function (e) {
-      let msg$27i69;
-      (wanted$2777 = number_in$27104(select$27151));
-      (loaded$2780 = 0);
-      (msg$27i69 = $B["map-of"]("type", "player", "queue", wanted$2777));
+      (asleep$2798 = true);
+      (state$2790 = false);
+      (loaded$2792 = 0);
+      pause$21$27media(media$2785);
+      clear_source$21$27media(media$2785);
+      $B["%record-ref"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", 5, options)();
+      (msg$27i61 = $B["map-of"]("type", "player", "stop", true));
       if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i69));
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i61));
+      } else {
+        return false;
+      }
+    });
+    (number_in$27116 = function (e) {
+      let x$27i62;
+      (x$27i62 = $B["string->number"](value_of$27dom(e)));
+      return $B["exact"]($B["floor"](real_of$27said(x$27i62)));
+    });
+    ((handler$27i64 = function (text, m) {
+      let msg$27i63;
+      if (asleep$2798) {
+        return false;
+      } else {
+        (msg$27i63 = $B["map-of"]("type", "player", "queue", wanted$2789));
+        if ((open_socket$27socket) !== false) {
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i63));
+        } else {
+          return false;
+        }
+      }
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i64)))));
+    ((handler$27i65 = function (text, m) {
+      return queues$21$27113($B["map-ref"](m, "queues", $B["vector"]()));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queues", $B["append"]($B["map-ref"](handlers$27socket, "queues", null), $listFromEnd(handler$27i65)))));
+    ((handler$27i67 = function (text, m) {
+      let or$27value$27162, x$27i66;
+      if ((((or$27value$27162 = asleep$2798), (or$27value$27162 ? or$27value$27162 : ((wanted$2789 > 0) ? ($B["equal?"]($B["map-ref"](m, "id", 0), wanted$2789) === false) : false)))) !== false) {
+        return false;
+      } else {
+        (wanted$2789 = ((x$27i66 = $B["map-ref"](m, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i66)))));
+        (queue_now$27player = wanted$2789);
+        (state$2790 = m);
+        (received$2791 = now_ms$27page());
+        set_field$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "queue", "]"), "select"), $B["number->string"](wanted$2789));
+        ((($B["equal?"](path$27page(), "/music/player") ? (bar$2799 === false) : false)) !== false ? replace_address$21$27page($B["string-append"]("/music/player?", query_with$27page("queue", $B["number->string"](wanted$2789)))) : false);
+        return render$27110();
+      }
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue", $B["append"]($B["map-ref"](handlers$27socket, "queue", null), $listFromEnd(handler$27i67)))));
+    ((handler$27i70 = function (text, m) {
+      let msg$27i69, x$27i68;
+      if (asleep$2798) {
+        return false;
+      } else {
+        (wanted$2789 = ((x$27i68 = $B["map-ref"](m, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i68)))));
+        (msg$27i69 = $B["map-of"]("type", "player", "queue", wanted$2789));
+        if ((open_socket$27socket) !== false) {
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i69));
+        } else {
+          return false;
+        }
+      }
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue-made", $B["append"]($B["map-ref"](handlers$27socket, "queue-made", null), $listFromEnd(handler$27i70)))));
+    ((select$27163 = part_in$27dom(root, $B["string-append"]("[data-p=", "queue", "]"), "select")), on$27dom(select$27163, change$27dom, function (e) {
+      let msg$27i71;
+      (wanted$2789 = number_in$27116(select$27163));
+      (loaded$2792 = 0);
+      (msg$27i71 = $B["map-of"]("type", "player", "queue", wanted$2789));
+      if ((open_socket$27socket) !== false) {
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i71));
       } else {
         return false;
       }
     }));
     on$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "new", "]"), "button"), click$27dom, function (e) {
-      let msg$27i70, name$27152;
-      (name$27152 = ask$27page("The new queue's name", ""));
-      if ((name$27152) !== false) {
-        (msg$27i70 = $B["map-of"]("type", "queue", "op", "new", "name", name$27152));
+      let msg$27i72, name$27164;
+      (name$27164 = ask$27page("The new queue's name", ""));
+      if ((name$27164) !== false) {
+        (msg$27i72 = $B["map-of"]("type", "queue", "op", "new", "name", name$27164));
         if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i70));
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i72));
         } else {
           return false;
         }
@@ -1791,23 +1856,23 @@ $run(() => {
       }
     });
     on$27dom(root, click$27dom, function (e) {
-      let act$27157, all$27158, button$27156, control$27153, find$27160, item$27155, place$27159, row$27154, x$27i71;
-      (control$27153 = closest_of$27dom(e, "[data-player]"));
-      if ((control$27153) !== false) {
-        return send$2791(data_of$27dom(control$27153, "player"), null);
+      let act$27169, all$27170, button$27168, control$27165, find$27172, item$27167, place$27171, row$27166, x$27i73;
+      (control$27165 = closest_of$27dom(e, "[data-player]"));
+      if ((control$27165) !== false) {
+        return send$27103(data_of$27dom(control$27165, "player"), null);
       } else {
-        (row$27154 = closest_of$27dom(e, ".queue-row"));
-        if ((((row$27154) !== false ? state$2778 : false)) !== false) {
-          (item$27155 = ((x$27i71 = $B["string->number"](data_of$27dom(row$27154, "item"))), $B["exact"]($B["floor"](real_of$27said(x$27i71)))));
-          (button$27156 = closest_of$27dom(e, "[data-act]"));
-          (act$27157 = ((button$27156) !== false ? data_of$27dom(button$27156, "act") : ""));
-          (all$27158 = items$2790());
-          (place$27159 = ((find$27160 = function (i) {
+        (row$27166 = closest_of$27dom(e, ".queue-row"));
+        if ((((row$27166) !== false ? state$2790 : false)) !== false) {
+          (item$27167 = ((x$27i73 = $B["string->number"](data_of$27dom(row$27166, "item"))), $B["exact"]($B["floor"](real_of$27said(x$27i73)))));
+          (button$27168 = closest_of$27dom(e, "[data-act]"));
+          (act$27169 = ((button$27168) !== false ? data_of$27dom(button$27168, "act") : ""));
+          (all$27170 = items$27102());
+          (place$27171 = ((find$27172 = function (i) {
             for (;;) {
-              if ((i >= $B["vector-length"](all$27158))) {
+              if ((i >= $B["vector-length"](all$27170))) {
                 return -1;
               } else {
-                if ($B["equal?"]($B["map-ref"]($B["vector-ref"](all$27158, i), "id", 0), item$27155)) {
+                if ($B["equal?"]($B["map-ref"]($B["vector-ref"](all$27170, i), "id", 0), item$27167)) {
                   return i;
                 } else {
                   const $t0 = (i + 1);
@@ -1816,18 +1881,18 @@ $run(() => {
                 }
               }
             }
-          }), find$27160(0)));
-          if ($B["equal?"](act$27157, "remove")) {
-            return send$2791("remove", $listFromEnd($B["cons"]("item", item$27155)));
+          }), find$27172(0)));
+          if ($B["equal?"](act$27169, "remove")) {
+            return send$27103("remove", $listFromEnd($B["cons"]("item", item$27167)));
           } else {
-            if (($B["equal?"](act$27157, "up") ? (place$27159 > 0) : false)) {
-              return send$2791("move", $listFromEnd($B["cons"]("to", (place$27159 - 1)), $B["cons"]("item", item$27155)));
+            if (($B["equal?"](act$27169, "up") ? (place$27171 > 0) : false)) {
+              return send$27103("move", $listFromEnd($B["cons"]("to", (place$27171 - 1)), $B["cons"]("item", item$27167)));
             } else {
-              if (($B["equal?"](act$27157, "down") ? (place$27159 < ($B["vector-length"](all$27158) - 1)) : false)) {
-                return send$2791("move", $listFromEnd($B["cons"]("to", (place$27159 + 1)), $B["cons"]("item", item$27155)));
+              if (($B["equal?"](act$27169, "down") ? (place$27171 < ($B["vector-length"](all$27170) - 1)) : false)) {
+                return send$27103("move", $listFromEnd($B["cons"]("to", (place$27171 + 1)), $B["cons"]("item", item$27167)));
               } else {
-                if ($B["equal?"](act$27157, "")) {
-                  return send$2791("jump", $listFromEnd($B["cons"]("item", item$27155)));
+                if ($B["equal?"](act$27169, "")) {
+                  return send$27103("jump", $listFromEnd($B["cons"]("item", item$27167)));
                 } else {
                   return false;
                 }
@@ -1839,173 +1904,173 @@ $run(() => {
         }
       }
     });
-    on$27dom(start$2776, click$27dom, function (e) {
-      return play_then$21$27media(media$2773, function () {
-        return set_hidden$21$27dom(start$2776, true);
+    on$27dom(start$2788, click$27dom, function (e) {
+      return play_then$21$27media(media$2785, function () {
+        return set_hidden$21$27dom(start$2788, true);
       }, function () {
         return false;
       });
     });
-    on$27dom(media$2773, ended$27media, function (e) {
-      let item$27161;
-      (item$27161 = current$2792());
-      if ((((item$27161) !== false ? (asleep$2786 === false) : false)) !== false) {
-        return send$2791("ended", $listFromEnd($B["cons"]("item", $B["map-ref"](item$27161, "id", 0))));
+    on$27dom(media$2785, ended$27media, function (e) {
+      let item$27173;
+      (item$27173 = current$27104());
+      if ((((item$27173) !== false ? (asleep$2798 === false) : false)) !== false) {
+        return send$27103("ended", $listFromEnd($B["cons"]("item", $B["map-ref"](item$27173, "id", 0))));
       } else {
         return false;
       }
     });
-    on$27dom(media$2773, timeupdate$27media, function (e) {
-      let at$27163, d$27166, half$27165, item$27162, length$27164, x$27i72, x$27i73, x$27i74;
-      (item$27162 = current$2792());
-      if ((((item$27162) !== false ? (asleep$2786 === false) : false)) !== false) {
-        (at$27163 = position$2794());
-        (length$27164 = ((d$27166 = real_of$27said($B["map-ref"](item$27162, "duration", 0))), ((d$27166 > 0.0) ? d$27166 : media_duration$27media(media$2773))));
-        (half$27165 = (length$27164 / 2.0));
-        (((heard$2782 === false) ? (((x$27i72 = $B["map-ref"](item$27162, "song", 0)), ((x$27i72) !== false ? (((x$27i72 === $sym("null")) === false) ? (($B["equal?"](x$27i72, 0) === false) ? ($B["equal?"](x$27i72, "") === false) : false) : false) : false)) ? (at$27163 > ((half$27165 < 240.0) ? half$27165 : 240.0)) : false) : false) ? ((heard$2782 = true), send$2791("heard", $listFromEnd($B["cons"]("song", $B["map-ref"](item$27162, "song", 0))))) : false);
-        (dragging$2783 ? false : (set_attribute$21$27dom(seek$2775, "max", $B["number->string"](((x$27i73 = length$27164), $B["exact"]($B["floor"](real_of$27said(x$27i73)))))), set_field$21$27dom(seek$2775, $B["number->string"](((x$27i74 = at$27163), $B["exact"]($B["floor"](real_of$27said(x$27i74))))))));
-        set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock((dragging$2783 ? real_of$27said(number_in$27104(seek$2775)) : at$27163)));
-        return set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "length", "]"), "span"), clock$27clock(length$27164));
+    on$27dom(media$2785, timeupdate$27media, function (e) {
+      let at$27175, d$27178, half$27177, item$27174, length$27176, x$27i74, x$27i75, x$27i76;
+      (item$27174 = current$27104());
+      if ((((item$27174) !== false ? (asleep$2798 === false) : false)) !== false) {
+        (at$27175 = position$27106());
+        (length$27176 = ((d$27178 = real_of$27said($B["map-ref"](item$27174, "duration", 0))), ((d$27178 > 0.0) ? d$27178 : media_duration$27media(media$2785))));
+        (half$27177 = (length$27176 / 2.0));
+        (((heard$2794 === false) ? (((x$27i74 = $B["map-ref"](item$27174, "song", 0)), ((x$27i74) !== false ? (((x$27i74 === $sym("null")) === false) ? (($B["equal?"](x$27i74, 0) === false) ? ($B["equal?"](x$27i74, "") === false) : false) : false) : false)) ? (at$27175 > ((half$27177 < 240.0) ? half$27177 : 240.0)) : false) : false) ? ((heard$2794 = true), send$27103("heard", $listFromEnd($B["cons"]("song", $B["map-ref"](item$27174, "song", 0))))) : false);
+        (dragging$2795 ? false : (set_attribute$21$27dom(seek$2787, "max", $B["number->string"](((x$27i75 = length$27176), $B["exact"]($B["floor"](real_of$27said(x$27i75)))))), set_field$21$27dom(seek$2787, $B["number->string"](((x$27i76 = at$27175), $B["exact"]($B["floor"](real_of$27said(x$27i76))))))));
+        set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock((dragging$2795 ? real_of$27said(number_in$27116(seek$2787)) : at$27175)));
+        return set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "length", "]"), "span"), clock$27clock(length$27176));
       } else {
         return false;
       }
     });
-    on$27dom(seek$2775, input$27dom, function (e) {
-      (dragging$2783 = true);
-      return set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock(real_of$27said(number_in$27104(seek$2775))));
+    on$27dom(seek$2787, input$27dom, function (e) {
+      (dragging$2795 = true);
+      return set_text$21$27dom(part_in$27dom(root, $B["string-append"]("[data-p=", "at", "]"), "span"), clock$27clock(real_of$27said(number_in$27116(seek$2787))));
     });
-    on$27dom(seek$2775, change$27dom, function (e) {
-      (dragging$2783 = false);
-      return send$2791("seek", $listFromEnd($B["cons"]("value", number_in$27104(seek$2775))));
+    on$27dom(seek$2787, change$27dom, function (e) {
+      (dragging$2795 = false);
+      return send$27103("seek", $listFromEnd($B["cons"]("value", number_in$27116(seek$2787))));
     });
-    ((volume$27media$27167 = part_in$27dom(root, $B["string-append"]("[data-p=", "volume", "]"), "input")), on$27dom(volume$27media$27167, input$27dom, function (e) {
-      return set_volume$21$27media(media$2773, (real_of$27said(number_in$27104(volume$27media$27167)) / 100.0));
+    ((volume$27media$27179 = part_in$27dom(root, $B["string-append"]("[data-p=", "volume", "]"), "input")), on$27dom(volume$27media$27179, input$27dom, function (e) {
+      return set_volume$21$27media(media$2785, (real_of$27said(number_in$27116(volume$27media$27179)) / 100.0));
     }));
     on_media_key$27media("play", function () {
-      if (asleep$2786) {
+      if (asleep$2798) {
         return false;
       } else {
-        return send$2791("toggle", null);
+        return send$27103("toggle", null);
       }
     });
     on_media_key$27media("pause", function () {
-      if (asleep$2786) {
+      if (asleep$2798) {
         return false;
       } else {
-        return send$2791("toggle", null);
+        return send$27103("toggle", null);
       }
     });
     on_media_key$27media("nexttrack", function () {
-      if (asleep$2786) {
+      if (asleep$2798) {
         return false;
       } else {
-        return send$2791("next", null);
+        return send$27103("next", null);
       }
     });
     on_media_key$27media("previoustrack", function () {
-      if (asleep$2786) {
+      if (asleep$2798) {
         return false;
       } else {
-        return send$2791("prev", null);
+        return send$27103("prev", null);
       }
     });
     every$27page(2000, function () {
-      let x$27i75;
-      if ((((asleep$2786 === false) ? ((state$2778) !== false ? ((((x$27i75 = $B["map-ref"](told$2789(), "paused", false)), ((x$27i75) !== false ? (((x$27i75 === $sym("null")) === false) ? (($B["equal?"](x$27i75, 0) === false) ? ($B["equal?"](x$27i75, "") === false) : false) : false) : false)) === false) ? current$2792() : false) : false) : false)) !== false) {
-        return render$2798();
+      let x$27i77;
+      if ((((asleep$2798 === false) ? ((state$2790) !== false ? ((((x$27i77 = $B["map-ref"](told$27101(), "paused", false)), ((x$27i77) !== false ? (((x$27i77 === $sym("null")) === false) ? (($B["equal?"](x$27i77, 0) === false) ? ($B["equal?"](x$27i77, "") === false) : false) : false) : false)) === false) ? current$27104() : false) : false) : false)) !== false) {
+        return render$27110();
       } else {
         return false;
       }
     });
-    (wake$27i76 = wake$27102);
-    (sleep$27i77 = sleep$27103);
-    (send$27i78 = send$2791);
-    (position$27i79 = position$2794);
-    (current$27i80 = current$2792);
-    (playing$3f$27i81 = function () {
-      return (asleep$2786 === false);
+    (wake$27i78 = wake$27114);
+    (sleep$27i79 = sleep$27115);
+    (send$27i80 = send$27103);
+    (position$27i81 = position$27106);
+    (current$27i82 = current$27104);
+    (playing$3f$27i83 = function () {
+      return (asleep$2798 === false);
     });
-    (queue$27i82 = function () {
-      return wanted$2777;
+    (queue$27i84 = function () {
+      return wanted$2789;
     });
-    (state$27i83 = function () {
-      return state$2778;
+    (state$27i85 = function () {
+      return state$2790;
     });
-    (reload$27i84 = function () {
-      (loaded$2780 = 0);
-      if ((((state$2778) !== false ? (asleep$2786 === false) : false)) !== false) {
-        return render$2798();
+    (reload$27i86 = function () {
+      (loaded$2792 = 0);
+      if ((((state$2790) !== false ? (asleep$2798 === false) : false)) !== false) {
+        return render$27110();
       } else {
         return false;
       }
     });
-    (media$27i85 = media$2773);
-    return $B["%record-make"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", wake$27i76, sleep$27i77, send$27i78, position$27i79, current$27i80, playing$3f$27i81, queue$27i82, state$27i83, reload$27i84, media$27i85);
+    (media$27i87 = media$2785);
+    return $B["%record-make"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", wake$27i78, sleep$27i79, send$27i80, position$27i81, current$27i82, playing$3f$27i83, queue$27i84, state$27i85, reload$27i86, media$27i87);
   });
   (note$27ui = function (words) {
-    let n$27168;
-    (n$27168 = make_element$27dom("div"));
-    set_class$21$27dom(n$27168, "music-note");
-    set_text$21$27dom(n$27168, words);
-    append$21$27dom(body$27dom(), n$27168);
+    let n$27180;
+    (n$27180 = make_element$27dom("div"));
+    set_class$21$27dom(n$27180, "music-note");
+    set_text$21$27dom(n$27180, words);
+    append$21$27dom(body$27dom(), n$27180);
     after$27page(2500, function () {
-      return remove$21$27dom(n$27168);
+      return remove$21$27dom(n$27180);
     });
     return false;
   });
   (choose$27ui = function (title, choices) {
-    let d$27169, each$27172, heading$27170, option$27171;
-    (d$27169 = make_element$27dom("dialog"));
-    (heading$27170 = make_element$27dom("h2"));
-    set_class$21$27dom(d$27169, "reel-where");
-    set_text$21$27dom(heading$27170, title);
-    append$21$27dom(d$27169, heading$27170);
-    (option$27171 = function (label, act, $class) {
-      let b$27173;
-      (b$27173 = make_element$27dom("button"));
-      set_text$21$27dom(b$27173, label);
-      ($B["equal?"]($class, "") ? false : set_class$21$27dom(b$27173, $class));
-      on$27dom(b$27173, click$27dom, function (e) {
-        close_dialog$21$27dom(d$27169);
+    let d$27181, each$27184, heading$27182, option$27183;
+    (d$27181 = make_element$27dom("dialog"));
+    (heading$27182 = make_element$27dom("h2"));
+    set_class$21$27dom(d$27181, "reel-where");
+    set_text$21$27dom(heading$27182, title);
+    append$21$27dom(d$27181, heading$27182);
+    (option$27183 = function (label, act, $class) {
+      let b$27185;
+      (b$27185 = make_element$27dom("button"));
+      set_text$21$27dom(b$27185, label);
+      ($B["equal?"]($class, "") ? false : set_class$21$27dom(b$27185, $class));
+      on$27dom(b$27185, click$27dom, function (e) {
+        close_dialog$21$27dom(d$27181);
         return act();
       });
-      return append$21$27dom(d$27169, b$27173);
+      return append$21$27dom(d$27181, b$27185);
     });
-    (each$27172 = function (l) {
+    (each$27184 = function (l) {
       for (;;) {
         if ($B["null?"](l)) {
           return true;
         } else {
-          option$27171($B["car"]($B["car"](l)), $B["cdr"]($B["car"](l)), "");
+          option$27183($B["car"]($B["car"](l)), $B["cdr"]($B["car"](l)), "");
           const $t0 = $B["cdr"](l);
           l = $t0;
           continue;
         }
       }
     });
-    each$27172(choices);
-    option$27171("Cancel", function () {
+    each$27184(choices);
+    option$27183("Cancel", function () {
       return false;
     }, "reel-cancel");
-    on$27dom(d$27169, close$27dom, function (e) {
-      return remove$21$27dom(d$27169);
+    on$27dom(d$27181, close$27dom, function (e) {
+      return remove$21$27dom(d$27181);
     });
-    append$21$27dom(body$27dom(), d$27169);
-    return show_modal$21$27dom(d$27169);
+    append$21$27dom(body$27dom(), d$27181);
+    return show_modal$21$27dom(d$27181);
   });
   (pending$27playlist = false);
   (choices$27playlist = function (what, playlists, i, out) {
-    let p$27174;
+    let p$27186;
     if ((i < 0)) {
       return out;
     } else {
-      (p$27174 = $B["vector-ref"](playlists, i));
-      return choices$27playlist(what, playlists, (i - 1), $B["cons"]($B["cons"]($B["string-append"]($B["map-ref"](p$27174, "name"), $B["string-append"](" (", $B["string-append"]($B["number->string"]($B["map-ref"](p$27174, "n", 0)), ")"))), function () {
-        let msg$27i86$27i88, playlist$27i87;
-        (playlist$27i87 = $B["map-ref"](p$27174, "id"));
-        (msg$27i86$27i88 = $B["map-of"]("type", "playlist", "op", "add", "playlist", playlist$27i87, "what", $B["map-ref"](what, "what"), "id", $B["map-ref"](what, "id")));
+      (p$27186 = $B["vector-ref"](playlists, i));
+      return choices$27playlist(what, playlists, (i - 1), $B["cons"]($B["cons"]($B["string-append"]($B["map-ref"](p$27186, "name"), $B["string-append"](" (", $B["string-append"]($B["number->string"]($B["map-ref"](p$27186, "n", 0)), ")"))), function () {
+        let msg$27i88$27i90, playlist$27i89;
+        (playlist$27i89 = $B["map-ref"](p$27186, "id"));
+        (msg$27i88$27i90 = $B["map-of"]("type", "playlist", "op", "add", "playlist", playlist$27i89, "what", $B["map-ref"](what, "what"), "id", $B["map-ref"](what, "id")));
         if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i86$27i88));
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i88$27i90));
         } else {
           return false;
         }
@@ -2013,12 +2078,12 @@ $run(() => {
     }
   });
   (new_playlist$27playlist = function (what) {
-    let msg$27i89, name$27175;
-    (name$27175 = ask$27page("The new playlist's name", ""));
-    if ((name$27175) !== false) {
-      (msg$27i89 = $B["map-of"]("type", "playlist", "op", "new", "name", name$27175, "what", $B["map-ref"](what, "what"), "id", $B["map-ref"](what, "id")));
+    let msg$27i91, name$27187;
+    (name$27187 = ask$27page("The new playlist's name", ""));
+    if ((name$27187) !== false) {
+      (msg$27i91 = $B["map-of"]("type", "playlist", "op", "new", "name", name$27187, "what", $B["map-ref"](what, "what"), "id", $B["map-ref"](what, "id")));
       if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i89));
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i91));
       } else {
         return false;
       }
@@ -2027,14 +2092,14 @@ $run(() => {
     }
   });
   (playlists_add$27playlist = function () {
-    let handler$27i91, handler$27i92, save$27179;
+    let handler$27i93, handler$27i94, save$27191;
     on_document$27dom(click$27dom, function (e) {
-      let b$27176, msg$27i90, n$27177;
-      (b$27176 = closest_of$27dom(e, "[data-playlist-add]"));
-      if ((b$27176) !== false) {
+      let b$27188, msg$27i92, n$27189;
+      (b$27188 = closest_of$27dom(e, "[data-playlist-add]"));
+      if ((b$27188) !== false) {
         prevent_default$21$27dom(e);
-        (pending$27playlist = $B["map-of"]("what", data_of$27dom(b$27176, "playlist-add"), "id", ((n$27177 = $B["string->number"](data_of$27dom(b$27176, "id"))), ((n$27177) !== false ? n$27177 : 0))));
-        if (((msg$27i90 = $B["map-of"]("type", "playlist", "op", "list")), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i90)) : false))) {
+        (pending$27playlist = $B["map-of"]("what", data_of$27dom(b$27188, "playlist-add"), "id", ((n$27189 = $B["string->number"](data_of$27dom(b$27188, "id"))), ((n$27189) !== false ? n$27189 : 0))));
+        if (((msg$27i92 = $B["map-of"]("type", "playlist", "op", "list")), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i92)) : false))) {
           return false;
         } else {
           return note$27ui("Not connected to HazelFlix just now: try again in a moment.");
@@ -2043,31 +2108,31 @@ $run(() => {
         return false;
       }
     });
-    ((handler$27i91 = function (text, m) {
-      let what$27178;
-      (what$27178 = pending$27playlist);
-      if ((what$27178) !== false) {
-        return choose$27ui("Add to a playlist", $B["append"](choices$27playlist(what$27178, $B["map-ref"](m, "playlists", $B["vector"]()), ($B["vector-length"]($B["map-ref"](m, "playlists", $B["vector"]())) - 1), null), $listFromEnd($B["cons"]("New playlist\xe2\x80\xa6", function () {
-          return new_playlist$27playlist(what$27178);
+    ((handler$27i93 = function (text, m) {
+      let what$27190;
+      (what$27190 = pending$27playlist);
+      if ((what$27190) !== false) {
+        return choose$27ui("Add to a playlist", $B["append"](choices$27playlist(what$27190, $B["map-ref"](m, "playlists", $B["vector"]()), ($B["vector-length"]($B["map-ref"](m, "playlists", $B["vector"]())) - 1), null), $listFromEnd($B["cons"]("New playlist\xe2\x80\xa6", function () {
+          return new_playlist$27playlist(what$27190);
         }))));
       } else {
         return false;
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "playlists", $B["append"]($B["map-ref"](handlers$27socket, "playlists", null), $listFromEnd(handler$27i91)))));
-    ((handler$27i92 = function (text, m) {
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "playlists", $B["append"]($B["map-ref"](handlers$27socket, "playlists", null), $listFromEnd(handler$27i93)))));
+    ((handler$27i94 = function (text, m) {
       (pending$27playlist = false);
       return note$27ui($B["string-append"]((($B["map-ref"](m, "n", 1) === 1) ? "Added to " : $B["string-append"]($B["number->string"]($B["map-ref"](m, "n", 1)), " added to ")), $B["string-append"]($B["map-ref"](m, "name", ""), ".")));
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "playlist-added", $B["append"]($B["map-ref"](handlers$27socket, "playlist-added", null), $listFromEnd(handler$27i92)))));
-    (save$27179 = by_id$27dom("player-save"));
-    if ((save$27179) !== false) {
-      return on$27dom(save$27179, click$27dom, function (e) {
-        let msg$27i93, name$27180, queue$27181;
-        (name$27180 = ask$27page("The playlist's name", ""));
-        (queue$27181 = queue_now$27player);
-        if (((name$27180) !== false ? (queue$27181 > 0) : false)) {
-          (msg$27i93 = $B["map-of"]("type", "playlist", "op", "new", "name", name$27180, "what", "queue", "id", queue$27181));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "playlist-added", $B["append"]($B["map-ref"](handlers$27socket, "playlist-added", null), $listFromEnd(handler$27i94)))));
+    (save$27191 = by_id$27dom("player-save"));
+    if ((save$27191) !== false) {
+      return on$27dom(save$27191, click$27dom, function (e) {
+        let msg$27i95, name$27192, queue$27193;
+        (name$27192 = ask$27page("The playlist's name", ""));
+        (queue$27193 = queue_now$27player);
+        if (((name$27192) !== false ? (queue$27193 > 0) : false)) {
+          (msg$27i95 = $B["map-of"]("type", "playlist", "op", "new", "name", name$27192, "what", "queue", "id", queue$27193));
           if ((open_socket$27socket) !== false) {
-            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i93));
+            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i95));
           } else {
             return false;
           }
@@ -2080,11 +2145,11 @@ $run(() => {
     }
   });
   (pop_out$27playlist = function () {
-    let buttons$27182, each$27183;
-    (query_has$3f$27page("popout") ? ((buttons$27182 = query_all$27dom("[data-popout]")), (each$27183 = function (i) {
+    let buttons$27194, each$27195;
+    (query_has$3f$27page("popout") ? ((buttons$27194 = query_all$27dom("[data-popout]")), (each$27195 = function (i) {
       for (;;) {
-        if ((i < $B["vector-length"](buttons$27182))) {
-          set_hidden$21$27dom($B["vector-ref"](buttons$27182, i), true);
+        if ((i < $B["vector-length"](buttons$27194))) {
+          set_hidden$21$27dom($B["vector-ref"](buttons$27194, i), true);
           const $t0 = (i + 1);
           i = $t0;
           continue;
@@ -2092,18 +2157,18 @@ $run(() => {
           return false;
         }
       }
-    }), each$27183(0)) : false);
+    }), each$27195(0)) : false);
     return on_document$27dom(click$27dom, function (e) {
-      let b$27184, q$27187, queue$27185, w$27186;
-      (b$27184 = closest_of$27dom(e, "[data-popout]"));
-      if ((b$27184) !== false) {
-        (queue$27185 = ((q$27187 = queue_now$27player), ((q$27187 > 0) ? q$27187 : $B["map-ref"](self$27socket, "queue", 0))));
-        (w$27186 = open_window$27page($B["string-append"]("/music/player?popout=1", ((queue$27185 > 0) ? $B["string-append"]("&queue=", $B["number->string"](queue$27185)) : "")), "hazelflix-player", "popup,width=460,height=780"));
+      let b$27196, q$27199, queue$27197, w$27198;
+      (b$27196 = closest_of$27dom(e, "[data-popout]"));
+      if ((b$27196) !== false) {
+        (queue$27197 = ((q$27199 = queue_now$27player), ((q$27199 > 0) ? q$27199 : $B["map-ref"](self$27socket, "queue", 0))));
+        (w$27198 = open_window$27page($B["string-append"]("/music/player?popout=1", ((queue$27197 > 0) ? $B["string-append"]("&queue=", $B["number->string"](queue$27197)) : "")), "hazelflix-player", "popup,width=460,height=780"));
         prevent_default$21$27dom(e);
-        if ((w$27186 === false)) {
+        if ((w$27198 === false)) {
           return alert$21$27page("The browser didn't open the window: allow pop-ups for HazelFlix.");
         } else {
-          focus_window$21$27page(w$27186);
+          focus_window$21$27page(w$27198);
           if (($B["equal?"](path$27page(), "/music/player") ? (query_has$3f$27page("popout") === false) : false)) {
             return go$21$27page("/music");
           } else {
@@ -2116,98 +2181,100 @@ $run(() => {
     });
   });
   (number_of$27film = function (e, name) {
-    let n$27188;
-    (n$27188 = $B["string->number"](data_of$27dom(e, name)));
-    if ((n$27188) !== false) {
-      return $theReal((n$27188 + 0.0));
+    let n$27200;
+    (n$27200 = $B["string->number"](data_of$27dom(e, name)));
+    if ((n$27200) !== false) {
+      return $theReal((n$27200 + 0.0));
     } else {
       return 0.0;
     }
   });
   (film_plays$27film = function () {
-    let video$27189;
-    (video$27189 = media_by_id$27media("player"));
-    if ((video$27189) !== false) {
-      return plays$27film(video$27189);
+    let video$27201;
+    (video$27201 = media_by_id$27media("player"));
+    if ((video$27201) !== false) {
+      return plays$27film(video$27201);
     } else {
       return false;
     }
   });
   (plays$27film = function (video) {
-    let dragging$27205, duration$27193, f$27196, file$27191, film$27190, format$27192, live$27194, offset$27195, position$27197, report$27198, seek$27203, show$27206, start$27201, time$27204;
-    (film$27190 = data_of$27dom(video, "film"));
-    (file$27191 = data_of$27dom(video, "file"));
-    (format$27192 = ((f$27196 = data_of$27dom(video, "format")), ($B["equal?"](f$27196, "") ? "0" : f$27196)));
-    (duration$27193 = number_of$27film(video, "duration"));
-    (live$27194 = $B["equal?"](data_of$27dom(video, "live"), "1"));
-    (offset$27195 = (live$27194 ? number_of$27film(video, "start") : 0.0));
-    (position$27197 = function () {
-      return (offset$27195 + media_time$27media(video));
+    let dragging$27217, duration$27205, f$27208, file$27203, film$27202, format$27204, live$27206, offset$27207, position$27209, report$27210, seek$27215, show$27218, start$27213, time$27216;
+    (film$27202 = data_of$27dom(video, "film"));
+    (file$27203 = data_of$27dom(video, "file"));
+    (format$27204 = ((f$27208 = data_of$27dom(video, "format")), ($B["equal?"](f$27208, "") ? "0" : f$27208)));
+    (duration$27205 = number_of$27film(video, "duration"));
+    (live$27206 = $B["equal?"](data_of$27dom(video, "live"), "1"));
+    (offset$27207 = (live$27206 ? number_of$27film(video, "start") : 0.0));
+    (position$27209 = function () {
+      return (offset$27207 + media_time$27media(video));
     });
-    (report$27198 = function (going) {
-      let at$27199, length$27200, msg$27i96, x$27i94, x$27i95;
-      (at$27199 = ((x$27i94 = position$27197()), ($B["round"]((10.0 * x$27i94)) / 10.0)));
-      (length$27200 = ((x$27i95 = ((duration$27193 > 0.0) ? duration$27193 : media_duration$27media(video))), ($B["round"]((10.0 * x$27i95)) / 10.0)));
-      if (((going === false) ? ((msg$27i96 = $B["map-of"]("type", "progress", "film", $B["string->number"](film$27190), "file", $B["string->number"](file$27191), "position", at$27199, "duration", length$27200)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i96)) : false)) : false)) {
+    (report$27210 = function (going) {
+      let at$27211, length$27212, msg$27i98, x$27i96, x$27i97;
+      (at$27211 = ((x$27i96 = position$27209()), ($B["round"]((10.0 * x$27i96)) / 10.0)));
+      (length$27212 = ((x$27i97 = ((duration$27205 > 0.0) ? duration$27205 : media_duration$27media(video))), ($B["round"]((10.0 * x$27i97)) / 10.0)));
+      if (((going === false) ? ((msg$27i98 = $B["map-of"]("type", "progress", "film", $B["string->number"](film$27202), "file", $B["string->number"](file$27203), "position", at$27211, "duration", length$27212)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i98)) : false)) : false)) {
         return false;
       } else {
-        return post_form$21$27fetch("/progress", $B["string-append"]("film=", encode_component$27page(film$27190), "&file=", encode_component$27page(file$27191), "&position=", $realText(at$27199), "&duration=", $realText(length$27200)));
+        return post_form$21$27fetch("/progress", $B["string-append"]("film=", encode_component$27page(film$27202), "&file=", encode_component$27page(file$27203), "&position=", $realText(at$27211), "&duration=", $realText(length$27212)));
       }
     });
-    ((live$27194 === false) ? ((start$27201 = number_of$27film(video, "start")), ((start$27201 > 0.0) ? on_once$27dom(video, loadedmetadata$27media, function (e) {
-      return seek$21$27media(video, start$27201);
+    ((live$27206 === false) ? ((start$27213 = number_of$27film(video, "start")), ((start$27213 > 0.0) ? on_once$27dom(video, loadedmetadata$27media, function (e) {
+      return seek$21$27media(video, start$27213);
     }) : false)) : false);
+    (live$27206 ? tracks_from$21$27tracks(video, offset$27207) : false);
     every$27page(10000, function () {
       if (media_paused$3f$27media(video)) {
         return false;
       } else {
-        return report$27198(false);
+        return report$27210(false);
       }
     });
     on$27dom(video, pause$27media, function (e) {
-      return report$27198(false);
+      return report$27210(false);
     });
     on$27dom(video, ended$27media, function (e) {
-      let next$27202;
-      report$27198(false);
-      (next$27202 = data_of$27dom(video, "next"));
-      if ($B["equal?"](next$27202, "")) {
+      let next$27214;
+      report$27210(false);
+      (next$27214 = data_of$27dom(video, "next"));
+      if ($B["equal?"](next$27214, "")) {
         return false;
       } else {
         return after$27page(1500, function () {
-          return go$21$27page(next$27202);
+          return go$21$27page(next$27214);
         });
       }
     });
     on_window$27page(pagehide$27page, function (e) {
-      return report$27198(true);
+      return report$27210(true);
     });
-    if (live$27194) {
-      (seek$27203 = by_id$27dom("live-seek"));
-      (time$27204 = by_id$27dom("live-time"));
-      (dragging$27205 = false);
-      (show$27206 = function (s) {
-        if ((time$27204) !== false) {
-          return set_text$21$27dom(time$27204, $B["string-append"](clock$27clock(s), " / ", clock$27clock(duration$27193)));
+    if (live$27206) {
+      (seek$27215 = by_id$27dom("live-seek"));
+      (time$27216 = by_id$27dom("live-time"));
+      (dragging$27217 = false);
+      (show$27218 = function (s) {
+        if ((time$27216) !== false) {
+          return set_text$21$27dom(time$27216, $B["string-append"](clock$27clock(s), " / ", clock$27clock(duration$27205)));
         } else {
           return false;
         }
       });
       on$27dom(video, timeupdate$27media, function (e) {
-        (((seek$27203) !== false ? (dragging$27205 === false) : false) ? set_field$21$27dom(seek$27203, $B["number->string"]($B["exact"]($B["floor"](position$27197())))) : false);
-        return show$27206(position$27197());
+        (((seek$27215) !== false ? (dragging$27217 === false) : false) ? set_field$21$27dom(seek$27215, $B["number->string"]($B["exact"]($B["floor"](position$27209())))) : false);
+        return show$27218(position$27209());
       });
-      if ((seek$27203) !== false) {
-        on$27dom(seek$27203, input$27dom, function (e) {
-          (dragging$27205 = true);
-          return show$27206(number_of_field$27film(seek$27203));
+      if ((seek$27215) !== false) {
+        on$27dom(seek$27215, input$27dom, function (e) {
+          (dragging$27217 = true);
+          return show$27218(number_of_field$27film(seek$27215));
         });
-        return on$27dom(seek$27203, change$27dom, function (e) {
-          (dragging$27205 = false);
-          (offset$27195 = number_of_field$27film(seek$27203));
-          const $c0 = $B["floor"](offset$27195);
-          if (!Number.isInteger($c0)) throw $notInteger;
-          set_source$21$27media(video, $B["string-append"]("/live/", file$27191, "?t=", $B["number->string"]($c0), ($B["equal?"](format$27192, "0") ? "" : $B["string-append"]("&format=", format$27192))));
+        return on$27dom(seek$27215, change$27dom, function (e) {
+          (dragging$27217 = false);
+          (offset$27207 = number_of_field$27film(seek$27215));
+          tracks_from$21$27tracks(video, offset$27207);
+          const $c1 = $B["floor"](offset$27207);
+          if (!Number.isInteger($c1)) throw $notInteger;
+          set_source$21$27media(video, $B["string-append"]("/live/", file$27203, "?t=", $B["number->string"]($c1), ($B["equal?"](format$27204, "0") ? "" : $B["string-append"]("&format=", format$27204))));
           return play$21$27media(video);
         });
       } else {
@@ -2218,10 +2285,10 @@ $run(() => {
     }
   });
   (number_of_field$27film = function (e) {
-    let n$27207;
-    (n$27207 = $B["string->number"](value_of$27dom(e)));
-    if ((n$27207) !== false) {
-      return $theReal((n$27207 + 0.0));
+    let n$27219;
+    (n$27219 = $B["string->number"](value_of$27dom(e)));
+    if ((n$27219) !== false) {
+      return $theReal((n$27219 + 0.0));
     } else {
       return 0.0;
     }
@@ -2232,24 +2299,24 @@ $run(() => {
   (waiting$27where = 0);
   (sent$27where = 0);
   (other_screens$27where = function () {
-    let from$27209, me$27208;
-    (me$27208 = $B["string-append"](browser_id$27socket(), $B["string-append"](".", tab$27socket)));
-    (from$27209 = function (i) {
+    let from$27221, me$27220;
+    (me$27220 = $B["string-append"](browser_id$27socket(), $B["string-append"](".", tab$27socket)));
+    (from$27221 = function (i) {
       for (;;) {
         if ((i < 0)) {
           return null;
         } else {
-          if ($B["equal?"]($B["map-ref"]($B["vector-ref"](targets$27where, i), "id", ""), me$27208)) {
+          if ($B["equal?"]($B["map-ref"]($B["vector-ref"](targets$27where, i), "id", ""), me$27220)) {
             const $t0 = (i - 1);
             i = $t0;
             continue;
           } else {
-            return $B["cons"]($B["vector-ref"](targets$27where, i), from$27209((i - 1)));
+            return $B["cons"]($B["vector-ref"](targets$27where, i), from$27221((i - 1)));
           }
         }
       }
     });
-    return $B["reverse"](from$27209(($B["vector-length"](targets$27where) - 1)));
+    return $B["reverse"](from$27221(($B["vector-length"](targets$27where) - 1)));
   });
   (screen_of$27where = function (id) {
     let from;
@@ -2271,13 +2338,13 @@ $run(() => {
     return from(($B["vector-length"](targets$27where) - 1));
   });
   (send_to$27where = function (t, href) {
-    let msg$27i97, this$27210;
-    if (((msg$27i97 = $B["map-of"]("type", "play", "target", $B["map-ref"](t, "id", ""), "href", href)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i97)) : false))) {
-      (this$27210 = (sent$27where + 1));
-      (sent$27where = this$27210);
-      (waiting$27where = this$27210);
+    let msg$27i99, this$27222;
+    if (((msg$27i99 = $B["map-of"]("type", "play", "target", $B["map-ref"](t, "id", ""), "href", href)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i99)) : false))) {
+      (this$27222 = (sent$27where + 1));
+      (sent$27where = this$27222);
+      (waiting$27where = this$27222);
       return after$27page(5000, function () {
-        if ((waiting$27where === this$27210)) {
+        if ((waiting$27where === this$27222)) {
           (waiting$27where = 0);
           return alert$21$27page($B["string-append"]($B["map-ref"](t, "name", ""), " didn't answer."));
         } else {
@@ -2291,13 +2358,13 @@ $run(() => {
   (ask_where$27where = function (href, there) {
     let choices;
     (choices = function (l) {
-      let t$27211;
+      let t$27223;
       if ($B["null?"](l)) {
         return null;
       } else {
-        (t$27211 = $B["car"](l));
-        return $B["cons"]($B["cons"]($B["map-ref"](t$27211, "name", ""), function () {
-          return send_to$27where(t$27211, href);
+        (t$27223 = $B["car"](l));
+        return $B["cons"]($B["cons"]($B["map-ref"](t$27223, "name", ""), function () {
+          return send_to$27where(t$27223, href);
         }), choices($B["cdr"](l)));
       }
     });
@@ -2306,13 +2373,13 @@ $run(() => {
     }), choices(there)));
   });
   (ask_which$27where = function (href, there) {
-    let msg$27i98, n$27212;
-    (n$27212 = (asked$27where + 1));
-    (asked$27where = n$27212);
+    let msg$27i100, n$27224;
+    (n$27224 = (asked$27where + 1));
+    (asked$27where = n$27224);
     (asked_href$27where = href);
-    if (((msg$27i98 = $B["map-of"]("type", "can-play", "n", n$27212, "href", href)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i98)) : false))) {
+    if (((msg$27i100 = $B["map-of"]("type", "can-play", "n", n$27224, "href", href)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i100)) : false))) {
       return after$27page(1000, function () {
-        if ((asked$27where === n$27212)) {
+        if ((asked$27where === n$27224)) {
           (asked$27where = 0);
           return ask_where$27where(href, there);
         } else {
@@ -2354,12 +2421,12 @@ $run(() => {
     }
   });
   (player_link$3f$27where = function (href) {
-    let b$27213$27i100, b$27213$27i99;
+    let b$27225$27i101, b$27225$27i102;
     if ($B["string-prefix?"]("/play/", href)) {
       if ((6 < $B["string-length"](href))) {
-        (b$27213$27i99 = $B["byte-ref"](href, 6));
-        if ((b$27213$27i99 >= 48)) {
-          return (b$27213$27i99 <= 57);
+        (b$27225$27i101 = $B["byte-ref"](href, 6));
+        if ((b$27225$27i101 >= 48)) {
+          return (b$27225$27i101 <= 57);
         } else {
           return false;
         }
@@ -2369,9 +2436,9 @@ $run(() => {
     } else {
       if ($B["string-prefix?"]("/watch/", href)) {
         if ((7 < $B["string-length"](href))) {
-          (b$27213$27i100 = $B["byte-ref"](href, 7));
-          if ((b$27213$27i100 >= 48)) {
-            return (b$27213$27i100 <= 57);
+          (b$27225$27i102 = $B["byte-ref"](href, 7));
+          if ((b$27225$27i102 >= 48)) {
+            return (b$27225$27i102 <= 57);
           } else {
             return false;
           }
@@ -2384,50 +2451,50 @@ $run(() => {
     }
   });
   (play_where$27where = function () {
-    let handler$27i101, handler$27i102, handler$27i103, handler$27i104;
-    ((handler$27i101 = function (text, m) {
+    let handler$27i103, handler$27i104, handler$27i105, handler$27i106;
+    ((handler$27i103 = function (text, m) {
       return (targets$27where = $theVector($B["map-ref"](m, "targets", $B["vector"]())));
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "targets", $B["append"]($B["map-ref"](handlers$27socket, "targets", null), $listFromEnd(handler$27i101)))));
-    ((handler$27i102 = function (text, m) {
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "targets", $B["append"]($B["map-ref"](handlers$27socket, "targets", null), $listFromEnd(handler$27i103)))));
+    ((handler$27i104 = function (text, m) {
       if ((waiting$27where > 0)) {
         (waiting$27where = 0);
         return go$21$27page($B["string-append"]("/remote?target=", encode_component$27page($B["map-ref"](m, "target", ""))));
       } else {
         return false;
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "played", $B["append"]($B["map-ref"](handlers$27socket, "played", null), $listFromEnd(handler$27i102)))));
-    ((handler$27i103 = function (text, m) {
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "played", $B["append"]($B["map-ref"](handlers$27socket, "played", null), $listFromEnd(handler$27i104)))));
+    ((handler$27i105 = function (text, m) {
       if ((waiting$27where > 0)) {
         (waiting$27where = 0);
         return alert$21$27page($B["map-ref"](m, "why", ""));
       } else {
         return false;
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "failed", $B["append"]($B["map-ref"](handlers$27socket, "failed", null), $listFromEnd(handler$27i103)))));
-    ((handler$27i104 = function (text, m) {
-      let able$27214, href$27215;
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "failed", $B["append"]($B["map-ref"](handlers$27socket, "failed", null), $listFromEnd(handler$27i105)))));
+    ((handler$27i106 = function (text, m) {
+      let able$27226, href$27227;
       if (((asked$27where > 0) ? ($B["map-ref"](m, "n", 0) === asked$27where) : false)) {
-        (able$27214 = only_able$27where(other_screens$27where(), $B["map-ref"](m, "targets", $B["vector"]())));
-        (href$27215 = asked_href$27where);
+        (able$27226 = only_able$27where(other_screens$27where(), $B["map-ref"](m, "targets", $B["vector"]())));
+        (href$27227 = asked_href$27where);
         (asked$27where = 0);
-        if ($B["null?"](able$27214)) {
-          return go$21$27page(href$27215);
+        if ($B["null?"](able$27226)) {
+          return go$21$27page(href$27227);
         } else {
-          return ask_where$27where(href$27215, able$27214);
+          return ask_where$27where(href$27227, able$27226);
         }
       } else {
         return false;
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "can-play", $B["append"]($B["map-ref"](handlers$27socket, "can-play", null), $listFromEnd(handler$27i104)))));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "can-play", $B["append"]($B["map-ref"](handlers$27socket, "can-play", null), $listFromEnd(handler$27i106)))));
     return on_document$27dom(click$27dom, function (e) {
-      let a$27216, href$27217, there$27218;
-      (a$27216 = closest_of$27dom(e, "a[href]"));
-      if (((a$27216) !== false ? ((default_prevented$3f$27dom(e) === false) ? (plain_click$3f$27dom(e) ? (by_id$27dom("ready") === false) : false) : false) : false)) {
-        (href$27217 = attribute_of$27dom(a$27216, "href"));
-        (there$27218 = other_screens$27where());
-        if ((player_link$3f$27where(href$27217) ? (($B["null?"](there$27218) === false) ? dialogs$3f$27dom() : false) : false)) {
+      let a$27228, href$27229, there$27230;
+      (a$27228 = closest_of$27dom(e, "a[href]"));
+      if (((a$27228) !== false ? ((default_prevented$3f$27dom(e) === false) ? (plain_click$3f$27dom(e) ? (by_id$27dom("ready") === false) : false) : false) : false)) {
+        (href$27229 = attribute_of$27dom(a$27228, "href"));
+        (there$27230 = other_screens$27where());
+        if ((player_link$3f$27where(href$27229) ? (($B["null?"](there$27230) === false) ? dialogs$3f$27dom() : false) : false)) {
           prevent_default$21$27dom(e);
-          return ask_which$27where(href$27217, there$27218);
+          return ask_which$27where(href$27229, there$27230);
         } else {
           return false;
         }
@@ -2437,75 +2504,75 @@ $run(() => {
     });
   });
   (text$21$27ready = function (id, text) {
-    let e$27219;
-    (e$27219 = by_id$27dom(id));
-    if ((e$27219) !== false) {
-      return set_text$21$27dom(e$27219, text);
+    let e$27231;
+    (e$27231 = by_id$27dom(id));
+    if ((e$27231) !== false) {
+      return set_text$21$27dom(e$27231, text);
     } else {
       return false;
     }
   });
   (ready_to_play$27ready = function () {
-    let ready$27220, video$27221;
-    (ready$27220 = by_id$27dom("ready"));
-    (video$27221 = media_by_id$27media("screen"));
-    if ((((ready$27220) !== false ? video$27221 : false)) !== false) {
-      return screen_plays$27ready(video$27221);
+    let ready$27232, video$27233;
+    (ready$27232 = by_id$27dom("ready"));
+    (video$27233 = media_by_id$27media("screen"));
+    if ((((ready$27232) !== false ? video$27233 : false)) !== false) {
+      return screen_plays$27ready(video$27233);
     } else {
       return false;
     }
   });
   (screen_plays$27ready = function (video) {
-    let card$27225, duration$27234, film$27228, film$27i132, films$27226, handler$27i138, handler$27i145, handler$27i148, handler$27i164, item$27227, loaded$27238, on_load$27i133, on_sleep$27i135, on_wake$27i134, player$27230, reached$27229, report$27236, screen$27224, show_name$27233, start$27222, started$27232, state$27235, still$27231, stirred$27237, stop$27239, wait$27223;
-    (start$27222 = by_id$27dom("ready-start"));
-    (wait$27223 = by_id$27dom("ready-wait"));
-    (screen$27224 = by_id$27dom("ready-screen"));
-    (card$27225 = by_id$27dom("ready-card"));
-    (films$27226 = $B["map-of"]());
-    (item$27227 = false);
-    (film$27228 = false);
-    (reached$27229 = 0.0);
-    (player$27230 = false);
-    (still$27231 = 0);
-    (started$27232 = function () {
-      return player$27230;
+    let card$27237, duration$27246, film$27240, film$27i134, films$27238, handler$27i140, handler$27i147, handler$27i150, handler$27i166, item$27239, loaded$27250, on_load$27i135, on_sleep$27i137, on_wake$27i136, player$27242, reached$27241, report$27248, screen$27236, show_name$27245, start$27234, started$27244, state$27247, still$27243, stirred$27249, stop$27251, wait$27235;
+    (start$27234 = by_id$27dom("ready-start"));
+    (wait$27235 = by_id$27dom("ready-wait"));
+    (screen$27236 = by_id$27dom("ready-screen"));
+    (card$27237 = by_id$27dom("ready-card"));
+    (films$27238 = $B["map-of"]());
+    (item$27239 = false);
+    (film$27240 = false);
+    (reached$27241 = 0.0);
+    (player$27242 = false);
+    (still$27243 = 0);
+    (started$27244 = function () {
+      return player$27242;
     });
-    (show_name$27233 = function () {
-      let name$27240;
-      (name$27240 = $B["map-ref"](self$27socket, "name", ""));
-      if ($B["equal?"](name$27240, "")) {
+    (show_name$27245 = function () {
+      let name$27252;
+      (name$27252 = $B["map-ref"](self$27socket, "name", ""));
+      if ($B["equal?"](name$27252, "")) {
         return false;
       } else {
-        text$21$27ready("ready-hint-name", $B["string-append"]("\xe2\x80\x9c", name$27240, "\xe2\x80\x9d"));
-        return text$21$27ready("ready-name", ($B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play") ? $B["string-append"]("This screen is ", name$27240, ".") : $B["string-append"]("This screen is ", name$27240, ": set it to Play in Settings, Browsers, so others can send to it.")));
+        text$21$27ready("ready-hint-name", $B["string-append"]("\xe2\x80\x9c", name$27252, "\xe2\x80\x9d"));
+        return text$21$27ready("ready-name", ($B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play") ? $B["string-append"]("This screen is ", name$27252, ".") : $B["string-append"]("This screen is ", name$27252, ": set it to Play in Settings, Browsers, so others can send to it.")));
       }
     });
-    (duration$27234 = function () {
-      if ($B["map?"](film$27228)) {
-        return real_of$27said($B["map-ref"](film$27228, "duration", 0));
+    (duration$27246 = function () {
+      if ($B["map?"](film$27240)) {
+        return real_of$27said($B["map-ref"](film$27240, "duration", 0));
       } else {
-        if ($B["map?"](item$27227)) {
-          return real_of$27said($B["map-ref"](item$27227, "duration", 0));
+        if ($B["map?"](item$27239)) {
+          return real_of$27said($B["map-ref"](item$27239, "duration", 0));
         } else {
           return 0.0;
         }
       }
     });
-    (state$27235 = function () {
-      let msg$27i111, r$27i105, x$27i106, x$27i107, x$27i108, x$27i109, x$27i110;
-      (msg$27i111 = $B["map-of"]("type", "state", "playing", ($B["map?"](item$27227) ? true : false), "paused", media_paused$3f$27media(video), "position", ((x$27i106 = ((r$27i105 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i105))()), $B["exact"]($B["floor"](real_of$27said(x$27i106)))), "duration", ((x$27i107 = duration$27234()), $B["exact"]($B["floor"](real_of$27said(x$27i107)))), "title", ($B["map?"](item$27227) ? ((x$27i108 = $B["map-ref"](item$27227, "title", "")), ($B["string?"](x$27i108) ? x$27i108 : ($B["number?"](x$27i108) ? $B["number->string"](x$27i108) : ""))) : ""), "label", text_of$27dom(by_id$27dom("ready-label")), "poster", ($B["map?"](film$27228) ? ((x$27i109 = $B["map-ref"](film$27228, "poster", "")), ($B["string?"](x$27i109) ? x$27i109 : ($B["number?"](x$27i109) ? $B["number->string"](x$27i109) : ""))) : ($B["map?"](item$27227) ? ((x$27i110 = $B["map-ref"](item$27227, "art", "")), ($B["string?"](x$27i110) ? x$27i110 : ($B["number?"](x$27i110) ? $B["number->string"](x$27i110) : ""))) : "")), "volume", volume$27media(video), "muted", muted$3f$27media(video), "subtitles", ($B["map?"](film$27228) ? $B["map-ref"](film$27228, "subtitles", 0) : 0), "subtitlesOn", subtitles_showing$3f$27media(video), "next", ($B["map?"](film$27228) ? $B["map-ref"](film$27228, "next", 0) : 0)));
+    (state$27247 = function () {
+      let msg$27i113, r$27i107, x$27i108, x$27i109, x$27i110, x$27i111, x$27i112;
+      (msg$27i113 = $B["map-of"]("type", "state", "playing", ($B["map?"](item$27239) ? true : false), "paused", media_paused$3f$27media(video), "position", ((x$27i108 = ((r$27i107 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i107))()), $B["exact"]($B["floor"](real_of$27said(x$27i108)))), "duration", ((x$27i109 = duration$27246()), $B["exact"]($B["floor"](real_of$27said(x$27i109)))), "title", ($B["map?"](item$27239) ? ((x$27i110 = $B["map-ref"](item$27239, "title", "")), ($B["string?"](x$27i110) ? x$27i110 : ($B["number?"](x$27i110) ? $B["number->string"](x$27i110) : ""))) : ""), "label", text_of$27dom(by_id$27dom("ready-label")), "poster", ($B["map?"](film$27240) ? ((x$27i111 = $B["map-ref"](film$27240, "poster", "")), ($B["string?"](x$27i111) ? x$27i111 : ($B["number?"](x$27i111) ? $B["number->string"](x$27i111) : ""))) : ($B["map?"](item$27239) ? ((x$27i112 = $B["map-ref"](item$27239, "art", "")), ($B["string?"](x$27i112) ? x$27i112 : ($B["number?"](x$27i112) ? $B["number->string"](x$27i112) : ""))) : "")), "volume", volume$27media(video), "muted", muted$3f$27media(video), "subtitles", ($B["map?"](film$27240) ? $B["map-ref"](film$27240, "subtitles", 0) : 0), "subtitlesOn", subtitles_showing$3f$27media(video), "next", ($B["map?"](film$27240) ? $B["map-ref"](film$27240, "next", 0) : 0)));
       if ((open_socket$27socket) !== false) {
-        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i111));
+        return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i113));
       } else {
         return false;
       }
     });
-    (report$27236 = function () {
-      let msg$27i114, x$27i112, x$27i113;
-      if (($B["map?"](film$27228) ? (reached$27229 > 0.0) : false)) {
-        (msg$27i114 = $B["map-of"]("type", "progress", "film", $B["map-ref"](film$27228, "film", 0), "file", $B["map-ref"](film$27228, "file", 0), "position", ((x$27i112 = reached$27229), ($B["round"]((10.0 * x$27i112)) / 10.0)), "duration", ((x$27i113 = real_of$27said($B["map-ref"](film$27228, "duration", 0))), ($B["round"]((10.0 * x$27i113)) / 10.0))));
+    (report$27248 = function () {
+      let msg$27i116, x$27i114, x$27i115;
+      if (($B["map?"](film$27240) ? (reached$27241 > 0.0) : false)) {
+        (msg$27i116 = $B["map-of"]("type", "progress", "film", $B["map-ref"](film$27240, "film", 0), "file", $B["map-ref"](film$27240, "file", 0), "position", ((x$27i114 = reached$27241), ($B["round"]((10.0 * x$27i114)) / 10.0)), "duration", ((x$27i115 = real_of$27said($B["map-ref"](film$27240, "duration", 0))), ($B["round"]((10.0 * x$27i115)) / 10.0))));
         if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i114));
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i116));
         } else {
           return false;
         }
@@ -2513,27 +2580,27 @@ $run(() => {
         return false;
       }
     });
-    (stirred$27237 = function () {
-      remove_class$21$27dom(screen$27224, "still");
-      cancel_timer$21$27page(still$27231);
-      return (still$27231 = after$27page(3000, function () {
-        return add_class$21$27dom(screen$27224, "still");
+    (stirred$27249 = function () {
+      remove_class$21$27dom(screen$27236, "still");
+      cancel_timer$21$27page(still$27243);
+      return (still$27243 = after$27page(3000, function () {
+        return add_class$21$27dom(screen$27236, "still");
       }));
     });
-    (loaded$27238 = function (i, p) {
-      let album$27242, art$27251, artist$27241, each$27244, each$27248, labels$27246, languages$27245, or$27value$27250, shown$27247, tracks$27243, x$27i115, x$27i116, x$27i117, x$27i118, x$27i119, x$27i120, x$27i121, x$27i124, x$27i125, x$27i126, x$27i127, x$27i128;
-      report$27236();
-      (item$27227 = i);
-      (film$27228 = p);
-      (reached$27229 = 0.0);
-      text$21$27ready("ready-title", ((x$27i115 = $B["map-ref"](i, "title", "")), ($B["string?"](x$27i115) ? x$27i115 : ($B["number?"](x$27i115) ? $B["number->string"](x$27i115) : ""))));
-      text$21$27ready("ready-label", ($B["map?"](p) ? ((x$27i116 = $B["map-ref"](p, "label", "")), ($B["string?"](x$27i116) ? x$27i116 : ($B["number?"](x$27i116) ? $B["number->string"](x$27i116) : ""))) : ((artist$27241 = ((x$27i117 = $B["map-ref"](i, "artist", "")), ($B["string?"](x$27i117) ? x$27i117 : ($B["number?"](x$27i117) ? $B["number->string"](x$27i117) : "")))), (album$27242 = ((x$27i118 = $B["map-ref"](i, "album", "")), ($B["string?"](x$27i118) ? x$27i118 : ($B["number?"](x$27i118) ? $B["number->string"](x$27i118) : "")))), ($B["equal?"](artist$27241, "") ? album$27242 : ($B["equal?"](album$27242, "") ? artist$27241 : $B["string-append"](artist$27241, " \xc2\xb7 ", album$27242))))));
+    (loaded$27250 = function (i, p) {
+      let album$27254, art$27263, artist$27253, each$27256, each$27260, labels$27258, languages$27257, or$27value$27262, shown$27259, tracks$27255, x$27i117, x$27i118, x$27i119, x$27i120, x$27i121, x$27i122, x$27i123, x$27i126, x$27i127, x$27i128, x$27i129, x$27i130;
+      report$27248();
+      (item$27239 = i);
+      (film$27240 = p);
+      (reached$27241 = 0.0);
+      text$21$27ready("ready-title", ((x$27i117 = $B["map-ref"](i, "title", "")), ($B["string?"](x$27i117) ? x$27i117 : ($B["number?"](x$27i117) ? $B["number->string"](x$27i117) : ""))));
+      text$21$27ready("ready-label", ($B["map?"](p) ? ((x$27i118 = $B["map-ref"](p, "label", "")), ($B["string?"](x$27i118) ? x$27i118 : ($B["number?"](x$27i118) ? $B["number->string"](x$27i118) : ""))) : ((artist$27253 = ((x$27i119 = $B["map-ref"](i, "artist", "")), ($B["string?"](x$27i119) ? x$27i119 : ($B["number?"](x$27i119) ? $B["number->string"](x$27i119) : "")))), (album$27254 = ((x$27i120 = $B["map-ref"](i, "album", "")), ($B["string?"](x$27i120) ? x$27i120 : ($B["number?"](x$27i120) ? $B["number->string"](x$27i120) : "")))), ($B["equal?"](artist$27253, "") ? album$27254 : ($B["equal?"](album$27254, "") ? artist$27253 : $B["string-append"](artist$27253, " \xc2\xb7 ", album$27254))))));
       text$21$27ready("ready-time", "");
       show_subtitles$21$27media(video, -1);
-      ((tracks$27243 = query_all_in$27dom(video, "track")), ((each$27244 = function (n) {
+      ((tracks$27255 = query_all_in$27dom(video, "track")), ((each$27256 = function (n) {
         for (;;) {
-          if ((n < $B["vector-length"](tracks$27243))) {
-            remove$21$27dom($B["vector-ref"](tracks$27243, n));
+          if ((n < $B["vector-length"](tracks$27255))) {
+            remove$21$27dom($B["vector-ref"](tracks$27255, n));
             const $t0 = (n + 1);
             n = $t0;
             continue;
@@ -2541,18 +2608,18 @@ $run(() => {
             return false;
           }
         }
-      }), each$27244(0)));
-      ($B["map?"](p) ? ((languages$27245 = $B["string-split"](((x$27i119 = $B["map-ref"](p, "subtitle-languages", "")), ($B["string?"](x$27i119) ? x$27i119 : ($B["number?"](x$27i119) ? $B["number->string"](x$27i119) : ""))), ",")), (labels$27246 = $B["string-split"](((x$27i120 = $B["map-ref"](p, "subtitle-labels", "")), ($B["string?"](x$27i120) ? x$27i120 : ($B["number?"](x$27i120) ? $B["number->string"](x$27i120) : ""))), ",")), (shown$27247 = ((x$27i121 = $B["map-ref"](p, "subtitle-shown", -1)), $B["exact"]($B["floor"](real_of$27said(x$27i121))))), ((each$27248 = function (n, ls, bs) {
-        let t$27249, x$27i122, x$27i123;
+      }), each$27256(0)));
+      ($B["map?"](p) ? ((languages$27257 = $B["string-split"](((x$27i121 = $B["map-ref"](p, "subtitle-languages", "")), ($B["string?"](x$27i121) ? x$27i121 : ($B["number?"](x$27i121) ? $B["number->string"](x$27i121) : ""))), ",")), (labels$27258 = $B["string-split"](((x$27i122 = $B["map-ref"](p, "subtitle-labels", "")), ($B["string?"](x$27i122) ? x$27i122 : ($B["number?"](x$27i122) ? $B["number->string"](x$27i122) : ""))), ",")), (shown$27259 = ((x$27i123 = $B["map-ref"](p, "subtitle-shown", -1)), $B["exact"]($B["floor"](real_of$27said(x$27i123))))), ((each$27260 = function (n, ls, bs) {
+        let t$27261, x$27i124, x$27i125;
         for (;;) {
-          if ((n < ((x$27i122 = $B["map-ref"](p, "subtitles", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i122)))))) {
-            (t$27249 = make_element$27dom("track"));
-            set_attribute$21$27dom(t$27249, "kind", "subtitles");
-            (($B["pair?"](ls) ? ($B["equal?"]($B["car"](ls), "") === false) : false) ? set_attribute$21$27dom(t$27249, "srclang", $B["car"](ls)) : false);
-            ($B["pair?"](bs) ? set_attribute$21$27dom(t$27249, "label", $B["car"](bs)) : false);
-            set_attribute$21$27dom(t$27249, "src", $B["string-append"]("/subs/", ((x$27i123 = $B["map-ref"](p, "file", 0)), ($B["string?"](x$27i123) ? x$27i123 : ($B["number?"](x$27i123) ? $B["number->string"](x$27i123) : ""))), "/", $B["number->string"](n)));
-            ((n === shown$27247) ? set_attribute$21$27dom(t$27249, "default", "") : false);
-            append$21$27dom(video, t$27249);
+          if ((n < ((x$27i124 = $B["map-ref"](p, "subtitles", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i124)))))) {
+            (t$27261 = make_element$27dom("track"));
+            set_attribute$21$27dom(t$27261, "kind", "subtitles");
+            (($B["pair?"](ls) ? ($B["equal?"]($B["car"](ls), "") === false) : false) ? set_attribute$21$27dom(t$27261, "srclang", $B["car"](ls)) : false);
+            ($B["pair?"](bs) ? set_attribute$21$27dom(t$27261, "label", $B["car"](bs)) : false);
+            set_attribute$21$27dom(t$27261, "src", $B["string-append"]("/subs/", ((x$27i125 = $B["map-ref"](p, "file", 0)), ($B["string?"](x$27i125) ? x$27i125 : ($B["number?"](x$27i125) ? $B["number->string"](x$27i125) : ""))), "/", $B["number->string"](n)));
+            ((n === shown$27259) ? set_attribute$21$27dom(t$27261, "default", "") : false);
+            append$21$27dom(video, t$27261);
             const $t0 = (n + 1);
             const $t1 = ($B["pair?"](ls) ? $B["cdr"](ls) : ls);
             const $t2 = ($B["pair?"](bs) ? $B["cdr"](bs) : bs);
@@ -2564,221 +2631,221 @@ $run(() => {
             return false;
           }
         }
-      }), each$27248(0, languages$27245, labels$27246))) : false);
-      set_poster$21$27media(video, ($B["map?"](p) ? ((x$27i124 = $B["map-ref"](p, "poster", "")), ($B["string?"](x$27i124) ? x$27i124 : ($B["number?"](x$27i124) ? $B["number->string"](x$27i124) : ""))) : ""));
-      set_hidden$21$27dom(card$27225, ((or$27value$27250 = $B["map?"](p)), (or$27value$27250 ? or$27value$27250 : $B["equal?"]($B["map-ref"](i, "kind", ""), "video"))));
-      text$21$27ready("ready-card-title", ((x$27i125 = $B["map-ref"](i, "title", "")), ($B["string?"](x$27i125) ? x$27i125 : ($B["number?"](x$27i125) ? $B["number->string"](x$27i125) : ""))));
-      text$21$27ready("ready-card-artist", ((x$27i126 = $B["map-ref"](i, "artist", "")), ($B["string?"](x$27i126) ? x$27i126 : ($B["number?"](x$27i126) ? $B["number->string"](x$27i126) : ""))));
-      text$21$27ready("ready-card-album", ((x$27i127 = $B["map-ref"](i, "album", "")), ($B["string?"](x$27i127) ? x$27i127 : ($B["number?"](x$27i127) ? $B["number->string"](x$27i127) : ""))));
-      ((art$27251 = ((x$27i128 = $B["map-ref"](i, "art", "")), ($B["string?"](x$27i128) ? x$27i128 : ($B["number?"](x$27i128) ? $B["number->string"](x$27i128) : "")))), set_style$21$27dom(by_id$27dom("ready-card-back"), "background-image", ($B["equal?"](art$27251, "") ? "none" : $B["string-append"]("url(\"", art$27251, "\")"))));
-      stirred$27237();
-      return state$27235();
+      }), each$27260(0, languages$27257, labels$27258))) : false);
+      set_poster$21$27media(video, ($B["map?"](p) ? ((x$27i126 = $B["map-ref"](p, "poster", "")), ($B["string?"](x$27i126) ? x$27i126 : ($B["number?"](x$27i126) ? $B["number->string"](x$27i126) : ""))) : ""));
+      set_hidden$21$27dom(card$27237, ((or$27value$27262 = $B["map?"](p)), (or$27value$27262 ? or$27value$27262 : $B["equal?"]($B["map-ref"](i, "kind", ""), "video"))));
+      text$21$27ready("ready-card-title", ((x$27i127 = $B["map-ref"](i, "title", "")), ($B["string?"](x$27i127) ? x$27i127 : ($B["number?"](x$27i127) ? $B["number->string"](x$27i127) : ""))));
+      text$21$27ready("ready-card-artist", ((x$27i128 = $B["map-ref"](i, "artist", "")), ($B["string?"](x$27i128) ? x$27i128 : ($B["number?"](x$27i128) ? $B["number->string"](x$27i128) : ""))));
+      text$21$27ready("ready-card-album", ((x$27i129 = $B["map-ref"](i, "album", "")), ($B["string?"](x$27i129) ? x$27i129 : ($B["number?"](x$27i129) ? $B["number->string"](x$27i129) : ""))));
+      ((art$27263 = ((x$27i130 = $B["map-ref"](i, "art", "")), ($B["string?"](x$27i130) ? x$27i130 : ($B["number?"](x$27i130) ? $B["number->string"](x$27i130) : "")))), set_style$21$27dom(by_id$27dom("ready-card-back"), "background-image", ($B["equal?"](art$27263, "") ? "none" : $B["string-append"]("url(\"", art$27263, "\")"))));
+      stirred$27249();
+      return state$27247();
     });
-    (stop$27239 = function () {
-      let r$27i129, r$27i130, r$27i131;
-      if (((r$27i129 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i129))()) {
-        ((r$27i130 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i130))("pause", null);
-        return ((r$27i131 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 1, r$27i131))();
+    (stop$27251 = function () {
+      let r$27i131, r$27i132, r$27i133;
+      if (((r$27i131 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i131))()) {
+        ((r$27i132 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i132))("pause", null);
+        return ((r$27i133 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 1, r$27i133))();
       } else {
         return false;
       }
     });
-    (player$27230 = start_player$27player(screen$27224, ((film$27i132 = function (i) {
-      return $B["map-ref"](films$27226, $B["map-ref"](i, "file", 0), false);
-    }), (on_load$27i133 = loaded$27238), (on_wake$27i134 = function () {
-      set_hidden$21$27dom(start$27222, true);
-      set_hidden$21$27dom(wait$27223, true);
-      set_hidden$21$27dom(screen$27224, false);
-      stirred$27237();
+    (player$27242 = start_player$27player(screen$27236, ((film$27i134 = function (i) {
+      return $B["map-ref"](films$27238, $B["map-ref"](i, "file", 0), false);
+    }), (on_load$27i135 = loaded$27250), (on_wake$27i136 = function () {
+      set_hidden$21$27dom(start$27234, true);
+      set_hidden$21$27dom(wait$27235, true);
+      set_hidden$21$27dom(screen$27236, false);
+      stirred$27249();
       return false;
-    }), (on_sleep$27i135 = function () {
-      report$27236();
-      (item$27227 = false);
-      (film$27228 = false);
-      set_hidden$21$27dom(screen$27224, true);
-      set_hidden$21$27dom(wait$27223, (hidden$3f$27dom(start$27222) === false));
-      state$27235();
+    }), (on_sleep$27i137 = function () {
+      report$27248();
+      (item$27239 = false);
+      (film$27240 = false);
+      set_hidden$21$27dom(screen$27236, true);
+      set_hidden$21$27dom(wait$27235, (hidden$3f$27dom(start$27234) === false));
+      state$27247();
       return false;
-    }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", true, false, film$27i132, on_load$27i133, on_wake$27i134, on_sleep$27i135))));
+    }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", true, false, film$27i134, on_load$27i135, on_wake$27i136, on_sleep$27i137))));
     on$27dom(by_id$27dom("ready-go"), click$27dom, function (e) {
       play$21$27media(video);
       pause$21$27media(video);
       fullscreen$21$27page();
-      set_hidden$21$27dom(start$27222, true);
-      set_hidden$21$27dom(wait$27223, false);
+      set_hidden$21$27dom(start$27234, true);
+      set_hidden$21$27dom(wait$27235, false);
       add_class$21$27dom(body$27dom(), "ready-on");
-      show_name$27233();
+      show_name$27245();
       return again$27intro();
     });
     on$27dom(by_id$27dom("ready-home"), click$27dom, function (e) {
-      return stop$27239();
+      return stop$27251();
     });
     on$27dom(video, timeupdate$27media, function (e) {
-      let at$27252, length$27253, r$27i136;
-      (at$27252 = ((r$27i136 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i136))());
-      (length$27253 = duration$27234());
-      (($B["map?"](item$27227) ? (media_time$27media(video) > 0.0) : false) ? (reached$27229 = at$27252) : false);
-      return text$21$27ready("ready-time", (($B["map?"](item$27227) ? (length$27253 > 0.0) : false) ? $B["string-append"](clock$27clock(at$27252), " / ", clock$27clock((length$27253 - at$27252))) : ""));
+      let at$27264, length$27265, r$27i138;
+      (at$27264 = ((r$27i138 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i138))());
+      (length$27265 = duration$27246());
+      (($B["map?"](item$27239) ? (media_time$27media(video) > 0.0) : false) ? (reached$27241 = at$27264) : false);
+      return text$21$27ready("ready-time", (($B["map?"](item$27239) ? (length$27265 > 0.0) : false) ? $B["string-append"](clock$27clock(at$27264), " / ", clock$27clock((length$27265 - at$27264))) : ""));
     });
     on$27dom(video, ended$27media, function (e) {
-      let q$27254, r$27i137;
-      (q$27254 = ((r$27i137 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 7, r$27i137))());
-      if (((q$27254) !== false ? (($B["map-ref"](q$27254, "at", 0) >= ($B["vector-length"]($B["map-ref"](q$27254, "items", $B["vector"]())) - 1)) ? $B["equal?"]($B["map-ref"](q$27254, "repeat", ""), "off") : false) : false)) {
-        report$27236();
-        return after$27page(500, stop$27239);
+      let q$27266, r$27i139;
+      (q$27266 = ((r$27i139 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 7, r$27i139))());
+      if (((q$27266) !== false ? (($B["map-ref"](q$27266, "at", 0) >= ($B["vector-length"]($B["map-ref"](q$27266, "items", $B["vector"]())) - 1)) ? $B["equal?"]($B["map-ref"](q$27266, "repeat", ""), "off") : false) : false)) {
+        report$27248();
+        return after$27page(500, stop$27251);
       } else {
         return false;
       }
     });
-    on$27dom(screen$27224, mousemove$27dom, function (e) {
-      return stirred$27237();
+    on$27dom(screen$27236, mousemove$27dom, function (e) {
+      return stirred$27249();
     });
-    on$27dom(screen$27224, pointerdown$27dom, function (e) {
-      return stirred$27237();
+    on$27dom(screen$27236, pointerdown$27dom, function (e) {
+      return stirred$27249();
     });
-    on$27dom(screen$27224, touchstart$27dom, function (e) {
-      return stirred$27237();
+    on$27dom(screen$27236, touchstart$27dom, function (e) {
+      return stirred$27249();
     });
     on_document$27dom(keydown$27dom, function (e) {
-      if (hidden$3f$27dom(screen$27224)) {
+      if (hidden$3f$27dom(screen$27236)) {
         return false;
       } else {
-        return stirred$27237();
+        return stirred$27249();
       }
     });
     on$27dom(video, play$27media, function (e) {
-      return state$27235();
+      return state$27247();
     });
     on$27dom(video, pause$27media, function (e) {
-      state$27235();
-      return report$27236();
+      state$27247();
+      return report$27248();
     });
     on$27dom(video, volumechange$27media, function (e) {
-      return state$27235();
+      return state$27247();
     });
     on$27dom(video, seeked$27media, function (e) {
-      return state$27235();
+      return state$27247();
     });
     every$27page(1000, function () {
-      if (($B["map?"](item$27227) ? (media_paused$3f$27media(video) === false) : false)) {
-        return state$27235();
+      if (($B["map?"](item$27239) ? (media_paused$3f$27media(video) === false) : false)) {
+        return state$27247();
       } else {
         return false;
       }
     });
     every$27page(10000, function () {
-      if (($B["map?"](item$27227) ? (media_paused$3f$27media(video) === false) : false)) {
-        return report$27236();
+      if (($B["map?"](item$27239) ? (media_paused$3f$27media(video) === false) : false)) {
+        return report$27248();
       } else {
         return false;
       }
     });
-    ((handler$27i138 = function (text, m) {
-      return show_name$27233();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i138)))));
-    ((handler$27i145 = function (text, p) {
-      let r$27i139, r$27i140, r$27i142, r$27i143, x$27i141, x$27i144;
-      (films$27226 = $B["map-set"](films$27226, $B["map-ref"](p, "file", 0), p));
-      if ((((r$27i139 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i139))() ? (((r$27i140 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i140))() === ((x$27i141 = $B["map-ref"](p, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i141))))) : false)) {
-        return ((r$27i142 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 8, r$27i142))();
+    ((handler$27i140 = function (text, m) {
+      return show_name$27245();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i140)))));
+    ((handler$27i147 = function (text, p) {
+      let r$27i141, r$27i142, r$27i144, r$27i145, x$27i143, x$27i146;
+      (films$27238 = $B["map-set"](films$27238, $B["map-ref"](p, "file", 0), p));
+      if ((((r$27i141 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i141))() ? (((r$27i142 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i142))() === ((x$27i143 = $B["map-ref"](p, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i143))))) : false)) {
+        return ((r$27i144 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 8, r$27i144))();
       } else {
-        return ((r$27i143 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i143))(((x$27i144 = $B["map-ref"](p, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i144)))));
+        return ((r$27i145 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i145))(((x$27i146 = $B["map-ref"](p, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i146)))));
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "play", $B["append"]($B["map-ref"](handlers$27socket, "play", null), $listFromEnd(handler$27i145)))));
-    ((handler$27i148 = function (text, m) {
-      let r$27i146, x$27i147;
-      return ((r$27i146 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i146))(((x$27i147 = $B["map-ref"](m, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i147)))));
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "music", $B["append"]($B["map-ref"](handlers$27socket, "music", null), $listFromEnd(handler$27i148)))));
-    (handler$27i164 = function (text, m) {
-      let at$27257, c$27255, or$27value$27258, or$27value$27259, or$27value$27261, q$27256, r$27i149, r$27i150, r$27i151, r$27i154, r$27i155, r$27i157, r$27i159, r$27i161, r$27i162, r$27i163, v$27260, x$27i152, x$27i153, x$27i156, x$27i158, x$27i160;
-      (c$27255 = $B["map-ref"](m, "command", ""));
-      (q$27256 = ((r$27i149 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 7, r$27i149))());
-      (at$27257 = ((r$27i150 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i150))());
-      ($B["equal?"](c$27255, "stop") ? stop$27239() : ((((r$27i151 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i151))() === false) ? false : (((or$27value$27258 = $B["equal?"](c$27255, "toggle")), (or$27value$27258 ? or$27value$27258 : ((or$27value$27259 = ($B["equal?"](c$27255, "play") ? ((q$27256) !== false ? ((x$27i152 = $B["map-ref"](q$27256, "paused", false)), ((x$27i152) !== false ? (((x$27i152 === $sym("null")) === false) ? (($B["equal?"](x$27i152, 0) === false) ? ($B["equal?"](x$27i152, "") === false) : false) : false) : false)) : false) : false)), (or$27value$27259 ? or$27value$27259 : ($B["equal?"](c$27255, "pause") ? ((q$27256) !== false ? (((x$27i153 = $B["map-ref"](q$27256, "paused", false)), ((x$27i153) !== false ? (((x$27i153 === $sym("null")) === false) ? (($B["equal?"](x$27i153, 0) === false) ? ($B["equal?"](x$27i153, "") === false) : false) : false) : false)) === false) : false) : false))))) ? ((r$27i154 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i154))("toggle", null) : ($B["equal?"](c$27255, "back") ? ((r$27i155 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i155))("seek", $listFromEnd($B["cons"]("value", ((v$27260 = ((x$27i156 = (at$27257 - 10.0)), $B["exact"]($B["floor"](real_of$27said(x$27i156))))), ((v$27260 > 0) ? v$27260 : 0))))) : ($B["equal?"](c$27255, "forward") ? ((r$27i157 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i157))("seek", $listFromEnd($B["cons"]("value", ((x$27i158 = (at$27257 + 30.0)), $B["exact"]($B["floor"](real_of$27said(x$27i158))))))) : ($B["equal?"](c$27255, "seek") ? ((r$27i159 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i159))("seek", $listFromEnd($B["cons"]("value", ((x$27i160 = $B["map-ref"](m, "value", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i160))))))) : ($B["equal?"](c$27255, "next") ? ((r$27i161 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i161))("next", null) : ($B["equal?"](c$27255, "prev") ? ((r$27i162 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i162))("prev", null) : ($B["equal?"](c$27255, "volume-down") ? set_volume$21$27media(video, (volume$27media(video) - 0.10000000000000001)) : ($B["equal?"](c$27255, "volume-up") ? (set_muted$21$27media(video, false), set_volume$21$27media(video, (volume$27media(video) + 0.10000000000000001))) : ($B["equal?"](c$27255, "mute") ? set_muted$21$27media(video, (muted$3f$27media(video) === false)) : ($B["equal?"](c$27255, "subtitles") ? show_subtitles$21$27media(video, (subtitles_showing$3f$27media(video) ? -1 : 0)) : false))))))))))));
-      if ((((or$27value$27261 = $B["equal?"](c$27255, "stop")), (or$27value$27261 ? or$27value$27261 : ((r$27i163 = started$27232()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i163))()))) !== false) {
-        return state$27235();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "play", $B["append"]($B["map-ref"](handlers$27socket, "play", null), $listFromEnd(handler$27i147)))));
+    ((handler$27i150 = function (text, m) {
+      let r$27i148, x$27i149;
+      return ((r$27i148 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i148))(((x$27i149 = $B["map-ref"](m, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i149)))));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "music", $B["append"]($B["map-ref"](handlers$27socket, "music", null), $listFromEnd(handler$27i150)))));
+    (handler$27i166 = function (text, m) {
+      let at$27269, c$27267, or$27value$27270, or$27value$27271, or$27value$27273, q$27268, r$27i151, r$27i152, r$27i153, r$27i156, r$27i157, r$27i159, r$27i161, r$27i163, r$27i164, r$27i165, v$27272, x$27i154, x$27i155, x$27i158, x$27i160, x$27i162;
+      (c$27267 = $B["map-ref"](m, "command", ""));
+      (q$27268 = ((r$27i151 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 7, r$27i151))());
+      (at$27269 = ((r$27i152 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 3, r$27i152))());
+      ($B["equal?"](c$27267, "stop") ? stop$27251() : ((((r$27i153 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i153))() === false) ? false : (((or$27value$27270 = $B["equal?"](c$27267, "toggle")), (or$27value$27270 ? or$27value$27270 : ((or$27value$27271 = ($B["equal?"](c$27267, "play") ? ((q$27268) !== false ? ((x$27i154 = $B["map-ref"](q$27268, "paused", false)), ((x$27i154) !== false ? (((x$27i154 === $sym("null")) === false) ? (($B["equal?"](x$27i154, 0) === false) ? ($B["equal?"](x$27i154, "") === false) : false) : false) : false)) : false) : false)), (or$27value$27271 ? or$27value$27271 : ($B["equal?"](c$27267, "pause") ? ((q$27268) !== false ? (((x$27i155 = $B["map-ref"](q$27268, "paused", false)), ((x$27i155) !== false ? (((x$27i155 === $sym("null")) === false) ? (($B["equal?"](x$27i155, 0) === false) ? ($B["equal?"](x$27i155, "") === false) : false) : false) : false)) === false) : false) : false))))) ? ((r$27i156 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i156))("toggle", null) : ($B["equal?"](c$27267, "back") ? ((r$27i157 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i157))("seek", $listFromEnd($B["cons"]("value", ((v$27272 = ((x$27i158 = (at$27269 - 10.0)), $B["exact"]($B["floor"](real_of$27said(x$27i158))))), ((v$27272 > 0) ? v$27272 : 0))))) : ($B["equal?"](c$27267, "forward") ? ((r$27i159 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i159))("seek", $listFromEnd($B["cons"]("value", ((x$27i160 = (at$27269 + 30.0)), $B["exact"]($B["floor"](real_of$27said(x$27i160))))))) : ($B["equal?"](c$27267, "seek") ? ((r$27i161 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i161))("seek", $listFromEnd($B["cons"]("value", ((x$27i162 = $B["map-ref"](m, "value", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i162))))))) : ($B["equal?"](c$27267, "next") ? ((r$27i163 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i163))("next", null) : ($B["equal?"](c$27267, "prev") ? ((r$27i164 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 2, r$27i164))("prev", null) : ($B["equal?"](c$27267, "volume-down") ? set_volume$21$27media(video, (volume$27media(video) - 0.10000000000000001)) : ($B["equal?"](c$27267, "volume-up") ? (set_muted$21$27media(video, false), set_volume$21$27media(video, (volume$27media(video) + 0.10000000000000001))) : ($B["equal?"](c$27267, "mute") ? set_muted$21$27media(video, (muted$3f$27media(video) === false)) : ($B["equal?"](c$27267, "subtitles") ? show_subtitles$21$27media(video, (subtitles_showing$3f$27media(video) ? -1 : 0)) : false))))))))))));
+      if ((((or$27value$27273 = $B["equal?"](c$27267, "stop")), (or$27value$27273 ? or$27value$27273 : ((r$27i165 = started$27244()), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i165))()))) !== false) {
+        return state$27247();
       } else {
         return false;
       }
     });
-    return (handlers$27socket = $B["map-set"](handlers$27socket, "control", $B["append"]($B["map-ref"](handlers$27socket, "control", null), $listFromEnd(handler$27i164))));
+    return (handlers$27socket = $B["map-set"](handlers$27socket, "control", $B["append"]($B["map-ref"](handlers$27socket, "control", null), $listFromEnd(handler$27i166))));
   });
   (hide$21$27remote = function (id, hidden) {
-    let e$27262;
-    (e$27262 = by_id$27dom(id));
-    if ((e$27262) !== false) {
-      return set_hidden$21$27dom(e$27262, hidden);
+    let e$27274;
+    (e$27274 = by_id$27dom(id));
+    if ((e$27274) !== false) {
+      return set_hidden$21$27dom(e$27274, hidden);
     } else {
       return false;
     }
   });
   (text$21$27remote = function (id, text) {
-    let e$27263;
-    (e$27263 = by_id$27dom(id));
-    if ((e$27263) !== false) {
-      return set_text$21$27dom(e$27263, text);
+    let e$27275;
+    (e$27275 = by_id$27dom(id));
+    if ((e$27275) !== false) {
+      return set_text$21$27dom(e$27275, text);
     } else {
       return false;
     }
   });
   (as_queue$27remote = $B["map-of"]("toggle", "toggle", "play", "toggle", "pause", "toggle", "next", "next", "prev", "prev", "seek", "seek", "back", "seek", "forward", "seek"));
   (remote_controls$27remote = function () {
-    let remote$27264;
-    (remote$27264 = by_id$27dom("remote"));
-    if ((remote$27264) !== false) {
-      return controls$27remote(remote$27264);
+    let remote$27276;
+    (remote$27276 = by_id$27dom("remote"));
+    if ((remote$27276) !== false) {
+      return controls$27remote(remote$27276);
     } else {
       return false;
     }
   });
   (controls$27remote = function (remote) {
-    let button$27337, chosen$27265, command$27287, dragging$27266, find_playing$27279, from_queue$27276, handler$27i189, handler$27i192, handler$27i193, handler$27i194, has$3f$27280, list$27338, listed$27274, listing$27273, names$27267, names_of$27281, others$27277, picked$27268, playing$3f$27278, queue_of$27275, queue_row$27286, queue_shape$27285, queues$27270, render$27283, seek$27272, seek_value$27288, show_queue$27284, states$27269, tab$21$27282, tabs$27271;
-    (chosen$27265 = data_of$27dom(remote, "target"));
-    (dragging$27266 = false);
-    (names$27267 = "");
-    (picked$27268 = ($B["equal?"](data_of$27dom(remote, "target"), "") === false));
-    (states$27269 = $B["map-of"]());
-    (queues$27270 = $B["map-of"]());
-    (tabs$27271 = by_id$27dom("remote-tabs"));
-    (seek$27272 = by_id$27dom("remote-seek"));
-    (listing$27273 = false);
-    (listed$27274 = "");
-    (queue_of$27275 = function (t) {
-      let x$27i165;
-      if (($B["map?"](t) ? (((x$27i165 = $B["map-ref"](t, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i165)))) > 0) : false)) {
-        return $B["map-ref"](queues$27270, $B["map-ref"](t, "queue", 0), false);
+    let button$27349, chosen$27277, command$27299, dragging$27278, find_playing$27291, from_queue$27288, handler$27i191, handler$27i194, handler$27i195, handler$27i196, has$3f$27292, list$27350, listed$27286, listing$27285, names$27279, names_of$27293, others$27289, picked$27280, playing$3f$27290, queue_of$27287, queue_row$27298, queue_shape$27297, queues$27282, render$27295, seek$27284, seek_value$27300, show_queue$27296, states$27281, tab$21$27294, tabs$27283;
+    (chosen$27277 = data_of$27dom(remote, "target"));
+    (dragging$27278 = false);
+    (names$27279 = "");
+    (picked$27280 = ($B["equal?"](data_of$27dom(remote, "target"), "") === false));
+    (states$27281 = $B["map-of"]());
+    (queues$27282 = $B["map-of"]());
+    (tabs$27283 = by_id$27dom("remote-tabs"));
+    (seek$27284 = by_id$27dom("remote-seek"));
+    (listing$27285 = false);
+    (listed$27286 = "");
+    (queue_of$27287 = function (t) {
+      let x$27i167;
+      if (($B["map?"](t) ? (((x$27i167 = $B["map-ref"](t, "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i167)))) > 0) : false)) {
+        return $B["map-ref"](queues$27282, $B["map-ref"](t, "queue", 0), false);
       } else {
         return false;
       }
     });
-    (from_queue$27276 = function (t) {
-      let item$27290, kind$27291, or$27value$27293, paused$27292, q$27289, x$27i166, x$27i167, x$27i168, x$27i169, x$27i170, x$27i171;
-      (q$27289 = queue_of$27275(t));
-      if (((q$27289) !== false ? ($B["vector-length"]($B["map-ref"](q$27289, "items", $B["vector"]())) > 0) : false)) {
-        (item$27290 = $B["vector-ref"]($B["map-ref"](q$27289, "items", $B["vector"]()), $B["map-ref"](q$27289, "at", 0)));
-        (kind$27291 = $B["map-ref"](item$27290, "kind", ""));
-        (paused$27292 = ((x$27i166 = $B["map-ref"](q$27289, "paused", false)), ((x$27i166) !== false ? (((x$27i166 === $sym("null")) === false) ? (($B["equal?"](x$27i166, 0) === false) ? ($B["equal?"](x$27i166, "") === false) : false) : false) : false)));
-        if (((or$27value$27293 = $B["equal?"](kind$27291, "film")), (or$27value$27293 ? or$27value$27293 : $B["equal?"](kind$27291, "episode")))) {
+    (from_queue$27288 = function (t) {
+      let item$27302, kind$27303, or$27value$27305, paused$27304, q$27301, x$27i168, x$27i169, x$27i170, x$27i171, x$27i172, x$27i173;
+      (q$27301 = queue_of$27287(t));
+      if (((q$27301) !== false ? ($B["vector-length"]($B["map-ref"](q$27301, "items", $B["vector"]())) > 0) : false)) {
+        (item$27302 = $B["vector-ref"]($B["map-ref"](q$27301, "items", $B["vector"]()), $B["map-ref"](q$27301, "at", 0)));
+        (kind$27303 = $B["map-ref"](item$27302, "kind", ""));
+        (paused$27304 = ((x$27i168 = $B["map-ref"](q$27301, "paused", false)), ((x$27i168) !== false ? (((x$27i168 === $sym("null")) === false) ? (($B["equal?"](x$27i168, 0) === false) ? ($B["equal?"](x$27i168, "") === false) : false) : false) : false)));
+        if (((or$27value$27305 = $B["equal?"](kind$27303, "film")), (or$27value$27305 ? or$27value$27305 : $B["equal?"](kind$27303, "episode")))) {
           return false;
         } else {
-          return $B["map-of"]("playing", true, "paused", paused$27292, "music", true, "title", ((x$27i167 = $B["map-ref"](item$27290, "title", "")), ($B["string?"](x$27i167) ? x$27i167 : ($B["number?"](x$27i167) ? $B["number->string"](x$27i167) : ""))), "label", ((x$27i168 = $B["map-ref"](item$27290, "artist", "")), ($B["string?"](x$27i168) ? x$27i168 : ($B["number?"](x$27i168) ? $B["number->string"](x$27i168) : ""))), "poster", ((x$27i169 = $B["map-ref"](item$27290, "art", "")), ($B["string?"](x$27i169) ? x$27i169 : ($B["number?"](x$27i169) ? $B["number->string"](x$27i169) : ""))), "next", 1, "subtitles", 0, "duration", ((x$27i170 = $B["map-ref"](item$27290, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i170)))), "position", ((x$27i171 = (real_of$27said($B["map-ref"](q$27289, "position", 0)) + (paused$27292 ? 0.0 : ((now_ms$27page() - real_of$27said($B["map-ref"](q$27289, "received", 0))) / 1000.0)))), $B["exact"]($B["floor"](real_of$27said(x$27i171)))), "queue", $B["map-ref"](q$27289, "id", 0));
+          return $B["map-of"]("playing", true, "paused", paused$27304, "music", true, "title", ((x$27i169 = $B["map-ref"](item$27302, "title", "")), ($B["string?"](x$27i169) ? x$27i169 : ($B["number?"](x$27i169) ? $B["number->string"](x$27i169) : ""))), "label", ((x$27i170 = $B["map-ref"](item$27302, "artist", "")), ($B["string?"](x$27i170) ? x$27i170 : ($B["number?"](x$27i170) ? $B["number->string"](x$27i170) : ""))), "poster", ((x$27i171 = $B["map-ref"](item$27302, "art", "")), ($B["string?"](x$27i171) ? x$27i171 : ($B["number?"](x$27i171) ? $B["number->string"](x$27i171) : ""))), "next", 1, "subtitles", 0, "duration", ((x$27i172 = $B["map-ref"](item$27302, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i172)))), "position", ((x$27i173 = (real_of$27said($B["map-ref"](q$27301, "position", 0)) + (paused$27304 ? 0.0 : ((now_ms$27page() - real_of$27said($B["map-ref"](q$27301, "received", 0))) / 1000.0)))), $B["exact"]($B["floor"](real_of$27said(x$27i173)))), "queue", $B["map-ref"](q$27301, "id", 0));
         }
       } else {
         return false;
       }
     });
-    (others$27277 = function () {
+    (others$27289 = function () {
       return other_screens$27where();
     });
-    (playing$3f$27278 = function (id) {
-      let or$27value$27295, s$27294, x$27i172;
-      (s$27294 = ((or$27value$27295 = from_queue$27276(screen_of$27where(id))), ((or$27value$27295) !== false ? or$27value$27295 : $B["map-ref"](states$27269, id, false))));
-      if ((s$27294) !== false) {
-        (x$27i172 = $B["map-ref"](s$27294, "playing", false));
-        if ((x$27i172) !== false) {
-          if (((x$27i172 === $sym("null")) === false)) {
-            if (($B["equal?"](x$27i172, 0) === false)) {
-              return ($B["equal?"](x$27i172, "") === false);
+    (playing$3f$27290 = function (id) {
+      let or$27value$27307, s$27306, x$27i174;
+      (s$27306 = ((or$27value$27307 = from_queue$27288(screen_of$27where(id))), ((or$27value$27307) !== false ? or$27value$27307 : $B["map-ref"](states$27281, id, false))));
+      if ((s$27306) !== false) {
+        (x$27i174 = $B["map-ref"](s$27306, "playing", false));
+        if ((x$27i174) !== false) {
+          if (((x$27i174 === $sym("null")) === false)) {
+            if (($B["equal?"](x$27i174, 0) === false)) {
+              return ($B["equal?"](x$27i174, "") === false);
             } else {
               return false;
             }
@@ -2792,12 +2859,12 @@ $run(() => {
         return false;
       }
     });
-    (find_playing$27279 = function (l) {
+    (find_playing$27291 = function (l) {
       for (;;) {
         if ($B["null?"](l)) {
           return false;
         } else {
-          if (playing$3f$27278($B["map-ref"]($B["car"](l), "id", ""))) {
+          if (playing$3f$27290($B["map-ref"]($B["car"](l), "id", ""))) {
             return $B["car"](l);
           } else {
             const $t0 = $B["cdr"](l);
@@ -2807,7 +2874,7 @@ $run(() => {
         }
       }
     });
-    (has$3f$27280 = function (l, id) {
+    (has$3f$27292 = function (l, id) {
       for (;;) {
         if ($B["null?"](l)) {
           return false;
@@ -2824,46 +2891,46 @@ $run(() => {
         }
       }
     });
-    (names_of$27281 = function (l) {
+    (names_of$27293 = function (l) {
       if ($B["null?"](l)) {
         return "";
       } else {
-        return $B["string-append"]($B["map-ref"]($B["car"](l), "id", ""), "\n", $B["map-ref"]($B["car"](l), "name", ""), "\n", names_of$27281($B["cdr"](l)));
+        return $B["string-append"]($B["map-ref"]($B["car"](l), "id", ""), "\n", $B["map-ref"]($B["car"](l), "name", ""), "\n", names_of$27293($B["cdr"](l)));
       }
     });
-    (tab$21$27282 = function (t) {
-      let b$27296;
-      (b$27296 = make_element$27dom("button"));
-      set_attribute$21$27dom(b$27296, "type", "button");
-      set_attribute$21$27dom(b$27296, "role", "tab");
-      set_attribute$21$27dom(b$27296, "data-screen", $B["map-ref"](t, "id", ""));
-      set_text$21$27dom(b$27296, $B["map-ref"](t, "name", ""));
-      return append$21$27dom(tabs$27271, b$27296);
+    (tab$21$27294 = function (t) {
+      let b$27308;
+      (b$27308 = make_element$27dom("button"));
+      set_attribute$21$27dom(b$27308, "type", "button");
+      set_attribute$21$27dom(b$27308, "role", "tab");
+      set_attribute$21$27dom(b$27308, "data-screen", $B["map-ref"](t, "id", ""));
+      set_text$21$27dom(b$27308, $B["map-ref"](t, "name", ""));
+      return append$21$27dom(tabs$27283, b$27308);
     });
-    (render$27283 = function () {
-      let buttons$27302, duration$27314, each$27301, each$27303, list$27297, now$27300, or$27value$27298, or$27value$27307, or$27value$27308, or$27value$27309, or$27value$27310, or$27value$27311, or$27value$27317, playing$27299, playing$27306, position$27315, poster$27312, q$27316, s$27305, src$27313, subtitles$27318, x$27i173, x$27i174, x$27i175, x$27i176, x$27i177, x$27i178, x$27i179, x$27i180, x$27i181, x$27i182;
-      (list$27297 = others$27277());
+    (render$27295 = function () {
+      let buttons$27314, duration$27326, each$27313, each$27315, list$27309, now$27312, or$27value$27310, or$27value$27319, or$27value$27320, or$27value$27321, or$27value$27322, or$27value$27323, or$27value$27329, playing$27311, playing$27318, position$27327, poster$27324, q$27328, s$27317, src$27325, subtitles$27330, x$27i175, x$27i176, x$27i177, x$27i178, x$27i179, x$27i180, x$27i181, x$27i182, x$27i183, x$27i184;
+      (list$27309 = others$27289());
       hide$21$27remote("remote-ready", ($B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play") === false));
-      hide$21$27remote("remote-none", ($B["null?"](list$27297) === false));
-      (((has$3f$27280(list$27297, chosen$27265)) !== false ? ((or$27value$27298 = picked$27268), (or$27value$27298 ? or$27value$27298 : playing$3f$27278(chosen$27265))) : false) ? false : ((playing$27299 = find_playing$27279(list$27297)), (chosen$27265 = $theString(((playing$27299) !== false ? $B["map-ref"](playing$27299, "id", "") : ((has$3f$27280(list$27297, chosen$27265)) !== false ? chosen$27265 : ($B["null?"](list$27297) ? "" : $B["map-ref"]($B["car"](list$27297), "id", ""))))))));
-      ((now$27300 = names_of$27281(list$27297)), ($B["equal?"](now$27300, names$27267) ? false : ((names$27267 = now$27300), clear$21$27dom(tabs$27271), ((each$27301 = function (l) {
+      hide$21$27remote("remote-none", ($B["null?"](list$27309) === false));
+      (((has$3f$27292(list$27309, chosen$27277)) !== false ? ((or$27value$27310 = picked$27280), (or$27value$27310 ? or$27value$27310 : playing$3f$27290(chosen$27277))) : false) ? false : ((playing$27311 = find_playing$27291(list$27309)), (chosen$27277 = $theString(((playing$27311) !== false ? $B["map-ref"](playing$27311, "id", "") : ((has$3f$27292(list$27309, chosen$27277)) !== false ? chosen$27277 : ($B["null?"](list$27309) ? "" : $B["map-ref"]($B["car"](list$27309), "id", ""))))))));
+      ((now$27312 = names_of$27293(list$27309)), ($B["equal?"](now$27312, names$27279) ? false : ((names$27279 = now$27312), clear$21$27dom(tabs$27283), ((each$27313 = function (l) {
         for (;;) {
           if ($B["null?"](l)) {
             return false;
           } else {
-            tab$21$27282($B["car"](l));
+            tab$21$27294($B["car"](l));
             const $t0 = $B["cdr"](l);
             l = $t0;
             continue;
           }
         }
-      }), each$27301(list$27297)))));
-      ((buttons$27302 = query_all$27dom("#remote-tabs [data-screen]")), (each$27303 = function (i) {
-        let b$27304;
+      }), each$27313(list$27309)))));
+      ((buttons$27314 = query_all$27dom("#remote-tabs [data-screen]")), (each$27315 = function (i) {
+        let b$27316;
         for (;;) {
-          if ((i < $B["vector-length"](buttons$27302))) {
-            (b$27304 = $B["vector-ref"](buttons$27302, i));
-            set_attribute$21$27dom(b$27304, "aria-selected", ($B["equal?"](data_of$27dom(b$27304, "screen"), chosen$27265) ? "true" : "false"));
+          if ((i < $B["vector-length"](buttons$27314))) {
+            (b$27316 = $B["vector-ref"](buttons$27314, i));
+            set_attribute$21$27dom(b$27316, "aria-selected", ($B["equal?"](data_of$27dom(b$27316, "screen"), chosen$27277) ? "true" : "false"));
             const $t0 = (i + 1);
             i = $t0;
             continue;
@@ -2871,53 +2938,53 @@ $run(() => {
             return false;
           }
         }
-      }), each$27303(0));
-      (s$27305 = ((or$27value$27307 = from_queue$27276(screen_of$27where(chosen$27265))), ((or$27value$27307) !== false ? or$27value$27307 : $B["map-ref"](states$27269, chosen$27265, false))));
-      (playing$27306 = ((s$27305) !== false ? ((x$27i173 = $B["map-ref"](s$27305, "playing", false)), ((x$27i173) !== false ? (((x$27i173 === $sym("null")) === false) ? (($B["equal?"](x$27i173, 0) === false) ? ($B["equal?"](x$27i173, "") === false) : false) : false) : false)) : false));
-      hide$21$27remote("remote-now", (playing$27306 === false));
-      hide$21$27remote("remote-idle", ((or$27value$27308 = $B["equal?"](chosen$27265, "")), (or$27value$27308 ? or$27value$27308 : ((or$27value$27309 = playing$27306), (or$27value$27309 ? or$27value$27309 : $B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play"))))));
-      hide$21$27remote("remote-idle-ready", ((or$27value$27310 = $B["equal?"](chosen$27265, "")), (or$27value$27310 ? or$27value$27310 : ((or$27value$27311 = playing$27306), (or$27value$27311 ? or$27value$27311 : ($B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play") === false))))));
-      if (playing$27306) {
-        (poster$27312 = by_id$27dom("remote-poster"));
-        (src$27313 = ((x$27i174 = $B["map-ref"](s$27305, "poster", "")), ($B["string?"](x$27i174) ? x$27i174 : ($B["number?"](x$27i174) ? $B["number->string"](x$27i174) : ""))));
-        (duration$27314 = ((x$27i175 = $B["map-ref"](s$27305, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i175)))));
-        (position$27315 = ((x$27i176 = $B["map-ref"](s$27305, "position", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i176)))));
-        (q$27316 = queue_of$27275(screen_of$27where(chosen$27265)));
-        ((poster$27312) !== false ? (set_hidden$21$27dom(poster$27312, $B["equal?"](src$27313, "")), ((($B["equal?"](src$27313, "") === false) ? ($B["equal?"](attribute_of$27dom(poster$27312, "src"), src$27313) === false) : false) ? set_attribute$21$27dom(poster$27312, "src", src$27313) : false)) : false);
-        text$21$27remote("remote-title", ((x$27i177 = $B["map-ref"](s$27305, "title", "")), ($B["string?"](x$27i177) ? x$27i177 : ($B["number?"](x$27i177) ? $B["number->string"](x$27i177) : ""))));
-        text$21$27remote("remote-label", ((x$27i178 = $B["map-ref"](s$27305, "label", "")), ($B["string?"](x$27i178) ? x$27i178 : ($B["number?"](x$27i178) ? $B["number->string"](x$27i178) : ""))));
-        (dragging$27266 ? false : (set_attribute$21$27dom(seek$27272, "max", $B["number->string"](duration$27314)), set_field$21$27dom(seek$27272, $B["number->string"](position$27315)), text$21$27remote("remote-time", $B["string-append"](clock$27clock((0.0 + position$27315)), " / ", clock$27clock((0.0 + duration$27314))))));
-        hide$21$27remote("remote-play", (((x$27i179 = $B["map-ref"](s$27305, "paused", false)), ((x$27i179) !== false ? (((x$27i179 === $sym("null")) === false) ? (($B["equal?"](x$27i179, 0) === false) ? ($B["equal?"](x$27i179, "") === false) : false) : false) : false)) === false));
-        hide$21$27remote("remote-pause", ((x$27i180 = $B["map-ref"](s$27305, "paused", false)), ((x$27i180) !== false ? (((x$27i180 === $sym("null")) === false) ? (($B["equal?"](x$27i180, 0) === false) ? ($B["equal?"](x$27i180, "") === false) : false) : false) : false)));
-        hide$21$27remote("remote-next-slot", ((q$27316) !== false ? (((or$27value$27317 = ($B["map-ref"](q$27316, "at", 0) < ($B["vector-length"]($B["map-ref"](q$27316, "items", $B["vector"]())) - 1))), (or$27value$27317 ? or$27value$27317 : $B["equal?"]($B["map-ref"](q$27316, "repeat", ""), "all"))) === false) : (((x$27i181 = $B["map-ref"](s$27305, "next", false)), ((x$27i181) !== false ? (((x$27i181 === $sym("null")) === false) ? (($B["equal?"](x$27i181, 0) === false) ? ($B["equal?"](x$27i181, "") === false) : false) : false) : false)) === false)));
-        hide$21$27remote("remote-prev-slot", (((q$27316) !== false ? ($B["vector-length"]($B["map-ref"](q$27316, "items", $B["vector"]())) > 0) : false) === false));
-        ((subtitles$27318 = query_in$27dom(remote, "[data-command=subtitles]")), ((subtitles$27318) !== false ? set_hidden$21$27dom(subtitles$27318, (((x$27i182 = $B["map-ref"](s$27305, "subtitles", false)), ((x$27i182) !== false ? (((x$27i182 === $sym("null")) === false) ? (($B["equal?"](x$27i182, 0) === false) ? ($B["equal?"](x$27i182, "") === false) : false) : false) : false)) === false)) : false));
-        return show_queue$27284(q$27316);
+      }), each$27315(0));
+      (s$27317 = ((or$27value$27319 = from_queue$27288(screen_of$27where(chosen$27277))), ((or$27value$27319) !== false ? or$27value$27319 : $B["map-ref"](states$27281, chosen$27277, false))));
+      (playing$27318 = ((s$27317) !== false ? ((x$27i175 = $B["map-ref"](s$27317, "playing", false)), ((x$27i175) !== false ? (((x$27i175 === $sym("null")) === false) ? (($B["equal?"](x$27i175, 0) === false) ? ($B["equal?"](x$27i175, "") === false) : false) : false) : false)) : false));
+      hide$21$27remote("remote-now", (playing$27318 === false));
+      hide$21$27remote("remote-idle", ((or$27value$27320 = $B["equal?"](chosen$27277, "")), (or$27value$27320 ? or$27value$27320 : ((or$27value$27321 = playing$27318), (or$27value$27321 ? or$27value$27321 : $B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play"))))));
+      hide$21$27remote("remote-idle-ready", ((or$27value$27322 = $B["equal?"](chosen$27277, "")), (or$27value$27322 ? or$27value$27322 : ((or$27value$27323 = playing$27318), (or$27value$27323 ? or$27value$27323 : ($B["equal?"]($B["map-ref"](self$27socket, "role", ""), "play") === false))))));
+      if (playing$27318) {
+        (poster$27324 = by_id$27dom("remote-poster"));
+        (src$27325 = ((x$27i176 = $B["map-ref"](s$27317, "poster", "")), ($B["string?"](x$27i176) ? x$27i176 : ($B["number?"](x$27i176) ? $B["number->string"](x$27i176) : ""))));
+        (duration$27326 = ((x$27i177 = $B["map-ref"](s$27317, "duration", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i177)))));
+        (position$27327 = ((x$27i178 = $B["map-ref"](s$27317, "position", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i178)))));
+        (q$27328 = queue_of$27287(screen_of$27where(chosen$27277)));
+        ((poster$27324) !== false ? (set_hidden$21$27dom(poster$27324, $B["equal?"](src$27325, "")), ((($B["equal?"](src$27325, "") === false) ? ($B["equal?"](attribute_of$27dom(poster$27324, "src"), src$27325) === false) : false) ? set_attribute$21$27dom(poster$27324, "src", src$27325) : false)) : false);
+        text$21$27remote("remote-title", ((x$27i179 = $B["map-ref"](s$27317, "title", "")), ($B["string?"](x$27i179) ? x$27i179 : ($B["number?"](x$27i179) ? $B["number->string"](x$27i179) : ""))));
+        text$21$27remote("remote-label", ((x$27i180 = $B["map-ref"](s$27317, "label", "")), ($B["string?"](x$27i180) ? x$27i180 : ($B["number?"](x$27i180) ? $B["number->string"](x$27i180) : ""))));
+        (dragging$27278 ? false : (set_attribute$21$27dom(seek$27284, "max", $B["number->string"](duration$27326)), set_field$21$27dom(seek$27284, $B["number->string"](position$27327)), text$21$27remote("remote-time", $B["string-append"](clock$27clock((0.0 + position$27327)), " / ", clock$27clock((0.0 + duration$27326))))));
+        hide$21$27remote("remote-play", (((x$27i181 = $B["map-ref"](s$27317, "paused", false)), ((x$27i181) !== false ? (((x$27i181 === $sym("null")) === false) ? (($B["equal?"](x$27i181, 0) === false) ? ($B["equal?"](x$27i181, "") === false) : false) : false) : false)) === false));
+        hide$21$27remote("remote-pause", ((x$27i182 = $B["map-ref"](s$27317, "paused", false)), ((x$27i182) !== false ? (((x$27i182 === $sym("null")) === false) ? (($B["equal?"](x$27i182, 0) === false) ? ($B["equal?"](x$27i182, "") === false) : false) : false) : false)));
+        hide$21$27remote("remote-next-slot", ((q$27328) !== false ? (((or$27value$27329 = ($B["map-ref"](q$27328, "at", 0) < ($B["vector-length"]($B["map-ref"](q$27328, "items", $B["vector"]())) - 1))), (or$27value$27329 ? or$27value$27329 : $B["equal?"]($B["map-ref"](q$27328, "repeat", ""), "all"))) === false) : (((x$27i183 = $B["map-ref"](s$27317, "next", false)), ((x$27i183) !== false ? (((x$27i183 === $sym("null")) === false) ? (($B["equal?"](x$27i183, 0) === false) ? ($B["equal?"](x$27i183, "") === false) : false) : false) : false)) === false)));
+        hide$21$27remote("remote-prev-slot", (((q$27328) !== false ? ($B["vector-length"]($B["map-ref"](q$27328, "items", $B["vector"]())) > 0) : false) === false));
+        ((subtitles$27330 = query_in$27dom(remote, "[data-command=subtitles]")), ((subtitles$27330) !== false ? set_hidden$21$27dom(subtitles$27330, (((x$27i184 = $B["map-ref"](s$27317, "subtitles", false)), ((x$27i184) !== false ? (((x$27i184 === $sym("null")) === false) ? (($B["equal?"](x$27i184, 0) === false) ? ($B["equal?"](x$27i184, "") === false) : false) : false) : false)) === false)) : false));
+        return show_queue$27296(q$27328);
       } else {
         return false;
       }
     });
-    (show_queue$27284 = function (q) {
-      let at$27321, each$27323, items$27320, list$27319, shape$27322;
-      (list$27319 = by_id$27dom("remote-queue"));
-      if ((list$27319) !== false) {
-        if (((listing$27273 ? q : false) === false)) {
-          set_hidden$21$27dom(list$27319, true);
-          return (listed$27274 = "");
+    (show_queue$27296 = function (q) {
+      let at$27333, each$27335, items$27332, list$27331, shape$27334;
+      (list$27331 = by_id$27dom("remote-queue"));
+      if ((list$27331) !== false) {
+        if (((listing$27285 ? q : false) === false)) {
+          set_hidden$21$27dom(list$27331, true);
+          return (listed$27286 = "");
         } else {
-          (items$27320 = $B["map-ref"](q, "items", $B["vector"]()));
-          (at$27321 = $B["map-ref"](q, "at", 0));
-          (shape$27322 = queue_shape$27285(items$27320, at$27321));
-          set_hidden$21$27dom(list$27319, false);
-          if ($B["equal?"](shape$27322, listed$27274)) {
+          (items$27332 = $B["map-ref"](q, "items", $B["vector"]()));
+          (at$27333 = $B["map-ref"](q, "at", 0));
+          (shape$27334 = queue_shape$27297(items$27332, at$27333));
+          set_hidden$21$27dom(list$27331, false);
+          if ($B["equal?"](shape$27334, listed$27286)) {
             return false;
           } else {
-            (listed$27274 = shape$27322);
-            clear$21$27dom(list$27319);
-            (each$27323 = function (i) {
+            (listed$27286 = shape$27334);
+            clear$21$27dom(list$27331);
+            (each$27335 = function (i) {
               for (;;) {
-                if ((i < $B["vector-length"](items$27320))) {
-                  append$21$27dom(list$27319, queue_row$27286($B["vector-ref"](items$27320, i), (i === at$27321)));
+                if ((i < $B["vector-length"](items$27332))) {
+                  append$21$27dom(list$27331, queue_row$27298($B["vector-ref"](items$27332, i), (i === at$27333)));
                   const $t0 = (i + 1);
                   i = $t0;
                   continue;
@@ -2926,21 +2993,21 @@ $run(() => {
                 }
               }
             });
-            return each$27323(0);
+            return each$27335(0);
           }
         }
       } else {
         return false;
       }
     });
-    (queue_shape$27285 = function (items, at) {
-      let each$27324;
-      (each$27324 = function (i, out) {
-        let x$27i183;
+    (queue_shape$27297 = function (items, at) {
+      let each$27336;
+      (each$27336 = function (i, out) {
+        let x$27i185;
         for (;;) {
           if ((i < $B["vector-length"](items))) {
             const $t0 = (i + 1);
-            const $t1 = $B["string-append"](out, ";", $B["number->string"](((x$27i183 = $B["map-ref"]($B["vector-ref"](items, i), "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i183))))));
+            const $t1 = $B["string-append"](out, ";", $B["number->string"](((x$27i185 = $B["map-ref"]($B["vector-ref"](items, i), "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i185))))));
             i = $t0;
             out = $t1;
             continue;
@@ -2949,65 +3016,65 @@ $run(() => {
           }
         }
       });
-      return each$27324(0, $B["number->string"](at));
+      return each$27336(0, $B["number->string"](at));
     });
-    (queue_row$27286 = function (item, playing) {
-      let artist$27327, b$27326, li$27325, x$27i184, x$27i185, x$27i186;
-      (li$27325 = make_element$27dom("li"));
-      (b$27326 = make_element$27dom("button"));
-      set_attribute$21$27dom(b$27326, "type", "button");
-      set_attribute$21$27dom(b$27326, "data-item", $B["number->string"](((x$27i184 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i184))))));
-      set_attribute$21$27dom(b$27326, "class", (playing ? "remote-row playing" : "remote-row"));
-      set_text$21$27dom(b$27326, ((artist$27327 = ((x$27i185 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i185) ? x$27i185 : ($B["number?"](x$27i185) ? $B["number->string"](x$27i185) : "")))), $B["string-append"](((x$27i186 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i186) ? x$27i186 : ($B["number?"](x$27i186) ? $B["number->string"](x$27i186) : ""))), ($B["equal?"](artist$27327, "") ? "" : $B["string-append"](" \xc2\xb7 ", artist$27327)))));
-      append$21$27dom(li$27325, b$27326);
-      return li$27325;
+    (queue_row$27298 = function (item, playing) {
+      let artist$27339, b$27338, li$27337, x$27i186, x$27i187, x$27i188;
+      (li$27337 = make_element$27dom("li"));
+      (b$27338 = make_element$27dom("button"));
+      set_attribute$21$27dom(b$27338, "type", "button");
+      set_attribute$21$27dom(b$27338, "data-item", $B["number->string"](((x$27i186 = $B["map-ref"](item, "id", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i186))))));
+      set_attribute$21$27dom(b$27338, "class", (playing ? "remote-row playing" : "remote-row"));
+      set_text$21$27dom(b$27338, ((artist$27339 = ((x$27i187 = $B["map-ref"](item, "artist", "")), ($B["string?"](x$27i187) ? x$27i187 : ($B["number?"](x$27i187) ? $B["number->string"](x$27i187) : "")))), $B["string-append"](((x$27i188 = $B["map-ref"](item, "title", "")), ($B["string?"](x$27i188) ? x$27i188 : ($B["number?"](x$27i188) ? $B["number->string"](x$27i188) : ""))), ($B["equal?"](artist$27339, "") ? "" : $B["string-append"](" \xc2\xb7 ", artist$27339)))));
+      append$21$27dom(li$27337, b$27338);
+      return li$27337;
     });
-    (command$27287 = function (name, value) {
-      let msg$27i187, msg$27i188, op$27329, position$27330, q$27328;
-      if ($B["equal?"](chosen$27265, "")) {
+    (command$27299 = function (name, value) {
+      let msg$27i189, msg$27i190, op$27341, position$27342, q$27340;
+      if ($B["equal?"](chosen$27277, "")) {
         return false;
       } else {
-        (q$27328 = from_queue$27276(screen_of$27where(chosen$27265)));
-        (op$27329 = $B["map-ref"](as_queue$27remote, name, false));
-        if ((((q$27328) !== false ? op$27329 : false)) !== false) {
-          (position$27330 = $B["map-ref"](q$27328, "position", 0));
-          (msg$27i187 = $B["map-of"]("type", "queue", "op", op$27329, "queue", $B["map-ref"](q$27328, "queue", 0), "value", ($B["equal?"](name, "back") ? ((position$27330 > 10) ? (position$27330 - 10) : 0) : ($B["equal?"](name, "forward") ? (position$27330 + 30) : value))));
+        (q$27340 = from_queue$27288(screen_of$27where(chosen$27277)));
+        (op$27341 = $B["map-ref"](as_queue$27remote, name, false));
+        if ((((q$27340) !== false ? op$27341 : false)) !== false) {
+          (position$27342 = $B["map-ref"](q$27340, "position", 0));
+          (msg$27i189 = $B["map-of"]("type", "queue", "op", op$27341, "queue", $B["map-ref"](q$27340, "queue", 0), "value", ($B["equal?"](name, "back") ? ((position$27342 > 10) ? (position$27342 - 10) : 0) : ($B["equal?"](name, "forward") ? (position$27342 + 30) : value))));
           if ((open_socket$27socket) !== false) {
-            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i187));
+            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i189));
           } else {
             return false;
           }
         } else {
-          (msg$27i188 = $B["map-of"]("type", "control", "target", chosen$27265, "command", name, "value", value));
+          (msg$27i190 = $B["map-of"]("type", "control", "target", chosen$27277, "command", name, "value", value));
           if ((open_socket$27socket) !== false) {
-            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i188));
+            return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i190));
           } else {
             return false;
           }
         }
       }
     });
-    (seek_value$27288 = function () {
-      let n$27331;
-      (n$27331 = $B["string->number"](value_of$27dom(seek$27272)));
-      if ((n$27331) !== false) {
-        return n$27331;
+    (seek_value$27300 = function () {
+      let n$27343;
+      (n$27343 = $B["string->number"](value_of$27dom(seek$27284)));
+      if ((n$27343) !== false) {
+        return n$27343;
       } else {
         return 0;
       }
     });
-    ((handler$27i189 = function (text, m) {
-      (queues$27270 = $B["map-set"](queues$27270, $B["map-ref"](m, "id", 0), $B["map-set"](m, "received", now_ms$27page())));
-      return render$27283();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue", $B["append"]($B["map-ref"](handlers$27socket, "queue", null), $listFromEnd(handler$27i189)))));
-    ((handler$27i192 = function (text, m) {
-      let each$27333, l$27332;
-      ((l$27332 = $B["map-ref"](m, "targets", $B["vector"]())), (each$27333 = function (i) {
-        let msg$27i191, q$27334, x$27i190;
+    ((handler$27i191 = function (text, m) {
+      (queues$27282 = $B["map-set"](queues$27282, $B["map-ref"](m, "id", 0), $B["map-set"](m, "received", now_ms$27page())));
+      return render$27295();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queue", $B["append"]($B["map-ref"](handlers$27socket, "queue", null), $listFromEnd(handler$27i191)))));
+    ((handler$27i194 = function (text, m) {
+      let each$27345, l$27344;
+      ((l$27344 = $B["map-ref"](m, "targets", $B["vector"]())), (each$27345 = function (i) {
+        let msg$27i193, q$27346, x$27i192;
         for (;;) {
-          if ((i < $B["vector-length"](l$27332))) {
-            (q$27334 = ((x$27i190 = $B["map-ref"]($B["vector-ref"](l$27332, i), "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i190)))));
-            (((q$27334 > 0) ? ($B["map-ref"](queues$27270, q$27334, false) === false) : false) ? ((msg$27i191 = $B["map-of"]("type", "queue", "op", "state", "queue", q$27334)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i191)) : false)) : false);
+          if ((i < $B["vector-length"](l$27344))) {
+            (q$27346 = ((x$27i192 = $B["map-ref"]($B["vector-ref"](l$27344, i), "queue", 0)), $B["exact"]($B["floor"](real_of$27said(x$27i192)))));
+            (((q$27346 > 0) ? ($B["map-ref"](queues$27282, q$27346, false) === false) : false) ? ((msg$27i193 = $B["map-of"]("type", "queue", "op", "state", "queue", q$27346)), ((open_socket$27socket) !== false ? socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i193)) : false)) : false);
             const $t0 = (i + 1);
             i = $t0;
             continue;
@@ -3015,56 +3082,56 @@ $run(() => {
             return false;
           }
         }
-      }), each$27333(0));
-      return render$27283();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "targets", $B["append"]($B["map-ref"](handlers$27socket, "targets", null), $listFromEnd(handler$27i192)))));
-    ((handler$27i193 = function (text, m) {
-      return render$27283();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i193)))));
-    ((handler$27i194 = function (text, s) {
-      (states$27269 = $B["map-set"](states$27269, $B["map-ref"](s, "from", ""), s));
-      return render$27283();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "state", $B["append"]($B["map-ref"](handlers$27socket, "state", null), $listFromEnd(handler$27i194)))));
+      }), each$27345(0));
+      return render$27295();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "targets", $B["append"]($B["map-ref"](handlers$27socket, "targets", null), $listFromEnd(handler$27i194)))));
+    ((handler$27i195 = function (text, m) {
+      return render$27295();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i195)))));
+    ((handler$27i196 = function (text, s) {
+      (states$27281 = $B["map-set"](states$27281, $B["map-ref"](s, "from", ""), s));
+      return render$27295();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "state", $B["append"]($B["map-ref"](handlers$27socket, "state", null), $listFromEnd(handler$27i196)))));
     every$27page(1000, function () {
-      if ((from_queue$27276(screen_of$27where(chosen$27265))) !== false) {
-        return render$27283();
+      if ((from_queue$27288(screen_of$27where(chosen$27277))) !== false) {
+        return render$27295();
       } else {
         return false;
       }
     });
-    on$27dom(tabs$27271, click$27dom, function (e) {
-      let b$27335;
-      (b$27335 = closest_of$27dom(e, "[data-screen]"));
-      if ((b$27335) !== false) {
-        (chosen$27265 = data_of$27dom(b$27335, "screen"));
-        (picked$27268 = true);
-        return render$27283();
+    on$27dom(tabs$27283, click$27dom, function (e) {
+      let b$27347;
+      (b$27347 = closest_of$27dom(e, "[data-screen]"));
+      if ((b$27347) !== false) {
+        (chosen$27277 = data_of$27dom(b$27347, "screen"));
+        (picked$27280 = true);
+        return render$27295();
       } else {
         return false;
       }
     });
     on$27dom(remote, click$27dom, function (e) {
-      let b$27336;
-      (b$27336 = closest_of$27dom(e, "[data-command]"));
-      if ((b$27336) !== false) {
-        return command$27287(data_of$27dom(b$27336, "command"), 0);
+      let b$27348;
+      (b$27348 = closest_of$27dom(e, "[data-command]"));
+      if ((b$27348) !== false) {
+        return command$27299(data_of$27dom(b$27348, "command"), 0);
       } else {
         return false;
       }
     });
-    ((button$27337 = by_id$27dom("remote-list")), ((button$27337) !== false ? on$27dom(button$27337, click$27dom, function (e) {
-      (listing$27273 = (listing$27273 === false));
-      set_attribute$21$27dom(button$27337, "aria-expanded", (listing$27273 ? "true" : "false"));
-      return render$27283();
+    ((button$27349 = by_id$27dom("remote-list")), ((button$27349) !== false ? on$27dom(button$27349, click$27dom, function (e) {
+      (listing$27285 = (listing$27285 === false));
+      set_attribute$21$27dom(button$27349, "aria-expanded", (listing$27285 ? "true" : "false"));
+      return render$27295();
     }) : false));
-    ((list$27338 = by_id$27dom("remote-queue")), ((list$27338) !== false ? on$27dom(list$27338, click$27dom, function (e) {
-      let b$27339, msg$27i195, n$27341, q$27340;
-      (b$27339 = closest_of$27dom(e, "[data-item]"));
-      (q$27340 = queue_of$27275(screen_of$27where(chosen$27265)));
-      if ((((b$27339) !== false ? q$27340 : false)) !== false) {
-        (msg$27i195 = $B["map-of"]("type", "queue", "op", "jump", "queue", $B["map-ref"](q$27340, "id", 0), "item", ((n$27341 = $B["string->number"](data_of$27dom(b$27339, "item"))), ((n$27341) !== false ? n$27341 : 0))));
+    ((list$27350 = by_id$27dom("remote-queue")), ((list$27350) !== false ? on$27dom(list$27350, click$27dom, function (e) {
+      let b$27351, msg$27i197, n$27353, q$27352;
+      (b$27351 = closest_of$27dom(e, "[data-item]"));
+      (q$27352 = queue_of$27287(screen_of$27where(chosen$27277)));
+      if ((((b$27351) !== false ? q$27352 : false)) !== false) {
+        (msg$27i197 = $B["map-of"]("type", "queue", "op", "jump", "queue", $B["map-ref"](q$27352, "id", 0), "item", ((n$27353 = $B["string->number"](data_of$27dom(b$27351, "item"))), ((n$27353) !== false ? n$27353 : 0))));
         if ((open_socket$27socket) !== false) {
-          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i195));
+          return socket_send$21$27browser$2fsocket(open_socket$27socket, $B["json-write"](msg$27i197));
         } else {
           return false;
         }
@@ -3072,22 +3139,22 @@ $run(() => {
         return false;
       }
     }) : false));
-    on$27dom(seek$27272, input$27dom, function (e) {
-      (dragging$27266 = true);
-      return text$21$27remote("remote-time", $B["string-append"](clock$27clock(real_of$27said(seek_value$27288())), " / ", clock$27clock(real_of$27said($B["map-ref"]($B["map-ref"](states$27269, chosen$27265, $B["map-of"]()), "duration", 0)))));
+    on$27dom(seek$27284, input$27dom, function (e) {
+      (dragging$27278 = true);
+      return text$21$27remote("remote-time", $B["string-append"](clock$27clock(real_of$27said(seek_value$27300())), " / ", clock$27clock(real_of$27said($B["map-ref"]($B["map-ref"](states$27281, chosen$27277, $B["map-of"]()), "duration", 0)))));
     });
-    on$27dom(seek$27272, change$27dom, function (e) {
-      (dragging$27266 = false);
-      return command$27287("seek", seek_value$27288());
+    on$27dom(seek$27284, change$27dom, function (e) {
+      (dragging$27278 = false);
+      return command$27299("seek", seek_value$27300());
     });
-    return render$27283();
+    return render$27295();
   });
   (bar_player$27bar = false);
   (bar_key$27bar = "hazelflix-bar");
   (bar_wake$21$27bar = function (queue) {
-    let r$27i197, r$27i198, r$27i199;
+    let r$27i199, r$27i200, r$27i201;
     if ((bar_player$27bar) !== false) {
-      (((((r$27i197 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i197))() ? (((r$27i198 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i198))() === queue) : false)) !== false ? false : ((r$27i199 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i199))(queue));
+      (((((r$27i199 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i199))() ? (((r$27i200 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i200))() === queue) : false)) !== false ? false : ((r$27i201 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i201))(queue));
       return true;
     } else {
       return false;
@@ -3097,63 +3164,63 @@ $run(() => {
     return false;
   });
   (players_start$27bar = function () {
-    let bar$27343, close$27dom$27345, film$27i200, film$27i203, handler$27i211, on_load$27i201, on_load$27i204, on_sleep$27i206, on_wake$27i205, player$27344, screen$27342;
-    (screen$27342 = by_id$27dom("player-screen"));
-    (bar$27343 = by_id$27dom("music-bar"));
-    if ((screen$27342) !== false) {
-      return start_player$27player(screen$27342, ((film$27i200 = function (item) {
+    let bar$27355, close$27dom$27357, film$27i202, film$27i205, handler$27i213, on_load$27i203, on_load$27i206, on_sleep$27i208, on_wake$27i207, player$27356, screen$27354;
+    (screen$27354 = by_id$27dom("player-screen"));
+    (bar$27355 = by_id$27dom("music-bar"));
+    if ((screen$27354) !== false) {
+      return start_player$27player(screen$27354, ((film$27i202 = function (item) {
         return false;
-      }), (on_load$27i201 = function (item, p) {
+      }), (on_load$27i203 = function (item, p) {
         return false;
-      }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", false, false, film$27i200, on_load$27i201, nothing$27bar, nothing$27bar)));
+      }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", false, false, film$27i202, on_load$27i203, nothing$27bar, nothing$27bar)));
     } else {
-      if ((bar$27343) !== false) {
-        (player$27344 = start_player$27player(bar$27343, ((film$27i203 = function (item) {
+      if ((bar$27355) !== false) {
+        (player$27356 = start_player$27player(bar$27355, ((film$27i205 = function (item) {
           return false;
-        }), (on_load$27i204 = function (item, p) {
+        }), (on_load$27i206 = function (item, p) {
           return false;
-        }), (on_wake$27i205 = function () {
-          let r$27i202;
-          set_hidden$21$27dom(bar$27343, false);
+        }), (on_wake$27i207 = function () {
+          let r$27i204;
+          set_hidden$21$27dom(bar$27355, false);
           add_class$21$27dom(body$27dom(), "with-bar");
-          ((bar_player$27bar) !== false ? session_set$21$27page(bar_key$27bar, $B["number->string"](((r$27i202 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i202))())) : false);
+          ((bar_player$27bar) !== false ? session_set$21$27page(bar_key$27bar, $B["number->string"](((r$27i204 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 6, r$27i204))())) : false);
           return false;
-        }), (on_sleep$27i206 = function () {
-          set_hidden$21$27dom(bar$27343, true);
+        }), (on_sleep$27i208 = function () {
+          set_hidden$21$27dom(bar$27355, true);
           remove_class$21$27dom(body$27dom(), "with-bar");
           session_remove$21$27page(bar_key$27bar);
           return false;
-        }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", true, true, film$27i203, on_load$27i204, on_wake$27i205, on_sleep$27i206))));
-        (bar_player$27bar = player$27344);
-        ((close$27dom$27345 = query_in$27dom(bar$27343, "[data-bar-close]")), ((close$27dom$27345) !== false ? on$27dom(close$27dom$27345, click$27dom, function (e) {
-          let r$27i207;
-          return ((r$27i207 = player$27344), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 1, r$27i207))();
+        }), $B["%record-make"]("a3790718d7b36d9f|player-options|asleep bar film on-load on-wake on-sleep|", true, true, film$27i205, on_load$27i206, on_wake$27i207, on_sleep$27i208))));
+        (bar_player$27bar = player$27356);
+        ((close$27dom$27357 = query_in$27dom(bar$27355, "[data-bar-close]")), ((close$27dom$27357) !== false ? on$27dom(close$27dom$27357, click$27dom, function (e) {
+          let r$27i209;
+          return ((r$27i209 = player$27356), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 1, r$27i209))();
         }) : false));
-        (handler$27i211 = function (text, m) {
-          let r$27i209, r$27i210, was$27346, x$27i208;
-          (was$27346 = ((x$27i208 = $B["string->number"](session_get$27page(bar_key$27bar))), $B["exact"]($B["floor"](real_of$27said(x$27i208)))));
-          if ((((was$27346 > 0) ? (((r$27i209 = player$27344), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i209))() === false) : false)) !== false) {
-            return ((r$27i210 = player$27344), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i210))(was$27346);
+        (handler$27i213 = function (text, m) {
+          let r$27i211, r$27i212, was$27358, x$27i210;
+          (was$27358 = ((x$27i210 = $B["string->number"](session_get$27page(bar_key$27bar))), $B["exact"]($B["floor"](real_of$27said(x$27i210)))));
+          if ((((was$27358 > 0) ? (((r$27i211 = player$27356), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i211))() === false) : false)) !== false) {
+            return ((r$27i212 = player$27356), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 0, r$27i212))(was$27358);
           } else {
             return false;
           }
         });
-        return (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i211))));
+        return (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i213))));
       } else {
         return false;
       }
     }
   });
   (digits$3f$27bar = function (s, from) {
-    let loop$27347;
+    let loop$27359;
     if ((from < $B["string-length"](s))) {
-      (loop$27347 = function (i) {
-        let b$27348;
+      (loop$27359 = function (i) {
+        let b$27360;
         for (;;) {
           if ((i === $B["string-length"](s))) {
             return true;
           } else {
-            if (((b$27348 = $B["byte-ref"](s, i)), ((b$27348 >= 48) ? (b$27348 <= 57) : false))) {
+            if (((b$27360 = $B["byte-ref"](s, i)), ((b$27360 >= 48) ? (b$27360 <= 57) : false))) {
               const $t0 = (i + 1);
               i = $t0;
               continue;
@@ -3163,17 +3230,17 @@ $run(() => {
           }
         }
       });
-      return loop$27347(from);
+      return loop$27359(from);
     } else {
       return false;
     }
   });
   (site_path$27bar = function (url) {
-    let cut$27350, origin$27page$27349;
-    (origin$27page$27349 = origin$27page());
-    if (($B["string-prefix?"](origin$27page$27349, url) ? $B["string-prefix?"]("/", $B["substring"](url, $B["string-length"](origin$27page$27349), $B["string-length"](url))) : false)) {
-      (cut$27350 = function (p, i) {
-        let or$27value$27351;
+    let cut$27362, origin$27page$27361;
+    (origin$27page$27361 = origin$27page());
+    if (($B["string-prefix?"](origin$27page$27361, url) ? $B["string-prefix?"]("/", $B["substring"](url, $B["string-length"](origin$27page$27361), $B["string-length"](url))) : false)) {
+      (cut$27362 = function (p, i) {
+        let or$27value$27363;
         for (;;) {
           if ((i === $B["string-length"](p))) {
             if (((i > 1) ? $B["string-suffix?"]("/", p) : false)) {
@@ -3182,7 +3249,7 @@ $run(() => {
               return p;
             }
           } else {
-            if (((or$27value$27351 = ($B["byte-ref"](p, i) === 63)), (or$27value$27351 ? or$27value$27351 : ($B["byte-ref"](p, i) === 35)))) {
+            if (((or$27value$27363 = ($B["byte-ref"](p, i) === 63)), (or$27value$27363 ? or$27value$27363 : ($B["byte-ref"](p, i) === 35)))) {
               const $t0 = $B["substring"](p, 0, i);
               const $t1 = 0;
               p = $t0;
@@ -3198,45 +3265,45 @@ $run(() => {
           }
         }
       });
-      return cut$27350($B["substring"](url, $B["string-length"](origin$27page$27349), $B["string-length"](url)), 0);
+      return cut$27362($B["substring"](url, $B["string-length"](origin$27page$27361), $B["string-length"](url)), 0);
     } else {
       return false;
     }
   });
   (swappable$3f$27bar = function (url) {
-    let or$27value$27353, or$27value$27354, or$27value$27355, or$27value$27356, or$27value$27357, or$27value$27358, or$27value$27359, p$27352;
-    (p$27352 = site_path$27bar(url));
-    if ((p$27352) !== false) {
-      (or$27value$27353 = $B["equal?"](p$27352, "/music"));
-      if (or$27value$27353) {
-        return or$27value$27353;
+    let or$27value$27365, or$27value$27366, or$27value$27367, or$27value$27368, or$27value$27369, or$27value$27370, or$27value$27371, p$27364;
+    (p$27364 = site_path$27bar(url));
+    if ((p$27364) !== false) {
+      (or$27value$27365 = $B["equal?"](p$27364, "/music"));
+      if (or$27value$27365) {
+        return or$27value$27365;
       } else {
-        (or$27value$27354 = $B["equal?"](p$27352, "/music/songs"));
-        if (or$27value$27354) {
-          return or$27value$27354;
+        (or$27value$27366 = $B["equal?"](p$27364, "/music/songs"));
+        if (or$27value$27366) {
+          return or$27value$27366;
         } else {
-          (or$27value$27355 = $B["equal?"](p$27352, "/music/videos"));
-          if (or$27value$27355) {
-            return or$27value$27355;
+          (or$27value$27367 = $B["equal?"](p$27364, "/music/videos"));
+          if (or$27value$27367) {
+            return or$27value$27367;
           } else {
-            (or$27value$27356 = $B["equal?"](p$27352, "/music/artists"));
-            if (or$27value$27356) {
-              return or$27value$27356;
+            (or$27value$27368 = $B["equal?"](p$27364, "/music/artists"));
+            if (or$27value$27368) {
+              return or$27value$27368;
             } else {
-              (or$27value$27357 = $B["equal?"](p$27352, "/music/playlists"));
-              if (or$27value$27357) {
-                return or$27value$27357;
+              (or$27value$27369 = $B["equal?"](p$27364, "/music/playlists"));
+              if (or$27value$27369) {
+                return or$27value$27369;
               } else {
-                (or$27value$27358 = ($B["string-prefix?"]("/album/", p$27352) ? digits$3f$27bar(p$27352, 7) : false));
-                if ((or$27value$27358) !== false) {
-                  return or$27value$27358;
+                (or$27value$27370 = ($B["string-prefix?"]("/album/", p$27364) ? digits$3f$27bar(p$27364, 7) : false));
+                if ((or$27value$27370) !== false) {
+                  return or$27value$27370;
                 } else {
-                  (or$27value$27359 = ($B["string-prefix?"]("/artist/", p$27352) ? digits$3f$27bar(p$27352, 8) : false));
-                  if ((or$27value$27359) !== false) {
-                    return or$27value$27359;
+                  (or$27value$27371 = ($B["string-prefix?"]("/artist/", p$27364) ? digits$3f$27bar(p$27364, 8) : false));
+                  if ((or$27value$27371) !== false) {
+                    return or$27value$27371;
                   } else {
-                    if ($B["string-prefix?"]("/playlist/", p$27352)) {
-                      return digits$3f$27bar(p$27352, 10);
+                    if ($B["string-prefix?"]("/playlist/", p$27364)) {
+                      return digits$3f$27bar(p$27364, 10);
                     } else {
                       return false;
                     }
@@ -3252,14 +3319,14 @@ $run(() => {
     }
   });
   (kept$3f$27bar = function (e) {
-    let or$27value$27360, or$27value$27361;
-    (or$27value$27360 = $B["equal?"](id_of$27dom(e), "music-bar"));
-    if (or$27value$27360) {
-      return or$27value$27360;
+    let or$27value$27372, or$27value$27373;
+    (or$27value$27372 = $B["equal?"](id_of$27dom(e), "music-bar"));
+    if (or$27value$27372) {
+      return or$27value$27372;
     } else {
-      (or$27value$27361 = $B["equal?"](tag_of$27dom(e), "SCRIPT"));
-      if (or$27value$27361) {
-        return or$27value$27361;
+      (or$27value$27373 = $B["equal?"](tag_of$27dom(e), "SCRIPT"));
+      if (or$27value$27373) {
+        return or$27value$27373;
       } else {
         return $B["equal?"](id_of$27dom(e), "intro");
       }
@@ -3267,24 +3334,24 @@ $run(() => {
   });
   (go$27bar = function (url, push) {
     return fetch_text$27fetch(url, function (status, text) {
-      let bar$27366, coming$27371, doc$27362, each$27370, each$27372, fresh$27364, fresh_body$27363, here$27365, new_style$27368, now$27369, old_style$27367;
+      let bar$27378, coming$27383, doc$27374, each$27382, each$27384, fresh$27376, fresh_body$27375, here$27377, new_style$27380, now$27381, old_style$27379;
       if ((status === 0)) {
         return go$21$27page(url);
       } else {
-        (doc$27362 = read_page$27page(text));
-        (fresh_body$27363 = body_of$27dom(doc$27362));
-        (fresh$27364 = ((fresh_body$27363) !== false ? first_element_of$27dom(fresh_body$27363) : false));
-        (here$27365 = first_element_of$27dom(body$27dom()));
-        (bar$27366 = by_id$27dom("music-bar"));
-        if ((((fresh$27364) !== false ? ((here$27365) !== false ? ((bar$27366) !== false ? query_in$27dom(doc$27362, "main") : false) : false) : false)) !== false) {
-          (old_style$27367 = head_style$27page(this_page$27dom()));
-          (new_style$27368 = head_style$27page(doc$27362));
-          ((((old_style$27367) !== false ? new_style$27368 : false)) !== false ? set_text$21$27dom(old_style$27367, text_of$27dom(new_style$27368)) : false);
-          set_page_title$21$27page(page_title$27page(doc$27362));
-          ((now$27369 = children_of$27dom(here$27365)), ((each$27370 = function (i) {
+        (doc$27374 = read_page$27page(text));
+        (fresh_body$27375 = body_of$27dom(doc$27374));
+        (fresh$27376 = ((fresh_body$27375) !== false ? first_element_of$27dom(fresh_body$27375) : false));
+        (here$27377 = first_element_of$27dom(body$27dom()));
+        (bar$27378 = by_id$27dom("music-bar"));
+        if ((((fresh$27376) !== false ? ((here$27377) !== false ? ((bar$27378) !== false ? query_in$27dom(doc$27374, "main") : false) : false) : false)) !== false) {
+          (old_style$27379 = head_style$27page(this_page$27dom()));
+          (new_style$27380 = head_style$27page(doc$27374));
+          ((((old_style$27379) !== false ? new_style$27380 : false)) !== false ? set_text$21$27dom(old_style$27379, text_of$27dom(new_style$27380)) : false);
+          set_page_title$21$27page(page_title$27page(doc$27374));
+          ((now$27381 = children_of$27dom(here$27377)), ((each$27382 = function (i) {
             for (;;) {
-              if ((i < $B["vector-length"](now$27369))) {
-                (kept$3f$27bar($B["vector-ref"](now$27369, i)) ? false : remove$21$27dom($B["vector-ref"](now$27369, i)));
+              if ((i < $B["vector-length"](now$27381))) {
+                (kept$3f$27bar($B["vector-ref"](now$27381, i)) ? false : remove$21$27dom($B["vector-ref"](now$27381, i)));
                 const $t0 = (i + 1);
                 i = $t0;
                 continue;
@@ -3292,11 +3359,11 @@ $run(() => {
                 return false;
               }
             }
-          }), each$27370(0)));
-          ((coming$27371 = children_of$27dom(fresh$27364)), ((each$27372 = function (i) {
+          }), each$27382(0)));
+          ((coming$27383 = children_of$27dom(fresh$27376)), ((each$27384 = function (i) {
             for (;;) {
-              if ((i < $B["vector-length"](coming$27371))) {
-                (kept$3f$27bar($B["vector-ref"](coming$27371, i)) ? false : insert_before$21$27dom(here$27365, import$21$27dom($B["vector-ref"](coming$27371, i)), bar$27366));
+              if ((i < $B["vector-length"](coming$27383))) {
+                (kept$3f$27bar($B["vector-ref"](coming$27383, i)) ? false : insert_before$21$27dom(here$27377, import$21$27dom($B["vector-ref"](coming$27383, i)), bar$27378));
                 const $t0 = (i + 1);
                 i = $t0;
                 continue;
@@ -3304,7 +3371,7 @@ $run(() => {
                 return false;
               }
             }
-          }), each$27372(0)));
+          }), each$27384(0)));
           (push ? push_address$21$27page(url) : false);
           return scroll_to_top$21$27page();
         } else {
@@ -3316,14 +3383,14 @@ $run(() => {
   (pages_swap$27bar = function () {
     if ((by_id$27dom("music-bar")) !== false) {
       on_document$27dom(click$27dom, function (e) {
-        let a$27373, r$27i196$27i212, url$27374;
-        if (((((bar_player$27bar) !== false ? ((r$27i196$27i212 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i196$27i212))() : false)) !== false ? ((default_prevented$3f$27dom(e) === false) ? plain_click$3f$27dom(e) : false) : false)) {
-          (a$27373 = closest_of$27dom(e, "a[href]"));
-          if ((a$27373) !== false) {
-            (url$27374 = link_address$27page(a$27373));
-            if (((($B["equal?"](url$27374, "") === false) ? swappable$3f$27bar(url$27374) : false)) !== false) {
+        let a$27385, r$27i198$27i214, url$27386;
+        if (((((bar_player$27bar) !== false ? ((r$27i198$27i214 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i198$27i214))() : false)) !== false ? ((default_prevented$3f$27dom(e) === false) ? plain_click$3f$27dom(e) : false) : false)) {
+          (a$27385 = closest_of$27dom(e, "a[href]"));
+          if ((a$27385) !== false) {
+            (url$27386 = link_address$27page(a$27385));
+            if (((($B["equal?"](url$27386, "") === false) ? swappable$3f$27bar(url$27386) : false)) !== false) {
               prevent_default$21$27dom(e);
-              return go$27bar(url$27374, true);
+              return go$27bar(url$27386, true);
             } else {
               return false;
             }
@@ -3335,8 +3402,8 @@ $run(() => {
         }
       });
       return on_window$27page(popstate$27page, function (e) {
-        let r$27i196$27i213;
-        if ((((((bar_player$27bar) !== false ? ((r$27i196$27i213 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i196$27i213))() : false)) !== false ? swappable$3f$27bar(address$27page()) : false)) !== false) {
+        let r$27i198$27i215;
+        if ((((((bar_player$27bar) !== false ? ((r$27i198$27i215 = bar_player$27bar), $B["%record-ref"]("43a613ede2ac6af5|player|wake sleep send position current playing? queue state reload media|", 5, r$27i198$27i215))() : false)) !== false ? swappable$3f$27bar(address$27page()) : false)) !== false) {
           return go$27bar(address$27page(), false);
         } else {
           return reload$21$27page();
@@ -3356,13 +3423,13 @@ $run(() => {
   (ask_where$27music = function (msg, there) {
     let choices;
     (choices = function (l) {
-      let t$27376;
+      let t$27388;
       if ($B["null?"](l)) {
         return null;
       } else {
-        (t$27376 = $B["car"](l));
-        return $B["cons"]($B["cons"]($B["map-ref"](t$27376, "name", ""), function () {
-          return send$27music($B["map-set"](msg, "target", $B["map-ref"](t$27376, "id", "")));
+        (t$27388 = $B["car"](l));
+        return $B["cons"]($B["cons"]($B["map-ref"](t$27388, "name", ""), function () {
+          return send$27music($B["map-set"](msg, "target", $B["map-ref"](t$27388, "id", "")));
         }), choices($B["cdr"](l)));
       }
     });
@@ -3371,30 +3438,30 @@ $run(() => {
     }), choices(there)));
   });
   (music_buttons$27music = function () {
-    let handler$27i218, handler$27i219;
+    let handler$27i220, handler$27i221;
     on_document$27dom(click$27dom, function (e) {
-      let b$27377, msg$27378, n$27375$27i215, n$27375$27i217, s$27i214, s$27i216, there$27379;
-      (b$27377 = closest_of$27dom(e, "[data-music]"));
-      if ((b$27377) !== false) {
-        (msg$27378 = $B["map-of"]("type", "queue", "op", data_of$27dom(b$27377, "music"), "what", data_of$27dom(b$27377, "what"), "id", ((s$27i214 = data_of$27dom(b$27377, "id")), ((n$27375$27i215 = $B["string->number"](s$27i214)), ((n$27375$27i215) !== false ? n$27375$27i215 : 0))), "start", ((s$27i216 = data_of$27dom(b$27377, "start")), ((n$27375$27i217 = $B["string->number"](s$27i216)), ((n$27375$27i217) !== false ? n$27375$27i217 : 0))), "shuffle", $B["equal?"](data_of$27dom(b$27377, "shuffle"), "1"), "next", $B["equal?"](data_of$27dom(b$27377, "next"), "1"), "queue", queue_now$27player));
-        (there$27379 = other_screens$27where());
+      let b$27389, msg$27390, n$27387$27i217, n$27387$27i219, s$27i216, s$27i218, there$27391;
+      (b$27389 = closest_of$27dom(e, "[data-music]"));
+      if ((b$27389) !== false) {
+        (msg$27390 = $B["map-of"]("type", "queue", "op", data_of$27dom(b$27389, "music"), "what", data_of$27dom(b$27389, "what"), "id", ((s$27i216 = data_of$27dom(b$27389, "id")), ((n$27387$27i217 = $B["string->number"](s$27i216)), ((n$27387$27i217) !== false ? n$27387$27i217 : 0))), "start", ((s$27i218 = data_of$27dom(b$27389, "start")), ((n$27387$27i219 = $B["string->number"](s$27i218)), ((n$27387$27i219) !== false ? n$27387$27i219 : 0))), "shuffle", $B["equal?"](data_of$27dom(b$27389, "shuffle"), "1"), "next", $B["equal?"](data_of$27dom(b$27389, "next"), "1"), "queue", queue_now$27player));
+        (there$27391 = other_screens$27where());
         prevent_default$21$27dom(e);
-        if (($B["equal?"](data_of$27dom(b$27377, "music"), "play") ? (($B["null?"](there$27379) === false) ? (dialogs$3f$27dom() ? (by_id$27dom("player-screen") === false) : false) : false) : false)) {
-          return ask_where$27music(msg$27378, there$27379);
+        if (($B["equal?"](data_of$27dom(b$27389, "music"), "play") ? (($B["null?"](there$27391) === false) ? (dialogs$3f$27dom() ? (by_id$27dom("player-screen") === false) : false) : false) : false)) {
+          return ask_where$27music(msg$27390, there$27391);
         } else {
-          return send$27music(msg$27378);
+          return send$27music(msg$27390);
         }
       } else {
         return false;
       }
     });
-    ((handler$27i218 = function (text, m) {
-      let name$27380;
+    ((handler$27i220 = function (text, m) {
+      let name$27392;
       if ((by_id$27dom("player-screen")) !== false) {
         return false;
       } else {
         if (($B["map-ref"](m, "elsewhere", false)) !== false) {
-          return note$27ui(((name$27380 = $B["map-ref"](m, "name", "")), ($B["equal?"](name$27380, "") ? "Playing on the player that's open." : $B["string-append"]("Playing on ", name$27380, "."))));
+          return note$27ui(((name$27392 = $B["map-ref"](m, "name", "")), ($B["equal?"](name$27392, "") ? "Playing on the player that's open." : $B["string-append"]("Playing on ", name$27392, "."))));
         } else {
           if (bar_wake$21$27bar($B["map-ref"](m, "queue", 0))) {
             return false;
@@ -3403,13 +3470,13 @@ $run(() => {
           }
         }
       }
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queued", $B["append"]($B["map-ref"](handlers$27socket, "queued", null), $listFromEnd(handler$27i218)))));
-    (handler$27i219 = function (text, m) {
-      let n$27381;
-      (n$27381 = $B["map-ref"](m, "n", 1));
-      return note$27ui(((n$27381 === 1) ? "Added to the queue." : $B["string-append"]($B["number->string"](n$27381), " added to the queue.")));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "queued", $B["append"]($B["map-ref"](handlers$27socket, "queued", null), $listFromEnd(handler$27i220)))));
+    (handler$27i221 = function (text, m) {
+      let n$27393;
+      (n$27393 = $B["map-ref"](m, "n", 1));
+      return note$27ui(((n$27393 === 1) ? "Added to the queue." : $B["string-append"]($B["number->string"](n$27393), " added to the queue.")));
     });
-    return (handlers$27socket = $B["map-set"](handlers$27socket, "added", $B["append"]($B["map-ref"](handlers$27socket, "added", null), $listFromEnd(handler$27i219))));
+    return (handlers$27socket = $B["map-set"](handlers$27socket, "added", $B["append"]($B["map-ref"](handlers$27socket, "added", null), $listFromEnd(handler$27i221))));
   });
   (piece$27photos = 67108864);
   (at_once$27photos = 2);
@@ -3430,92 +3497,92 @@ $run(() => {
     }
   });
   (photos_page$27photos = function () {
-    let chooser$27385, finished$27393, going$27388, handler$27i233, line_for$27390, lines$27386, made$27389, next$27392, queue$27387, send_file$27394, sending$3f$27391, watch$27395;
-    (chooser$27385 = by_id$27dom("photo-files"));
-    (lines$27386 = by_id$27dom("photo-uploads"));
-    (queue$27387 = null);
-    (going$27388 = 0);
-    (made$27389 = 0);
-    (line_for$27390 = function (name) {
-      let l$27396;
-      (l$27396 = make_element$27dom("div"));
-      set_text$21$27dom(l$27396, $B["string-append"](name, ": waiting"));
-      append$21$27dom(lines$27386, l$27396);
-      return l$27396;
+    let chooser$27397, finished$27405, going$27400, handler$27i235, line_for$27402, lines$27398, made$27401, next$27404, queue$27399, send_file$27406, sending$3f$27403, watch$27407;
+    (chooser$27397 = by_id$27dom("photo-files"));
+    (lines$27398 = by_id$27dom("photo-uploads"));
+    (queue$27399 = null);
+    (going$27400 = 0);
+    (made$27401 = 0);
+    (line_for$27402 = function (name) {
+      let l$27408;
+      (l$27408 = make_element$27dom("div"));
+      set_text$21$27dom(l$27408, $B["string-append"](name, ": waiting"));
+      append$21$27dom(lines$27398, l$27408);
+      return l$27408;
     });
-    (sending$3f$27391 = function () {
-      let or$27value$27397;
-      (or$27value$27397 = (going$27388 > 0));
-      if (or$27value$27397) {
-        return or$27value$27397;
+    (sending$3f$27403 = function () {
+      let or$27value$27409;
+      (or$27value$27409 = (going$27400 > 0));
+      if (or$27value$27409) {
+        return or$27value$27409;
       } else {
-        return $B["pair?"](queue$27387);
+        return $B["pair?"](queue$27399);
       }
     });
-    (next$27392 = function () {
-      let f$27398;
+    (next$27404 = function () {
+      let f$27410;
       for (;;) {
-        if (((going$27388 < at_once$27photos) ? $B["pair?"](queue$27387) : false)) {
-          (f$27398 = $B["car"](queue$27387));
-          (queue$27387 = $theList($B["cdr"](queue$27387)));
-          (going$27388 = (going$27388 + 1));
-          send_file$27394(f$27398);
+        if (((going$27400 < at_once$27photos) ? $B["pair?"](queue$27399) : false)) {
+          (f$27410 = $B["car"](queue$27399));
+          (queue$27399 = $theList($B["cdr"](queue$27399)));
+          (going$27400 = (going$27400 + 1));
+          send_file$27406(f$27410);
           continue;
         } else {
           return false;
         }
       }
     });
-    (finished$27393 = function () {
-      (going$27388 = (going$27388 - 1));
-      return next$27392();
+    (finished$27405 = function () {
+      (going$27400 = (going$27400 - 1));
+      return next$27404();
     });
-    (send_file$27394 = function (f) {
-      let began$27403, failed$27404, from$27405, id$27401, line$27402, name$27399, size$27400;
-      (name$27399 = file_name$27fetch(f));
-      (size$27400 = file_size$27fetch(f));
-      (id$27401 = $B["random-hex"](16));
-      (line$27402 = line_for$27390(name$27399));
-      (began$27403 = now_ms$27page());
-      (failed$27404 = function (why) {
-        set_text$21$27dom(line$27402, $B["string-append"](name$27399, ": ", why));
-        set_style$21$27dom(line$27402, "color", "#f0b446");
-        return finished$27393();
+    (send_file$27406 = function (f) {
+      let began$27415, failed$27416, from$27417, id$27413, line$27414, name$27411, size$27412;
+      (name$27411 = file_name$27fetch(f));
+      (size$27412 = file_size$27fetch(f));
+      (id$27413 = $B["random-hex"](16));
+      (line$27414 = line_for$27402(name$27411));
+      (began$27415 = now_ms$27page());
+      (failed$27416 = function (why) {
+        set_text$21$27dom(line$27414, $B["string-append"](name$27411, ": ", why));
+        set_style$21$27dom(line$27414, "color", "#f0b446");
+        return finished$27405();
       });
-      (from$27405 = function (at, tried) {
-        let asked$27407, end$27406, id$27i220, most$27408, name$27i221, size$27i222;
-        (end$27406 = (((at + piece$27photos) > size$27400) ? size$27400 : (at + piece$27photos)));
-        (asked$27407 = now_ms$27page());
-        (most$27408 = 0);
-        return post_piece_watched$21$27fetch(((id$27i220 = id$27401), (name$27i221 = name$27399), (size$27i222 = size$27400), $B["string-append"]("/photos/upload?id=", id$27i220, "&name=", encode_component$27page(name$27i221), "&size=", $B["number->string"](size$27i222))), f, at, end$27406, quiet_ms$27photos, function (sent) {
-          let bytes$27i223, mb$27384$27i225, ms$27i224;
-          ((sent > most$27408) ? (most$27408 = sent) : false);
-          return set_text$21$27dom(line$27402, $B["string-append"](name$27399, ": ", $B["number->string"]($B["quotient"]((100 * (at + sent)), size$27400)), "%", ((bytes$27i223 = (at + sent)), (ms$27i224 = (now_ms$27page() - began$27403)), ((ms$27i224 < 500.0) ? "" : ((mb$27384$27i225 = (((bytes$27i223 + 0.0) / 1048576.0) / (ms$27i224 / 1000.0))), $B["string-append"](", ", $realText(($B["round"]((mb$27384$27i225 * 10.0)) / 10.0)), " MB/s"))))));
+      (from$27417 = function (at, tried) {
+        let asked$27419, end$27418, id$27i222, most$27420, name$27i223, size$27i224;
+        (end$27418 = (((at + piece$27photos) > size$27412) ? size$27412 : (at + piece$27photos)));
+        (asked$27419 = now_ms$27page());
+        (most$27420 = 0);
+        return post_piece_watched$21$27fetch(((id$27i222 = id$27413), (name$27i223 = name$27411), (size$27i224 = size$27412), $B["string-append"]("/photos/upload?id=", id$27i222, "&name=", encode_component$27page(name$27i223), "&size=", $B["number->string"](size$27i224))), f, at, end$27418, quiet_ms$27photos, function (sent) {
+          let bytes$27i225, mb$27396$27i227, ms$27i226;
+          ((sent > most$27420) ? (most$27420 = sent) : false);
+          return set_text$21$27dom(line$27414, $B["string-append"](name$27411, ": ", $B["number->string"]($B["quotient"]((100 * (at + sent)), size$27412)), "%", ((bytes$27i225 = (at + sent)), (ms$27i226 = (now_ms$27page() - began$27415)), ((ms$27i226 < 500.0) ? "" : ((mb$27396$27i227 = (((bytes$27i225 + 0.0) / 1048576.0) / (ms$27i226 / 1000.0))), $B["string-append"](", ", $realText(($B["round"]((mb$27396$27i227 * 10.0)) / 10.0)), " MB/s"))))));
         }, function (status, body$27dom) {
-          let bytes$27i230, m$27382$27i226, m$27382$27i228, mb$27384$27i232, ms$27i231, v$27383$27i227, v$27383$27i229, why$27409;
-          post_form$21$27fetch("/photos/log", $B["string-append"]("line=", encode_component$27page($B["string-append"]("page ", $B["substring"](id$27401, 0, 6), " at ", $B["number->string"](at), "-", $B["number->string"](end$27406), " try ", $B["number->string"](tried), ": status ", $B["number->string"](status), " after ", $B["number->string"]($B["exact"]($B["round"]((now_ms$27page() - asked$27407)))), " ms, ", $B["number->string"](most$27408), " bytes seen going, ", (($B["string-length"](body$27dom) > 60) ? $B["substring"](body$27dom, 0, 60) : body$27dom)))));
+          let bytes$27i232, m$27394$27i228, m$27394$27i230, mb$27396$27i234, ms$27i233, v$27395$27i229, v$27395$27i231, why$27421;
+          post_form$21$27fetch("/photos/log", $B["string-append"]("line=", encode_component$27page($B["string-append"]("page ", $B["substring"](id$27413, 0, 6), " at ", $B["number->string"](at), "-", $B["number->string"](end$27418), " try ", $B["number->string"](tried), ": status ", $B["number->string"](status), " after ", $B["number->string"]($B["exact"]($B["round"]((now_ms$27page() - asked$27419)))), " ms, ", $B["number->string"](most$27420), " bytes seen going, ", (($B["string-length"](body$27dom) > 60) ? $B["substring"](body$27dom, 0, 60) : body$27dom)))));
           if ((((status <= 0) ? (tried < tries$27photos) : false)) !== false) {
-            set_text$21$27dom(line$27402, $B["string-append"](name$27399, ": ", ((status === -1) ? $B["string-append"]("the phone wouldn't hand it over (", body$27dom, "), trying again") : "stalled, trying again")));
+            set_text$21$27dom(line$27414, $B["string-append"](name$27411, ": ", ((status === -1) ? $B["string-append"]("the phone wouldn't hand it over (", body$27dom, "), trying again") : "stalled, trying again")));
             return after$27page(2000, function () {
-              return from$27405(at, (tried + 1));
+              return from$27417(at, (tried + 1));
             });
           } else {
             if ((status === -1)) {
-              return failed$27404($B["string-append"]("the phone wouldn't hand it over (", body$27dom, ")"));
+              return failed$27416($B["string-append"]("the phone wouldn't hand it over (", body$27dom, ")"));
             } else {
               if (((status === 200) === false)) {
-                return failed$27404(((why$27409 = ((m$27382$27i226 = $B["json-parse"](body$27dom, false)), ($B["map?"](m$27382$27i226) ? ((v$27383$27i227 = $B["map-ref"](m$27382$27i226, "error", "")), ($B["string?"](v$27383$27i227) ? v$27383$27i227 : "")) : ""))), ($B["equal?"](why$27409, "") ? "couldn't be sent" : why$27409)));
+                return failed$27416(((why$27421 = ((m$27394$27i228 = $B["json-read"](body$27dom, false)), ($B["map?"](m$27394$27i228) ? ((v$27395$27i229 = $B["map-ref"](m$27394$27i228, "error", "")), ($B["string?"](v$27395$27i229) ? v$27395$27i229 : "")) : ""))), ($B["equal?"](why$27421, "") ? "couldn't be sent" : why$27421)));
               } else {
-                if ((end$27406 < size$27400)) {
-                  return from$27405(end$27406, 1);
+                if ((end$27418 < size$27412)) {
+                  return from$27417(end$27418, 1);
                 } else {
-                  if ($B["equal?"](((m$27382$27i228 = $B["json-parse"](body$27dom, false)), ($B["map?"](m$27382$27i228) ? ((v$27383$27i229 = $B["map-ref"](m$27382$27i228, "state", "")), ($B["string?"](v$27383$27i229) ? v$27383$27i229 : "")) : "")), "known")) {
-                    set_text$21$27dom(line$27402, $B["string-append"](name$27399, ": already here"));
-                    return finished$27393();
+                  if ($B["equal?"](((m$27394$27i230 = $B["json-read"](body$27dom, false)), ($B["map?"](m$27394$27i230) ? ((v$27395$27i231 = $B["map-ref"](m$27394$27i230, "state", "")), ($B["string?"](v$27395$27i231) ? v$27395$27i231 : "")) : "")), "known")) {
+                    set_text$21$27dom(line$27414, $B["string-append"](name$27411, ": already here"));
+                    return finished$27405();
                   } else {
-                    (made$27389 = (made$27389 + 1));
-                    set_text$21$27dom(line$27402, $B["string-append"](name$27399, ": sent", ((bytes$27i230 = size$27400), (ms$27i231 = (now_ms$27page() - began$27403)), ((ms$27i231 < 500.0) ? "" : ((mb$27384$27i232 = (((bytes$27i230 + 0.0) / 1048576.0) / (ms$27i231 / 1000.0))), $B["string-append"](", ", $realText(($B["round"]((mb$27384$27i232 * 10.0)) / 10.0)), " MB/s")))), ", being made ready"));
-                    return finished$27393();
+                    (made$27401 = (made$27401 + 1));
+                    set_text$21$27dom(line$27414, $B["string-append"](name$27411, ": sent", ((bytes$27i232 = size$27412), (ms$27i233 = (now_ms$27page() - began$27415)), ((ms$27i233 < 500.0) ? "" : ((mb$27396$27i234 = (((bytes$27i232 + 0.0) / 1048576.0) / (ms$27i233 / 1000.0))), $B["string-append"](", ", $realText(($B["round"]((mb$27396$27i234 * 10.0)) / 10.0)), " MB/s")))), ", being made ready"));
+                    return finished$27405();
                   }
                 }
               }
@@ -3523,88 +3590,88 @@ $run(() => {
           }
         });
       });
-      if ((size$27400 === 0)) {
-        return failed$27404("empty");
+      if ((size$27412 === 0)) {
+        return failed$27416("empty");
       } else {
-        if ((size$27400 > piece$27photos)) {
-          return failed$27404("too large: 64 MB at most");
+        if ((size$27412 > piece$27photos)) {
+          return failed$27416("too large: 64 MB at most");
         } else {
-          return from$27405(0, 1);
+          return from$27417(0, 1);
         }
       }
     });
-    if ((chooser$27385 === false)) {
+    if ((chooser$27397 === false)) {
       return false;
     } else {
-      (watch$27395 = function (input$27dom) {
+      (watch$27407 = function (input$27dom) {
         return on$27dom(input$27dom, change$27dom, function (e) {
-          (queue$27387 = $B["append"](queue$27387, $B["vector->list"](chosen_files$27fetch(input$27dom))));
-          watch$27395(file_input_again$21$27fetch(input$27dom));
-          return next$27392();
+          (queue$27399 = $B["append"](queue$27399, $B["vector->list"](chosen_files$27fetch(input$27dom))));
+          watch$27407(file_input_again$21$27fetch(input$27dom));
+          return next$27404();
         });
       });
-      watch$27395(chooser$27385);
-      ((handler$27i233 = function (text, msg) {
-        let or$27value$27410;
-        if (((((or$27value$27410 = (made$27389 > 0)), (or$27value$27410 ? or$27value$27410 : query$27dom("[data-photos-making]")))) !== false ? (sending$3f$27391() === false) : false)) {
+      watch$27407(chooser$27397);
+      ((handler$27i235 = function (text, msg) {
+        let or$27value$27422;
+        if (((((or$27value$27422 = (made$27401 > 0)), (or$27value$27422 ? or$27value$27422 : query$27dom("[data-photos-making]")))) !== false ? (sending$3f$27403() === false) : false)) {
           return reload$21$27page();
         } else {
           return false;
         }
-      }), (handlers$27socket = $B["map-set"](handlers$27socket, "photos", $B["append"]($B["map-ref"](handlers$27socket, "photos", null), $listFromEnd(handler$27i233)))));
+      }), (handlers$27socket = $B["map-set"](handlers$27socket, "photos", $B["append"]($B["map-ref"](handlers$27socket, "photos", null), $listFromEnd(handler$27i235)))));
       return photo_dialog$27photos();
     }
   });
   (place_pin$27photos = function (place) {
-    let pin$27411;
-    (pin$27411 = by_id$27dom("photo-dialog-place"));
-    if ((pin$27411) !== false) {
-      set_attribute$21$27dom(pin$27411, "data-place", place);
-      return set_hidden$21$27dom(pin$27411, $B["equal?"](place, ""));
+    let pin$27423;
+    (pin$27423 = by_id$27dom("photo-dialog-place"));
+    if ((pin$27423) !== false) {
+      set_attribute$21$27dom(pin$27423, "data-place", place);
+      return set_hidden$21$27dom(pin$27423, $B["equal?"](place, ""));
     } else {
       return false;
     }
   });
   (photo_dialog$27photos = function () {
-    let cancel$27415, d$27412, delete$27416, pin$27414;
-    (d$27412 = by_id$27dom("photo-dialog"));
-    if (((d$27412) !== false ? dialogs$3f$27dom() : false)) {
+    let cancel$27427, d$27424, delete$27428, pin$27426;
+    (d$27424 = by_id$27dom("photo-dialog"));
+    if (((d$27424) !== false ? dialogs$3f$27dom() : false)) {
       each_of$27photos($B["vector->list"](query_all$27dom("[data-photo]")), function (card) {
         return on$27dom(card, click$27dom, function (e) {
-          let id$27413;
+          let id$27425;
           if (plain_click$3f$27dom(e)) {
-            (id$27413 = data_of$27dom(card, "photo"));
+            (id$27425 = data_of$27dom(card, "photo"));
             prevent_default$21$27dom(e);
-            set_attribute$21$27dom(by_id$27dom("photo-dialog-img"), "src", $B["string-append"]("/photo/", id$27413));
+            set_attribute$21$27dom(by_id$27dom("photo-dialog-img"), "src", $B["string-append"]("/photo/", id$27425));
             set_text$21$27dom(by_id$27dom("photo-dialog-date"), data_of$27dom(card, "date"));
             set_field$21$27dom(by_id$27dom("photo-dialog-caption"), data_of$27dom(card, "caption"));
             place_pin$27photos(data_of$27dom(card, "place"));
-            set_attribute$21$27dom(by_id$27dom("photo-dialog-form"), "action", $B["string-append"]("/photos/", id$27413));
-            return show_modal$21$27dom(d$27412);
+            set_attribute$21$27dom(by_id$27dom("photo-dialog-form"), "action", $B["string-append"]("/photos/", id$27425));
+            return show_modal$21$27dom(d$27424);
           } else {
             return false;
           }
         });
       });
-      ((pin$27414 = by_id$27dom("photo-dialog-place")), ((pin$27414) !== false ? (place_pin$27photos(data_of$27dom(pin$27414, "place")), on$27dom(pin$27414, click$27dom, function (e) {
-        set_field$21$27dom(by_id$27dom("photo-dialog-caption"), data_of$27dom(pin$27414, "place"));
+      ((pin$27426 = by_id$27dom("photo-dialog-place")), ((pin$27426) !== false ? (place_pin$27photos(data_of$27dom(pin$27426, "place")), on$27dom(pin$27426, click$27dom, function (e) {
+        set_field$21$27dom(by_id$27dom("photo-dialog-caption"), data_of$27dom(pin$27426, "place"));
         return focus$21$27dom(by_id$27dom("photo-dialog-caption"));
       })) : false));
-      ((cancel$27415 = query$27dom("[data-photo-cancel]")), (delete$27416 = query$27dom("[data-photo-delete]")), ((cancel$27415) !== false ? on$27dom(cancel$27415, click$27dom, function (e) {
+      ((cancel$27427 = query$27dom("[data-photo-cancel]")), (delete$27428 = query$27dom("[data-photo-delete]")), ((cancel$27427) !== false ? on$27dom(cancel$27427, click$27dom, function (e) {
         prevent_default$21$27dom(e);
-        return close_dialog$21$27dom(d$27412);
-      }) : false), ((delete$27416) !== false ? on$27dom(delete$27416, click$27dom, function (e) {
+        return close_dialog$21$27dom(d$27424);
+      }) : false), ((delete$27428) !== false ? on$27dom(delete$27428, click$27dom, function (e) {
         if (confirmed$3f$27page("Delete this photo? Its original goes too.")) {
           return false;
         } else {
           return prevent_default$21$27dom(e);
         }
       }) : false));
-      return on$27dom(d$27412, click$27dom, function (e) {
+      return on$27dom(d$27424, click$27dom, function (e) {
         if ((closest_of$27dom(e, "#photo-dialog img, #photo-dialog form")) !== false) {
           return false;
         } else {
-          return close_dialog$21$27dom(d$27412);
+          return close_dialog$21$27dom(d$27424);
         }
       });
     } else {
@@ -3633,98 +3700,98 @@ $run(() => {
     }
   });
   (saver_runs$27saver = function () {
-    let saver$27417, wait$27418;
-    (saver$27417 = by_id$27dom("saver"));
-    (wait$27418 = by_id$27dom("ready-wait"));
-    if ((((saver$27417) !== false ? wait$27418 : false)) !== false) {
-      return saver_shows$27saver(saver$27417, wait$27418);
+    let saver$27429, wait$27430;
+    (saver$27429 = by_id$27dom("saver"));
+    (wait$27430 = by_id$27dom("ready-wait"));
+    if ((((saver$27429) !== false ? wait$27430 : false)) !== false) {
+      return saver_shows$27saver(saver$27429, wait$27430);
     } else {
       return false;
     }
   });
   (saver_shows$27saver = function (saver, wait) {
-    let end$27428, front$27421, handler$27i240, handler$27i241, load_photos$27429, next_photo$27424, order$27420, photos$27419, show$27426, showing$27423, start$27427, texts$27425, timer$27422;
-    (photos$27419 = $B["vector"]());
-    (order$27420 = null);
-    (front$27421 = false);
-    (timer$27422 = 0);
-    (showing$27423 = false);
-    (next_photo$27424 = function () {
-      let i$27430, p$27431;
-      ($B["null?"](order$27420) ? (order$27420 = $B["vector->list"](photos$27419)) : false);
-      (i$27430 = $B["exact"]($B["floor"]((random$27page() * $B["length"](order$27420)))));
-      (p$27431 = nth$27saver(order$27420, i$27430));
-      (order$27420 = without$27saver(order$27420, i$27430));
-      return p$27431;
+    let end$27440, front$27433, handler$27i242, handler$27i243, load_photos$27441, next_photo$27436, order$27432, photos$27431, show$27438, showing$27435, start$27439, texts$27437, timer$27434;
+    (photos$27431 = $B["vector"]());
+    (order$27432 = null);
+    (front$27433 = false);
+    (timer$27434 = 0);
+    (showing$27435 = false);
+    (next_photo$27436 = function () {
+      let i$27442, p$27443;
+      ($B["null?"](order$27432) ? (order$27432 = $B["vector->list"](photos$27431)) : false);
+      (i$27442 = $B["exact"]($B["floor"]((random$27page() * $B["length"](order$27432)))));
+      (p$27443 = nth$27saver(order$27432, i$27442));
+      (order$27432 = without$27saver(order$27432, i$27442));
+      return p$27443;
     });
-    (texts$27425 = function (p) {
+    (texts$27437 = function (p) {
       set_text$21$27dom(by_id$27dom("saver-caption"), $B["map-ref"](p, "caption", ""));
       return set_text$21$27dom(by_id$27dom("saver-date"), $B["map-ref"](p, "date", ""));
     });
-    (show$27426 = function (p) {
-      let back$27435, begin_moving$27440, coming$27432, from$27438, going$27433, img$27434, scale$27i234, scale$27i237, to$27439, url$27436, x$27i235, x$27i238, y$27i236, y$27i239, zoom_in$27437;
-      (coming$27432 = by_id$27dom(($B["equal?"](front$27421, "saver-a") ? "saver-b" : "saver-a")));
-      (going$27433 = ((front$27421) !== false ? by_id$27dom(front$27421) : false));
-      (img$27434 = query_in$27dom(coming$27432, "img"));
-      (back$27435 = query_in$27dom(coming$27432, ".saver-back"));
-      (url$27436 = $B["string-append"]("/photo/", $B["number->string"]($B["map-ref"](p, "id", 0))));
-      (zoom_in$27437 = (random$27page() < 0.5));
-      (from$27438 = ((scale$27i234 = (zoom_in$27437 ? 1.0 : 1.1000000000000001)), (x$27i235 = (-2.0 + ((2.0 - -2.0) * random$27page()))), (y$27i236 = (-2.0 + ((2.0 - -2.0) * random$27page()))), $B["string-append"]("scale(", $realText(scale$27i234), ") translate(", $B["string-append"]($realText(($B["round"]((x$27i235 * 100.0)) / 100.0)), "%"), ", ", $B["string-append"]($realText(($B["round"]((y$27i236 * 100.0)) / 100.0)), "%"), ")")));
-      (to$27439 = ((scale$27i237 = (zoom_in$27437 ? 1.1000000000000001 : 1.0)), (x$27i238 = (-2.0 + ((2.0 - -2.0) * random$27page()))), (y$27i239 = (-2.0 + ((2.0 - -2.0) * random$27page()))), $B["string-append"]("scale(", $realText(scale$27i237), ") translate(", $B["string-append"]($realText(($B["round"]((x$27i238 * 100.0)) / 100.0)), "%"), ", ", $B["string-append"]($realText(($B["round"]((y$27i239 * 100.0)) / 100.0)), "%"), ")")));
-      (begin_moving$27440 = function () {
-        set_style$21$27dom(coming$27432, "transition", "none");
-        set_style$21$27dom(coming$27432, "transform", from$27438);
-        set_style$21$27dom(coming$27432, "opacity", "0");
+    (show$27438 = function (p) {
+      let back$27447, begin_moving$27452, coming$27444, from$27450, going$27445, img$27446, scale$27i236, scale$27i239, to$27451, url$27448, x$27i237, x$27i240, y$27i238, y$27i241, zoom_in$27449;
+      (coming$27444 = by_id$27dom(($B["equal?"](front$27433, "saver-a") ? "saver-b" : "saver-a")));
+      (going$27445 = ((front$27433) !== false ? by_id$27dom(front$27433) : false));
+      (img$27446 = query_in$27dom(coming$27444, "img"));
+      (back$27447 = query_in$27dom(coming$27444, ".saver-back"));
+      (url$27448 = $B["string-append"]("/photo/", $B["number->string"]($B["map-ref"](p, "id", 0))));
+      (zoom_in$27449 = (random$27page() < 0.5));
+      (from$27450 = ((scale$27i236 = (zoom_in$27449 ? 1.0 : 1.1000000000000001)), (x$27i237 = (-2.0 + ((2.0 - -2.0) * random$27page()))), (y$27i238 = (-2.0 + ((2.0 - -2.0) * random$27page()))), $B["string-append"]("scale(", $realText(scale$27i236), ") translate(", $B["string-append"]($realText(($B["round"]((x$27i237 * 100.0)) / 100.0)), "%"), ", ", $B["string-append"]($realText(($B["round"]((y$27i238 * 100.0)) / 100.0)), "%"), ")")));
+      (to$27451 = ((scale$27i239 = (zoom_in$27449 ? 1.1000000000000001 : 1.0)), (x$27i240 = (-2.0 + ((2.0 - -2.0) * random$27page()))), (y$27i241 = (-2.0 + ((2.0 - -2.0) * random$27page()))), $B["string-append"]("scale(", $realText(scale$27i239), ") translate(", $B["string-append"]($realText(($B["round"]((x$27i240 * 100.0)) / 100.0)), "%"), ", ", $B["string-append"]($realText(($B["round"]((y$27i241 * 100.0)) / 100.0)), "%"), ")")));
+      (begin_moving$27452 = function () {
+        set_style$21$27dom(coming$27444, "transition", "none");
+        set_style$21$27dom(coming$27444, "transform", from$27450);
+        set_style$21$27dom(coming$27444, "opacity", "0");
         after$27page(50, function () {
-          set_style$21$27dom(coming$27432, "transition", "transform 11.5s linear, opacity 1.5s ease");
-          set_style$21$27dom(coming$27432, "transform", to$27439);
-          set_style$21$27dom(coming$27432, "opacity", "1");
-          texts$27425(p);
-          if ((going$27433) !== false) {
-            return set_style$21$27dom(going$27433, "opacity", "0");
+          set_style$21$27dom(coming$27444, "transition", "transform 11.5s linear, opacity 1.5s ease");
+          set_style$21$27dom(coming$27444, "transform", to$27451);
+          set_style$21$27dom(coming$27444, "opacity", "1");
+          texts$27437(p);
+          if ((going$27445) !== false) {
+            return set_style$21$27dom(going$27445, "opacity", "0");
           } else {
             return false;
           }
         });
-        (front$27421 = id_of$27dom(coming$27432));
-        return (timer$27422 = after$27page(shown_ms$27saver, function () {
-          if (showing$27423) {
-            return show$27426(next_photo$27424());
+        (front$27433 = id_of$27dom(coming$27444));
+        return (timer$27434 = after$27page(shown_ms$27saver, function () {
+          if (showing$27435) {
+            return show$27438(next_photo$27436());
           } else {
             return false;
           }
         }));
       });
-      on_once$27dom(img$27434, load$27dom, function (e) {
-        if (showing$27423) {
-          return begin_moving$27440();
+      on_once$27dom(img$27446, load$27dom, function (e) {
+        if (showing$27435) {
+          return begin_moving$27452();
         } else {
           return false;
         }
       });
-      set_style$21$27dom(back$27435, "background-image", $B["string-append"]("url(", url$27436, ")"));
-      return set_attribute$21$27dom(img$27434, "src", url$27436);
+      set_style$21$27dom(back$27447, "background-image", $B["string-append"]("url(", url$27448, ")"));
+      return set_attribute$21$27dom(img$27446, "src", url$27448);
     });
-    (start$27427 = function () {
-      (showing$27423 = true);
+    (start$27439 = function () {
+      (showing$27435 = true);
       set_text$21$27dom(by_id$27dom("saver-name"), $B["map-ref"](self$27socket, "name", ""));
       set_hidden$21$27dom(saver, false);
-      return show$27426(next_photo$27424());
+      return show$27438(next_photo$27436());
     });
-    (end$27428 = function () {
-      (showing$27423 = false);
-      cancel_timer$21$27page(timer$27422);
+    (end$27440 = function () {
+      (showing$27435 = false);
+      cancel_timer$21$27page(timer$27434);
       return set_hidden$21$27dom(saver, true);
     });
-    (load_photos$27429 = function () {
+    (load_photos$27441 = function () {
       return fetch_text$27fetch("/photos.json", function (status, body$27dom) {
-        let l$27441;
-        (l$27441 = ((status === 200) ? $B["json-parse"](body$27dom, false) : false));
-        if ($B["vector?"](l$27441)) {
-          (photos$27419 = $theVector(l$27441));
-          (order$27420 = null);
-          if ((showing$27423 ? ($B["vector-length"](l$27441) === 0) : false)) {
-            return end$27428();
+        let l$27453;
+        (l$27453 = ((status === 200) ? $B["json-read"](body$27dom, false) : false));
+        if ($B["vector?"](l$27453)) {
+          (photos$27431 = $theVector(l$27453));
+          (order$27432 = null);
+          if ((showing$27435 ? ($B["vector-length"](l$27453) === 0) : false)) {
+            return end$27440();
           } else {
             return false;
           }
@@ -3733,21 +3800,21 @@ $run(() => {
         }
       });
     });
-    load_photos$27429();
-    ((handler$27i240 = function (text, m) {
-      return load_photos$27429();
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "photos", $B["append"]($B["map-ref"](handlers$27socket, "photos", null), $listFromEnd(handler$27i240)))));
-    ((handler$27i241 = function (text, m) {
+    load_photos$27441();
+    ((handler$27i242 = function (text, m) {
+      return load_photos$27441();
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "photos", $B["append"]($B["map-ref"](handlers$27socket, "photos", null), $listFromEnd(handler$27i242)))));
+    ((handler$27i243 = function (text, m) {
       return set_text$21$27dom(by_id$27dom("saver-name"), $B["map-ref"](self$27socket, "name", ""));
-    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i241)))));
+    }), (handlers$27socket = $B["map-set"](handlers$27socket, "you", $B["append"]($B["map-ref"](handlers$27socket, "you", null), $listFromEnd(handler$27i243)))));
     return every$27page(1000, function () {
-      let want$27442;
-      (want$27442 = ((hidden$3f$27dom(wait) === false) ? ($B["vector-length"](photos$27419) > 0) : false));
-      if ((want$27442 ? (showing$27423 === false) : false)) {
-        return start$27427();
+      let want$27454;
+      (want$27454 = ((hidden$3f$27dom(wait) === false) ? ($B["vector-length"](photos$27431) > 0) : false));
+      if ((want$27454 ? (showing$27435 === false) : false)) {
+        return start$27439();
       } else {
-        if ((showing$27423 ? (want$27442 === false) : false)) {
-          return end$27428();
+        if ((showing$27435 ? (want$27454 === false) : false)) {
+          return end$27440();
         } else {
           return false;
         }
@@ -3755,11 +3822,11 @@ $run(() => {
     });
   });
   (full$3f$27keypad = function (field, pad) {
-    let n$27443;
-    (n$27443 = $B["string->number"](data_of$27dom(pad, "length")));
-    if ((n$27443) !== false) {
-      if ((n$27443 > 0)) {
-        return ($B["string-length"](value_of$27dom(field)) >= n$27443);
+    let n$27455;
+    (n$27455 = $B["string->number"](data_of$27dom(pad, "length")));
+    if ((n$27455) !== false) {
+      if ((n$27455 > 0)) {
+        return ($B["string-length"](value_of$27dom(field)) >= n$27455);
       } else {
         return false;
       }
@@ -3768,20 +3835,20 @@ $run(() => {
     }
   });
   (keypads_work$27keypad = function () {
-    let field$27445, pad$27444;
-    (pad$27444 = query$27dom("[data-keypad]"));
-    (field$27445 = query$27dom("input[data-code]"));
-    if ((((pad$27444) !== false ? field$27445 : false)) !== false) {
+    let field$27457, pad$27456;
+    (pad$27456 = query$27dom("[data-keypad]"));
+    (field$27457 = query$27dom("input[data-code]"));
+    if ((((pad$27456) !== false ? field$27457 : false)) !== false) {
       on_document$27dom(click$27dom, function (e) {
-        let k$27447, key$27446, now$27448;
-        (key$27446 = closest_of$27dom(e, "[data-key]"));
-        if ((key$27446) !== false) {
-          (k$27447 = data_of$27dom(key$27446, "key"));
-          (now$27448 = value_of$27dom(field$27445));
+        let k$27459, key$27458, now$27460;
+        (key$27458 = closest_of$27dom(e, "[data-key]"));
+        if ((key$27458) !== false) {
+          (k$27459 = data_of$27dom(key$27458, "key"));
+          (now$27460 = value_of$27dom(field$27457));
           prevent_default$21$27dom(e);
-          ($B["equal?"](k$27447, "back") ? set_field$21$27dom(field$27445, (($B["string-length"](now$27448) > 0) ? $B["substring"](now$27448, 0, ($B["string-length"](now$27448) - 1)) : "")) : (($B["string-length"](now$27448) < 12) ? set_field$21$27dom(field$27445, $B["string-append"](now$27448, k$27447)) : false));
-          if (full$3f$27keypad(field$27445, pad$27444)) {
-            return submit_form$21$27dom(field$27445);
+          ($B["equal?"](k$27459, "back") ? set_field$21$27dom(field$27457, (($B["string-length"](now$27460) > 0) ? $B["substring"](now$27460, 0, ($B["string-length"](now$27460) - 1)) : "")) : (($B["string-length"](now$27460) < 12) ? set_field$21$27dom(field$27457, $B["string-append"](now$27460, k$27459)) : false));
+          if (full$3f$27keypad(field$27457, pad$27456)) {
+            return submit_form$21$27dom(field$27457);
           } else {
             return false;
           }
@@ -3789,9 +3856,9 @@ $run(() => {
           return false;
         }
       });
-      return on$27dom(field$27445, input$27dom, function (e) {
-        if (full$3f$27keypad(field$27445, pad$27444)) {
-          return submit_form$21$27dom(field$27445);
+      return on$27dom(field$27457, input$27dom, function (e) {
+        if (full$3f$27keypad(field$27457, pad$27456)) {
+          return submit_form$21$27dom(field$27457);
         } else {
           return false;
         }
@@ -3802,8 +3869,8 @@ $run(() => {
   });
   (frame_step$27picker = 0.041666666666666664);
   (each_in$27picker = function (v, f) {
-    let loop$27449;
-    (loop$27449 = function (i) {
+    let loop$27461;
+    (loop$27461 = function (i) {
       for (;;) {
         if ((i < $B["vector-length"](v))) {
           f($B["vector-ref"](v, i));
@@ -3815,27 +3882,27 @@ $run(() => {
         }
       }
     });
-    return loop$27449(0);
+    return loop$27461(0);
   });
   (time_text$27picker = function (t) {
-    let hours$27451, minutes$27452, n$27i242, n$27i243, n$27i244, s$27450, seconds$27453;
-    const $c1 = $B["floor"](t);
-    if (!Number.isInteger($c1)) throw $notInteger;
-    (s$27450 = $c1);
-    (hours$27451 = $B["quotient"](s$27450, 3600));
-    (minutes$27452 = $B["quotient"]($B["remainder"](s$27450, 3600), 60));
-    (seconds$27453 = $B["remainder"](s$27450, 60));
-    if ((hours$27451 > 0)) {
-      return $B["string-append"]($B["number->string"](hours$27451), ":", ((n$27i242 = minutes$27452), ((n$27i242 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i242)) : $B["number->string"](n$27i242))), ":", ((n$27i243 = seconds$27453), ((n$27i243 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i243)) : $B["number->string"](n$27i243))));
+    let hours$27463, minutes$27464, n$27i244, n$27i245, n$27i246, s$27462, seconds$27465;
+    const $c2 = $B["floor"](t);
+    if (!Number.isInteger($c2)) throw $notInteger;
+    (s$27462 = $c2);
+    (hours$27463 = $B["quotient"](s$27462, 3600));
+    (minutes$27464 = $B["quotient"]($B["remainder"](s$27462, 3600), 60));
+    (seconds$27465 = $B["remainder"](s$27462, 60));
+    if ((hours$27463 > 0)) {
+      return $B["string-append"]($B["number->string"](hours$27463), ":", ((n$27i244 = minutes$27464), ((n$27i244 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i244)) : $B["number->string"](n$27i244))), ":", ((n$27i245 = seconds$27465), ((n$27i245 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i245)) : $B["number->string"](n$27i245))));
     } else {
-      return $B["string-append"]($B["number->string"](minutes$27452), ":", ((n$27i244 = seconds$27453), ((n$27i244 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i244)) : $B["number->string"](n$27i244))));
+      return $B["string-append"]($B["number->string"](minutes$27464), ":", ((n$27i246 = seconds$27465), ((n$27i246 < 10) ? $B["string-append"]("0", $B["number->string"](n$27i246)) : $B["number->string"](n$27i246))));
     }
   });
   (number_of$27picker = function (text, fallback) {
-    let n$27454;
-    (n$27454 = $B["string->number"](text));
-    if ((n$27454) !== false) {
-      return $theReal((n$27454 + 0.0));
+    let n$27466;
+    (n$27466 = $B["string->number"](text));
+    if ((n$27466) !== false) {
+      return $theReal((n$27466 + 0.0));
     } else {
       return fallback;
     }
@@ -3844,198 +3911,198 @@ $run(() => {
     return each_in$27picker(query_all$27dom("[data-picker]"), picker_work$27picker);
   });
   (picker_work$27picker = function (p) {
-    let box$27456, form$27458, frame$27459, handle$27457, stage$27455;
-    (stage$27455 = query_in$27dom(p, "[data-p-stage]"));
-    (box$27456 = query_in$27dom(p, "[data-p-box]"));
-    (handle$27457 = query_in$27dom(p, "[data-p-handle]"));
-    (form$27458 = query_in$27dom(p, "[data-p-form]"));
-    (frame$27459 = ((query_in$27dom(p, "video")) !== false ? query_in$27dom(p, "video") : query_in$27dom(p, "img[data-p-frame]")));
-    if ((((stage$27455) !== false ? ((box$27456) !== false ? ((handle$27457) !== false ? ((frame$27459) !== false ? form$27458 : false) : false) : false) : false)) !== false) {
-      return picker_runs$27picker(p, stage$27455, box$27456, handle$27457, frame$27459, form$27458);
+    let box$27468, form$27470, frame$27471, handle$27469, stage$27467;
+    (stage$27467 = query_in$27dom(p, "[data-p-stage]"));
+    (box$27468 = query_in$27dom(p, "[data-p-box]"));
+    (handle$27469 = query_in$27dom(p, "[data-p-handle]"));
+    (form$27470 = query_in$27dom(p, "[data-p-form]"));
+    (frame$27471 = ((query_in$27dom(p, "video")) !== false ? query_in$27dom(p, "video") : query_in$27dom(p, "img[data-p-frame]")));
+    if ((((stage$27467) !== false ? ((box$27468) !== false ? ((handle$27469) !== false ? ((frame$27471) !== false ? form$27470 : false) : false) : false) : false)) !== false) {
+      return picker_runs$27picker(p, stage$27467, box$27468, handle$27469, frame$27471, form$27470);
     } else {
       return false;
     }
   });
   (picker_runs$27picker = function (p, stage, box, handle, frame, form) {
-    let aspect$27473, choose$27488, dragging$27474, draw$27484, duration$27468, fh$27472, file$27467, fit$27485, frame_h$27482, frame_w$27481, from_x$27475, from_y$27476, fw$27471, fx$27469, fy$27470, go_to$27487, has_video$27464, height_for$27483, label$27461, now$27480, picture$27466, play_button$27463, scrub$27460, set_button$27462, show_time$27486, start_w$27479, start_x$27477, start_y$27478, video$27465;
-    (scrub$27460 = query_in$27dom(p, "[data-p-scrub]"));
-    (label$27461 = query_in$27dom(p, "[data-p-time]"));
-    (set_button$27462 = query_in$27dom(p, "[data-p-set]"));
-    (play_button$27463 = query_in$27dom(p, "[data-p-play]"));
-    (has_video$27464 = ((query_in$27dom(p, "video")) !== false ? true : false));
-    (video$27465 = (has_video$27464 ? media_in$27media(p, "video") : false));
-    (picture$27466 = query_in$27dom(p, "img[data-p-frame]"));
-    (file$27467 = data_of$27dom(p, "file"));
-    (duration$27468 = number_of$27picker(data_of$27dom(p, "duration"), 0.0));
-    (fx$27469 = 0.0);
-    (fy$27470 = 0.0);
-    (fw$27471 = 1.0);
-    (fh$27472 = 1.0);
-    (aspect$27473 = 0.66666666666666663);
-    (dragging$27474 = "");
-    (from_x$27475 = 0.0);
-    (from_y$27476 = 0.0);
-    (start_x$27477 = 0.0);
-    (start_y$27478 = 0.0);
-    (start_w$27479 = 0.0);
-    (now$27480 = number_of$27picker(((scrub$27460) !== false ? value_of$27dom(scrub$27460) : "0"), 0.0));
-    (frame_w$27481 = function () {
+    let aspect$27485, choose$27500, dragging$27486, draw$27496, duration$27480, fh$27484, file$27479, fit$27497, frame_h$27494, frame_w$27493, from_x$27487, from_y$27488, fw$27483, fx$27481, fy$27482, go_to$27499, has_video$27476, height_for$27495, label$27473, now$27492, picture$27478, play_button$27475, scrub$27472, set_button$27474, show_time$27498, start_w$27491, start_x$27489, start_y$27490, video$27477;
+    (scrub$27472 = query_in$27dom(p, "[data-p-scrub]"));
+    (label$27473 = query_in$27dom(p, "[data-p-time]"));
+    (set_button$27474 = query_in$27dom(p, "[data-p-set]"));
+    (play_button$27475 = query_in$27dom(p, "[data-p-play]"));
+    (has_video$27476 = ((query_in$27dom(p, "video")) !== false ? true : false));
+    (video$27477 = (has_video$27476 ? media_in$27media(p, "video") : false));
+    (picture$27478 = query_in$27dom(p, "img[data-p-frame]"));
+    (file$27479 = data_of$27dom(p, "file"));
+    (duration$27480 = number_of$27picker(data_of$27dom(p, "duration"), 0.0));
+    (fx$27481 = 0.0);
+    (fy$27482 = 0.0);
+    (fw$27483 = 1.0);
+    (fh$27484 = 1.0);
+    (aspect$27485 = 0.66666666666666663);
+    (dragging$27486 = "");
+    (from_x$27487 = 0.0);
+    (from_y$27488 = 0.0);
+    (start_x$27489 = 0.0);
+    (start_y$27490 = 0.0);
+    (start_w$27491 = 0.0);
+    (now$27492 = number_of$27picker(((scrub$27472) !== false ? value_of$27dom(scrub$27472) : "0"), 0.0));
+    (frame_w$27493 = function () {
       return $theReal($B["vector-ref"](rect_of$27dom(frame), 2));
     });
-    (frame_h$27482 = function () {
+    (frame_h$27494 = function () {
       return $theReal($B["vector-ref"](rect_of$27dom(frame), 3));
     });
-    (height_for$27483 = function (w) {
-      let H$27490, W$27489, or$27value$27491;
-      (W$27489 = frame_w$27481());
-      (H$27490 = frame_h$27482());
-      if (((or$27value$27491 = (W$27489 <= 0.0)), (or$27value$27491 ? or$27value$27491 : (H$27490 <= 0.0)))) {
+    (height_for$27495 = function (w) {
+      let H$27502, W$27501, or$27value$27503;
+      (W$27501 = frame_w$27493());
+      (H$27502 = frame_h$27494());
+      if (((or$27value$27503 = (W$27501 <= 0.0)), (or$27value$27503 ? or$27value$27503 : (H$27502 <= 0.0)))) {
         return w;
       } else {
-        return ((w * W$27489) / (aspect$27473 * H$27490));
+        return ((w * W$27501) / (aspect$27485 * H$27502));
       }
     });
-    (draw$27484 = function () {
-      let H$27493, W$27492;
-      (W$27492 = frame_w$27481());
-      (H$27493 = frame_h$27482());
-      if (((W$27492 > 0.0) ? (H$27493 > 0.0) : false)) {
-        set_style$21$27dom(box, "left", $B["string-append"]($realText((fx$27469 * W$27492)), "px"));
-        set_style$21$27dom(box, "top", $B["string-append"]($realText((fy$27470 * H$27493)), "px"));
-        set_style$21$27dom(box, "width", $B["string-append"]($realText((fw$27471 * W$27492)), "px"));
-        set_style$21$27dom(box, "height", $B["string-append"]($realText((fh$27472 * H$27493)), "px"));
+    (draw$27496 = function () {
+      let H$27505, W$27504;
+      (W$27504 = frame_w$27493());
+      (H$27505 = frame_h$27494());
+      if (((W$27504 > 0.0) ? (H$27505 > 0.0) : false)) {
+        set_style$21$27dom(box, "left", $B["string-append"]($realText((fx$27481 * W$27504)), "px"));
+        set_style$21$27dom(box, "top", $B["string-append"]($realText((fy$27482 * H$27505)), "px"));
+        set_style$21$27dom(box, "width", $B["string-append"]($realText((fw$27483 * W$27504)), "px"));
+        set_style$21$27dom(box, "height", $B["string-append"]($realText((fh$27484 * H$27505)), "px"));
         return set_hidden$21$27dom(box, false);
       } else {
         return false;
       }
     });
-    (fit$27485 = function () {
-      let h1$27495, h2$27497, w1$27494, w2$27496;
-      (w1$27494 = 0.90000000000000002);
-      (h1$27495 = height_for$27483(w1$27494));
-      (w2$27496 = ((h1$27495 > 0.90000000000000002) ? (w1$27494 * (0.90000000000000002 / h1$27495)) : w1$27494));
-      (h2$27497 = height_for$27483(w2$27496));
-      (fw$27471 = w2$27496);
-      (fh$27472 = h2$27497);
-      (fx$27469 = ((1.0 - w2$27496) / 2.0));
-      (fy$27470 = ((1.0 - h2$27497) / 2.0));
-      return draw$27484();
+    (fit$27497 = function () {
+      let h1$27507, h2$27509, w1$27506, w2$27508;
+      (w1$27506 = 0.90000000000000002);
+      (h1$27507 = height_for$27495(w1$27506));
+      (w2$27508 = ((h1$27507 > 0.90000000000000002) ? (w1$27506 * (0.90000000000000002 / h1$27507)) : w1$27506));
+      (h2$27509 = height_for$27495(w2$27508));
+      (fw$27483 = w2$27508);
+      (fh$27484 = h2$27509);
+      (fx$27481 = ((1.0 - w2$27508) / 2.0));
+      (fy$27482 = ((1.0 - h2$27509) / 2.0));
+      return draw$27496();
     });
-    (show_time$27486 = function (t) {
-      (now$27480 = t);
-      ((scrub$27460) !== false ? set_field$21$27dom(scrub$27460, $realText(t)) : false);
-      if ((label$27461) !== false) {
-        return set_text$21$27dom(label$27461, time_text$27picker(t));
+    (show_time$27498 = function (t) {
+      (now$27492 = t);
+      ((scrub$27472) !== false ? set_field$21$27dom(scrub$27472, $realText(t)) : false);
+      if ((label$27473) !== false) {
+        return set_text$21$27dom(label$27473, time_text$27picker(t));
       } else {
         return false;
       }
     });
-    (go_to$27487 = function (t) {
-      let hi$27i245, t2$27498;
-      (t2$27498 = ((hi$27i245 = ((duration$27468 > 0.0) ? duration$27468 : t)), ((t < 0.0) ? 0.0 : ((t > hi$27i245) ? hi$27i245 : t))));
-      show_time$27486(t2$27498);
-      if (has_video$27464) {
-        return seek$21$27media(video$27465, t2$27498);
+    (go_to$27499 = function (t) {
+      let hi$27i247, t2$27510;
+      (t2$27510 = ((hi$27i247 = ((duration$27480 > 0.0) ? duration$27480 : t)), ((t < 0.0) ? 0.0 : ((t > hi$27i247) ? hi$27i247 : t))));
+      show_time$27498(t2$27510);
+      if (has_video$27476) {
+        return seek$21$27media(video$27477, t2$27510);
       } else {
-        if ((picture$27466) !== false) {
-          return set_attribute$21$27dom(picture$27466, "src", $B["string-append"]("/edit/", file$27467, "/frame?t=", $realText(t2$27498)));
+        if ((picture$27478) !== false) {
+          return set_attribute$21$27dom(picture$27478, "src", $B["string-append"]("/edit/", file$27479, "/frame?t=", $realText(t2$27510)));
         } else {
           return false;
         }
       }
     });
-    (choose$27488 = function (radio) {
-      (aspect$27473 = number_of$27picker(data_of$27dom(radio, "aspect"), 0.66666666666666663));
-      ((set_button$27462) !== false ? set_text$21$27dom(set_button$27462, $B["string-append"]("Set ", data_of$27dom(radio, "label"))) : false);
-      return fit$27485();
+    (choose$27500 = function (radio) {
+      (aspect$27485 = number_of$27picker(data_of$27dom(radio, "aspect"), 0.66666666666666663));
+      ((set_button$27474) !== false ? set_text$21$27dom(set_button$27474, $B["string-append"]("Set ", data_of$27dom(radio, "label"))) : false);
+      return fit$27497();
     });
     each_in$27picker(query_all_in$27dom(p, "input[name=\"which\"]"), function (radio) {
-      (checked$3f$27dom(radio) ? choose$27488(radio) : false);
+      (checked$3f$27dom(radio) ? choose$27500(radio) : false);
       return on$27dom(radio, change$27dom, function (e) {
-        return choose$27488(radio);
+        return choose$27500(radio);
       });
     });
-    on$27dom(frame, (has_video$27464 ? loadedmetadata$27media : load$27dom), function (e) {
-      return fit$27485();
+    on$27dom(frame, (has_video$27476 ? loadedmetadata$27media : load$27dom), function (e) {
+      return fit$27497();
     });
     on_window$27page(resize$27page, function (e) {
-      return draw$27484();
+      return draw$27496();
     });
     on$27dom(box, pointerdown$27dom, function (e) {
       prevent_default$21$27dom(e);
       capture_pointer$21$27dom(box, e);
-      (dragging$27474 = ((closest_of$27dom(e, "[data-p-handle]")) !== false ? "size" : "move"));
-      (from_x$27475 = pointer_x$27dom(e));
-      (from_y$27476 = pointer_y$27dom(e));
-      (start_x$27477 = fx$27469);
-      (start_y$27478 = fy$27470);
-      return (start_w$27479 = fw$27471);
+      (dragging$27486 = ((closest_of$27dom(e, "[data-p-handle]")) !== false ? "size" : "move"));
+      (from_x$27487 = pointer_x$27dom(e));
+      (from_y$27488 = pointer_y$27dom(e));
+      (start_x$27489 = fx$27481);
+      (start_y$27490 = fy$27482);
+      return (start_w$27491 = fw$27483);
     });
     on_document$27dom(pointermove$27dom, function (e) {
-      let dx$27499, dy$27500, hh$27503, hi$27i247, hi$27i249, hi$27i251, most_w$27501, w$27502, w2$27504, x$27i246, x$27i248, x$27i250;
-      if ($B["equal?"](dragging$27474, "")) {
+      let dx$27511, dy$27512, hh$27515, hi$27i249, hi$27i251, hi$27i253, most_w$27513, w$27514, w2$27516, x$27i248, x$27i250, x$27i252;
+      if ($B["equal?"](dragging$27486, "")) {
         return false;
       } else {
-        (dx$27499 = ((pointer_x$27dom(e) - from_x$27475) / frame_w$27481()));
-        (dy$27500 = ((pointer_y$27dom(e) - from_y$27476) / frame_h$27482()));
-        ($B["equal?"](dragging$27474, "move") ? ((fx$27469 = ((x$27i246 = (start_x$27477 + dx$27499)), (hi$27i247 = (1.0 - fw$27471)), ((x$27i246 < 0.0) ? 0.0 : ((x$27i246 > hi$27i247) ? hi$27i247 : x$27i246)))), (fy$27470 = ((x$27i248 = (start_y$27478 + dy$27500)), (hi$27i249 = (1.0 - fh$27472)), ((x$27i248 < 0.0) ? 0.0 : ((x$27i248 > hi$27i249) ? hi$27i249 : x$27i248))))) : ((most_w$27501 = (1.0 - fx$27469)), (w$27502 = ((x$27i250 = (start_w$27479 + dx$27499)), (hi$27i251 = most_w$27501), ((x$27i250 < 0.050000000000000003) ? 0.050000000000000003 : ((x$27i250 > hi$27i251) ? hi$27i251 : x$27i250)))), (hh$27503 = height_for$27483(w$27502)), (w2$27504 = (((fy$27470 + hh$27503) > 1.0) ? (w$27502 * ((1.0 - fy$27470) / hh$27503)) : w$27502)), (fw$27471 = w2$27504), (fh$27472 = height_for$27483(w2$27504))));
-        return draw$27484();
+        (dx$27511 = ((pointer_x$27dom(e) - from_x$27487) / frame_w$27493()));
+        (dy$27512 = ((pointer_y$27dom(e) - from_y$27488) / frame_h$27494()));
+        ($B["equal?"](dragging$27486, "move") ? ((fx$27481 = ((x$27i248 = (start_x$27489 + dx$27511)), (hi$27i249 = (1.0 - fw$27483)), ((x$27i248 < 0.0) ? 0.0 : ((x$27i248 > hi$27i249) ? hi$27i249 : x$27i248)))), (fy$27482 = ((x$27i250 = (start_y$27490 + dy$27512)), (hi$27i251 = (1.0 - fh$27484)), ((x$27i250 < 0.0) ? 0.0 : ((x$27i250 > hi$27i251) ? hi$27i251 : x$27i250))))) : ((most_w$27513 = (1.0 - fx$27481)), (w$27514 = ((x$27i252 = (start_w$27491 + dx$27511)), (hi$27i253 = most_w$27513), ((x$27i252 < 0.050000000000000003) ? 0.050000000000000003 : ((x$27i252 > hi$27i253) ? hi$27i253 : x$27i252)))), (hh$27515 = height_for$27495(w$27514)), (w2$27516 = (((fy$27482 + hh$27515) > 1.0) ? (w$27514 * ((1.0 - fy$27482) / hh$27515)) : w$27514)), (fw$27483 = w2$27516), (fh$27484 = height_for$27495(w2$27516))));
+        return draw$27496();
       }
     });
     on_document$27dom(pointerup$27dom, function (e) {
-      return (dragging$27474 = "");
+      return (dragging$27486 = "");
     });
-    ((scrub$27460) !== false ? on$27dom(scrub$27460, input$27dom, function (e) {
-      if (has_video$27464) {
-        return go_to$27487(number_of$27picker(value_of$27dom(scrub$27460), now$27480));
+    ((scrub$27472) !== false ? on$27dom(scrub$27472, input$27dom, function (e) {
+      if (has_video$27476) {
+        return go_to$27499(number_of$27picker(value_of$27dom(scrub$27472), now$27492));
       } else {
-        return show_time$27486(number_of$27picker(value_of$27dom(scrub$27460), now$27480));
+        return show_time$27498(number_of$27picker(value_of$27dom(scrub$27472), now$27492));
       }
     }) : false);
-    (((scrub$27460) !== false ? (has_video$27464 === false) : false) ? on$27dom(scrub$27460, change$27dom, function (e) {
-      return go_to$27487(number_of$27picker(value_of$27dom(scrub$27460), now$27480));
+    (((scrub$27472) !== false ? (has_video$27476 === false) : false) ? on$27dom(scrub$27472, change$27dom, function (e) {
+      return go_to$27499(number_of$27picker(value_of$27dom(scrub$27472), now$27492));
     }) : false);
     each_in$27picker(query_all_in$27dom(p, "[data-p-step]"), function (b) {
       return on$27dom(b, click$27dom, function (e) {
-        (has_video$27464 ? pause$21$27media(video$27465) : false);
-        ((play_button$27463) !== false ? set_text$21$27dom(play_button$27463, "Play") : false);
-        return go_to$27487(((has_video$27464 ? media_time$27media(video$27465) : now$27480) + (frame_step$27picker * number_of$27picker(data_of$27dom(b, "p-step"), 1.0))));
+        (has_video$27476 ? pause$21$27media(video$27477) : false);
+        ((play_button$27475) !== false ? set_text$21$27dom(play_button$27475, "Play") : false);
+        return go_to$27499(((has_video$27476 ? media_time$27media(video$27477) : now$27492) + (frame_step$27picker * number_of$27picker(data_of$27dom(b, "p-step"), 1.0))));
       });
     });
-    (((has_video$27464 ? play_button$27463 : false)) !== false ? (on$27dom(play_button$27463, click$27dom, function (e) {
-      if (media_paused$3f$27media(video$27465)) {
-        play$21$27media(video$27465);
-        return set_text$21$27dom(play_button$27463, "Pause");
+    (((has_video$27476 ? play_button$27475 : false)) !== false ? (on$27dom(play_button$27475, click$27dom, function (e) {
+      if (media_paused$3f$27media(video$27477)) {
+        play$21$27media(video$27477);
+        return set_text$21$27dom(play_button$27475, "Pause");
       } else {
-        pause$21$27media(video$27465);
-        return set_text$21$27dom(play_button$27463, "Play");
+        pause$21$27media(video$27477);
+        return set_text$21$27dom(play_button$27475, "Play");
       }
-    }), on$27dom(video$27465, timeupdate$27media, function (e) {
-      return show_time$27486(media_time$27media(video$27465));
-    }), on$27dom(video$27465, loadedmetadata$27media, function (e) {
-      return seek$21$27media(video$27465, now$27480);
+    }), on$27dom(video$27477, timeupdate$27media, function (e) {
+      return show_time$27498(media_time$27media(video$27477));
+    }), on$27dom(video$27477, loadedmetadata$27media, function (e) {
+      return seek$21$27media(video$27477, now$27492);
     })) : false);
     on$27dom(form, submit$27dom, function (e) {
-      let t$27505;
-      (t$27505 = (has_video$27464 ? media_time$27media(video$27465) : now$27480));
-      set_field$21$27dom(query_in$27dom(form, "input[name=\"t\"]"), $realText(t$27505));
-      set_field$21$27dom(query_in$27dom(form, "input[name=\"x\"]"), $realText(fx$27469));
-      set_field$21$27dom(query_in$27dom(form, "input[name=\"y\"]"), $realText(fy$27470));
-      set_field$21$27dom(query_in$27dom(form, "input[name=\"w\"]"), $realText(fw$27471));
-      return set_field$21$27dom(query_in$27dom(form, "input[name=\"h\"]"), $realText(fh$27472));
+      let t$27517;
+      (t$27517 = (has_video$27476 ? media_time$27media(video$27477) : now$27492));
+      set_field$21$27dom(query_in$27dom(form, "input[name=\"t\"]"), $realText(t$27517));
+      set_field$21$27dom(query_in$27dom(form, "input[name=\"x\"]"), $realText(fx$27481));
+      set_field$21$27dom(query_in$27dom(form, "input[name=\"y\"]"), $realText(fy$27482));
+      set_field$21$27dom(query_in$27dom(form, "input[name=\"w\"]"), $realText(fw$27483));
+      return set_field$21$27dom(query_in$27dom(form, "input[name=\"h\"]"), $realText(fh$27484));
     });
-    if ((frame_w$27481() > 0.0)) {
-      return fit$27485();
+    if ((frame_w$27493() > 0.0)) {
+      return fit$27497();
     } else {
       return false;
     }
   });
   (series_views$27series = function () {
     return on_document$27dom(click$27dom, function (e) {
-      let b$27506;
-      (b$27506 = closest_of$27dom(e, "[data-series-view]"));
-      if ((b$27506) !== false) {
-        return cookie_set$21$27page("reel-series-view", data_of$27dom(b$27506, "series-view"), 31536000);
+      let b$27518;
+      (b$27518 = closest_of$27dom(e, "[data-series-view]"));
+      if ((b$27518) !== false) {
+        return cookie_set$21$27page("reel-series-view", data_of$27dom(b$27518, "series-view"), 31536000);
       } else {
         return false;
       }
@@ -4044,17 +4111,17 @@ $run(() => {
   (outline$27subtitles = "0 0 3px #000,0 0 2px #000,1px 1px 2px #000");
   (subtitle_previews$27subtitles = function () {
     return on_document$27dom(change$27dom, function (e) {
-      let chosen$27509, css$27511, cue$27510, preview$27508, select$27507;
-      (select$27507 = closest_of$27dom(e, "select[data-cue]"));
-      (preview$27508 = by_id$27dom("cue-preview"));
-      if ((((select$27507) !== false ? preview$27508 : false)) !== false) {
-        (chosen$27509 = query_in$27dom(select$27507, "option:checked"));
-        (cue$27510 = data_of$27dom(select$27507, "cue"));
-        if ((chosen$27509) !== false) {
-          (css$27511 = data_of$27dom(chosen$27509, "css"));
-          set_style$21$27dom(preview$27508, cue$27510, css$27511);
-          if ($B["equal?"](cue$27510, "background-color")) {
-            return set_style$21$27dom(preview$27508, "text-shadow", ($B["equal?"](css$27511, "transparent") ? outline$27subtitles : "none"));
+      let chosen$27521, css$27523, cue$27522, preview$27520, select$27519;
+      (select$27519 = closest_of$27dom(e, "select[data-cue]"));
+      (preview$27520 = by_id$27dom("cue-preview"));
+      if ((((select$27519) !== false ? preview$27520 : false)) !== false) {
+        (chosen$27521 = query_in$27dom(select$27519, "option:checked"));
+        (cue$27522 = data_of$27dom(select$27519, "cue"));
+        if ((chosen$27521) !== false) {
+          (css$27523 = data_of$27dom(chosen$27521, "css"));
+          set_style$21$27dom(preview$27520, cue$27522, css$27523);
+          if ($B["equal?"](cue$27522, "background-color")) {
+            return set_style$21$27dom(preview$27520, "text-shadow", ($B["equal?"](css$27523, "transparent") ? outline$27subtitles : "none"));
           } else {
             return false;
           }

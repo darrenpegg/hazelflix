@@ -1,5 +1,16 @@
 # HazelFlix release notes
 
+## HazelFlix 2482 (28 November 2026)
+
+### Subtitles
+- **Subtitles inside a video are used:** a video that carries its subtitles itself (as many `.mkv` files do) now has them on TVs and in HazelFlix's players, in your subtitle languages, when there are none beside it. HazelFlix copies out a text one (not one for the hard of hearing, when there's a choice) just before the video plays on a TV or when you open its page, so there's nothing to fetch from OpenSubtitles for that language. In the browser, the first time a video plays they may not be ready yet: play it again and they're there.
+- **Subtitles in time on a film made as it plays:** in the browser, a film HazelFlix converts as it plays (and so starts where you left off, or where you skip to) showed its subtitles late by however far in it started. They now keep time with the picture, and skipping no longer leaves the old ones on screen as well.
+
+### Everything else
+- **A library looked up locally stays offline:** a library set to look films up from IMDb's files, or not at all, no longer fetches subtitles from OpenSubtitles (its films' Edit pages say why), and people credited only in such libraries aren't looked up at TMDB or Wikipedia.
+- **Fetch again from TMDB** for a film's poster and backdrop on its Edit page: TMDB's picture fetched anew, replacing one you chose by hand.
+- **Fixed:** on the Edit page, the picture picker's shading darkened the whole page rather than just around the picture.
+
 ## HazelFlix 2416 (25 November 2026)
 
 **Before you update:** back up your data folder. This version adds columns to the database the first time it starts.
